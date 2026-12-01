@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { useOutletContext } from 'react-router-dom';
 import { Session } from '@supabase/supabase-js';
 import { Instagram, Linkedin, Quote } from 'lucide-react';
@@ -34,12 +33,6 @@ export const TeamPage = () => {
 
     return (
         <main className="min-h-screen bg-[var(--bg-primary)]">
-            <Helmet>
-                <title>Echipa NeoBoost – Antrenori EMS Oradea | NeoBoost</title>
-                <meta name="description" content="Cunoaște echipa NeoBoost Oradea: antrenori dedicați de EMS și fitness care te ghidează 1-la-1 spre rezultate reale. Oameni care au fost în locul tău." />
-                <link rel="canonical" href="https://neo-boost.com/echipa" />
-            </Helmet>
-
             {/* HERO */}
             <Section>
                 <div className="max-w-3xl">
