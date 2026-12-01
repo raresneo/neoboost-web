@@ -38,19 +38,20 @@ export const SciencePage: React.FC = () => {
                 <div className="mono-font text-gray-400 text-[10px] md:text-xs font-bold tracking-[0.4em] uppercase hidden sm:block">
                     NEOBOOST / RESEARCH
                 </div>
-                <img src="/logo_white.webp" alt="Logo" className="w-8 h-8 object-contain opacity-100 invert" />
+                <img src="/logo_white.webp" alt="NeoBoost" className="w-8 h-8 object-contain opacity-100 invert" />
             </div>
 
-            <div className="pt-20">
+            <main className="pt-20">
+                <h1 className="sr-only">Blog EMS: știință, mituri și rezultate</h1>
                 <BenefitArticlesSection className="!bg-transparent" />
                 <div className="mx-auto max-w-lg py-12 px-4">
                     <MuscleActivation />
                 </div>
-            </div>
+            </main>
 
             {/* Footer minimal for this page */}
             <div className="py-10 border-t border-[var(--border-subtle)] text-center">
-                <p className="text-[var(--text-muted)] text-xs">© 2024 NeoBoost Oradea. Science & Research.</p>
+                <p className="text-[var(--text-muted)] text-xs">© {new Date().getFullYear()} NeoBoost Oradea. Science & Research.</p>
             </div>
         </div>
     );

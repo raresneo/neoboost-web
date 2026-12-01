@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { MapPin, Phone, Clock, MessageCircle, Instagram } from 'lucide-react';
 import { BRAND } from '../constants';
 import { Section, Heading, WhatsappCta, waLink } from '../components/home';
@@ -28,12 +27,6 @@ const contactCards = [
 
 export const ContactPage: React.FC = () => (
     <main className="min-h-screen bg-[var(--bg-primary)]">
-        <Helmet>
-            <title>Contact NeoBoost Oradea – Program & Locație | EMS Studio</title>
-            <meta name="description" content="Contactează NeoBoost Oradea. Suntem la Hotel Ramada, Calea Aradului 9. Program: Luni-Vineri 07-21, Sâmbătă 10-14. Tel: +40 769 124 019." />
-            <link rel="canonical" href="https://neo-boost.com/contact" />
-        </Helmet>
-
         {/* HERO */}
         <Section>
             <div className="max-w-3xl">
