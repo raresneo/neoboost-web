@@ -5,16 +5,24 @@ import { ScrollReveal } from '../ui/ScrollReveal';
 import { BENEFIT_ARTICLES } from '../../constants';
 
 // --- Benefit Articles Section ---
-export const BenefitArticlesSection: React.FC<{ className?: string }> = ({ className = "" }) => {
+// Culorile textului vin din temă (var(--text-primary)). Înainte erau fixe pe gri închis,
+// gândite pentru tema deschisă, și titlurile nu se mai vedeau pe tema întunecată.
+export const BenefitArticlesSection: React.FC<{
+    className?: string;
+    /** Pe pagina de blog, titlul secțiunii este H1-ul paginii. */
+    headingAs?: 'h1' | 'h2';
+    eyebrow?: string;
+    heading?: React.ReactNode;
+}> = ({ className = "", headingAs: HeadingTag = 'h2', eyebrow = 'Știință și educație', heading }) => {
     return (
         <section className={`py-24 bg-[var(--bg-secondary)] relative z-10 overflow-hidden ${className}`}>
             <div className="container mx-auto px-6 md:px-24">
                 <ScrollReveal>
                     <div className="text-center mb-24">
-                        <p className="mono-font text-[10px] tracking-[0.5em] text-[var(--accent-primary)] font-bold uppercase mb-4">Science & Knowledge</p>
-                        <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 uppercase text-glow">
-                            Resurse <span className="text-[var(--accent-primary)]">Educaționale</span>
-                        </h2>
+                        <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.35em] text-[var(--accent-primary)]">{eyebrow}</p>
+                        <HeadingTag className="text-4xl md:text-5xl font-display font-bold text-[var(--text-primary)] uppercase text-glow">
+                            {heading ?? <>Resurse <span className="text-[var(--accent-primary)]">Educaționale</span></>}
+                        </HeadingTag>
                     </div>
                 </ScrollReveal>
 
@@ -28,6 +36,8 @@ export const BenefitArticlesSection: React.FC<{ className?: string }> = ({ class
                                     <img
                                         src={article.image}
                                         alt={article.title}
+                                        loading={idx < 2 ? 'eager' : 'lazy'}
+                                        decoding="async"
                                         className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
                                     />
                                     <div className="absolute top-4 left-4 z-20">
@@ -39,7 +49,7 @@ export const BenefitArticlesSection: React.FC<{ className?: string }> = ({ class
 
                                 {/* Content Area */}
                                 <div className="p-8 flex-1 flex flex-col">
-                                    <h3 className="text-2xl font-display font-bold text-gray-900 uppercase mb-4 group-hover:text-[var(--accent-primary)] transition-colors">
+                                    <h3 className="text-2xl font-display font-bold text-[var(--text-primary)] uppercase mb-4 group-hover:text-[var(--accent-primary)] transition-colors">
                                         {article.title}
                                     </h3>
 
@@ -53,7 +63,7 @@ export const BenefitArticlesSection: React.FC<{ className?: string }> = ({ class
                                             <div key={mIdx} className="flex items-start gap-3 bg-black/20 p-3 rounded-lg border border-white/5">
                                                 <div className="w-1.5 h-1.5 mt-1.5 rounded-full bg-[var(--accent-primary)] shrink-0"></div>
                                                 <div>
-                                                    <h4 className="text-gray-900 text-xs font-bold uppercase mb-1">{mech.title}</h4>
+                                                    <h4 className="text-[var(--text-primary)] text-xs font-bold uppercase mb-1">{mech.title}</h4>
                                                     <p className="text-[var(--text-muted)] text-[10px] line-clamp-2">{mech.desc}</p>
                                                 </div>
                                             </div>
@@ -64,7 +74,7 @@ export const BenefitArticlesSection: React.FC<{ className?: string }> = ({ class
                                     <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-6 mt-auto">
                                         <div className="flex items-center gap-2">
                                             <Activity size={14} className="text-[var(--accent-primary)]" />
-                                            <span className="text-[10px] font-bold uppercase text-[var(--text-muted)]">Verified Science</span>
+                                            <span className="text-[10px] font-bold uppercase text-[var(--text-muted)]">Bazat pe studii</span>
                                         </div>
                                         <Link to={`/articol/${article.id}`} className="group/btn flex items-center gap-2 text-blue-600 text-xs font-bold uppercase tracking-widest hover:text-blue-800 transition-colors">
                                             Citește Tot
