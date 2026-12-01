@@ -62,7 +62,7 @@ app.post('/api/leads', express.json(), async (req, res) => {
                 // Email către Admin
                 await resend.emails.send({
                     from: 'NeoBoost Leads <raresh@neo-boost.com>',
-                    to: ['raresh@neo-boost.com'],
+                    to: ['contact@neoboost.ro'],
                     subject: `Lead Nou: ${firstName} ${lastName} - ${programId}`,
                     html: `
                         <h1>Lead Nou de la Formular!</h1>
@@ -216,4 +216,5 @@ app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), async
 });
 
 export default app;
+
 
