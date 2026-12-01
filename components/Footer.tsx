@@ -2,6 +2,23 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { BRAND } from '../constants';
+import { SOCIAL_PROFILES } from '../seo/site';
+
+/** Paginile de aterizare din lib/seo_pages.ts. Fără linkuri din site, Google le găsește greu. */
+const GUIDE_LINKS = [
+    { to: '/ems-oradea', label: 'EMS Oradea' },
+    { to: '/antrenament-ems-oradea', label: 'Antrenament EMS Oradea' },
+    { to: '/studio-ems-oradea', label: 'Studio EMS Oradea' },
+    { to: '/ce-este-ems', label: 'Ce este EMS' },
+    { to: '/sesiune-ems', label: 'Prima ședință EMS' },
+    { to: '/program-ems', label: 'Program și orar' },
+    { to: '/pret-ems', label: 'Preț EMS' },
+    { to: '/abonamente-ems', label: 'Abonamente EMS' },
+    { to: '/slabire-ems', label: 'Slăbire cu EMS' },
+    { to: '/tonifiere-ems', label: 'Tonifiere cu EMS' },
+    { to: '/rezultate-ems', label: 'Rezultate EMS' },
+    { to: '/ems-vs-sala', label: 'EMS vs sală' },
+];
 
 export const Footer = () => {
     return (
@@ -21,11 +38,14 @@ export const Footer = () => {
                             Transformare vizibilă în doar 30 de minute pe săptămână.
                         </p>
                         <div className="flex items-center gap-4">
-                            <a href="https://facebook.com/neoboost.ems" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-500 transition-colors">
-                                <Facebook size={20} />
+                            <a href={SOCIAL_PROFILES.facebook} target="_blank" rel="noopener noreferrer" aria-label="NeoBoost pe Facebook" className="text-gray-500 hover:text-blue-500 transition-colors">
+                                <Facebook size={20} aria-hidden="true" />
                             </a>
-                            <a href="https://instagram.com/neoboost.ems" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-500 transition-colors">
-                                <Instagram size={20} />
+                            <a href={SOCIAL_PROFILES.instagram} target="_blank" rel="noopener noreferrer" aria-label="NeoBoost pe Instagram" className="text-gray-500 hover:text-blue-500 transition-colors">
+                                <Instagram size={20} aria-hidden="true" />
+                            </a>
+                            <a href={SOCIAL_PROFILES.linkedin} target="_blank" rel="noopener noreferrer" aria-label="NeoBoost pe LinkedIn" className="text-gray-500 hover:text-blue-500 transition-colors">
+                                <Linkedin size={20} aria-hidden="true" />
                             </a>
                         </div>
                     </div>
@@ -34,19 +54,21 @@ export const Footer = () => {
                     <div>
                         <h4 className="font-display font-bold text-white mb-6 uppercase tracking-wide">Navigare</h4>
                         <ul className="flex flex-col gap-3 text-gray-400">
-                            <li><Link to="/echipa" className="hover:text-blue-600 transition-colors">Despre Noi</Link></li>
+                            <li><Link to="/despre-noi" className="hover:text-blue-600 transition-colors">Despre Noi</Link></li>
+                            <li><Link to="/echipa" className="hover:text-blue-600 transition-colors">Echipa</Link></li>
                             <li><Link to="/servicii-ems" className="hover:text-blue-600 transition-colors">Servicii EMS / Cum funcționează</Link></li>
                             <li><Link to="/preturi" className="hover:text-blue-600 transition-colors">Prețuri & Pachete</Link></li>
-                            <li><Link to="/#beneficii" className="hover:text-blue-600 transition-colors">Beneficii</Link></li>
-                            <li><Link to="/#metoda" className="hover:text-blue-600 transition-colors">Cum Funcționează</Link></li>
+                            <li><Link to="/programe" className="hover:text-blue-600 transition-colors">Programe</Link></li>
                             <li><Link to="/rezultate" className="hover:text-blue-600 transition-colors">Rezultate</Link></li>
+                            <li><Link to="/science" className="hover:text-blue-600 transition-colors">Blog</Link></li>
                             <li><Link to="/#faq" className="hover:text-blue-600 transition-colors">Întrebări Frecvente</Link></li>
+                            <li><Link to="/contact" className="hover:text-blue-600 transition-colors">Contact</Link></li>
                         </ul>
                     </div>
 
-                    {/* Column 3: Programe */}
+                    {/* Column 3: articolele despre beneficii */}
                     <div>
-                        <h4 className="font-display font-bold text-white mb-6 uppercase tracking-wide">Programe</h4>
+                        <h4 className="font-display font-bold text-white mb-6 uppercase tracking-wide">Beneficii</h4>
                         <ul className="flex flex-col gap-3 text-gray-400">
                             <li><Link to="/articol/slabire-rapida" className="hover:text-blue-500 transition-colors">Slăbire Rapidă</Link></li>
                             <li><Link to="/articol/tonifiere-sculptare" className="hover:text-blue-500 transition-colors">Tonifiere & Sculptare</Link></li>
@@ -74,6 +96,18 @@ export const Footer = () => {
                         </ul>
                     </div>
                 </div>
+
+                {/* Ghid EMS: linkuri interne spre paginile de aterizare */}
+                <nav aria-label="Ghid EMS" className="border-t border-slate-800 py-8">
+                    <p className="mb-4 font-bold text-gray-300 text-xs uppercase tracking-wide">Ghid EMS</p>
+                    <ul className="flex flex-wrap gap-x-6 gap-y-3 text-gray-400">
+                        {GUIDE_LINKS.map((item) => (
+                            <li key={item.to}>
+                                <Link to={item.to} className="hover:text-blue-500 transition-colors">{item.label}</Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
 
                 {/* Date de identificare societate */}
                 <div className="border-t border-slate-800 py-8">
@@ -108,6 +142,8 @@ export const Footer = () => {
                                 <img
                                     src="https://wpfitness.eu/wp-content/uploads/2022/10/anpc-sal.png"
                                     alt="Soluționarea Alternativă a Litigiilor"
+                                    loading="lazy"
+                                    decoding="async"
                                     className="h-[50px] w-auto"
                                 />
                             </a>
@@ -115,6 +151,8 @@ export const Footer = () => {
                                 <img
                                     src="https://wpfitness.eu/wp-content/uploads/2022/10/anpc-sol.png"
                                     alt="Soluționarea Online a Litigiilor"
+                                    loading="lazy"
+                                    decoding="async"
                                     className="h-[50px] w-auto"
                                 />
                             </a>
