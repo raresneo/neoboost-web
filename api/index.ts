@@ -61,7 +61,7 @@ app.post('/api/leads', express.json(), async (req, res) => {
             try {
                 // Email către Admin
                 await resend.emails.send({
-                    from: 'NeoBoost Leads <raresh@neo-boost.com>',
+                    from: 'NeoBoost Leads <contact@neoboost.ro>',
                     to: ['contact@neoboost.ro'],
                     subject: `Lead Nou: ${firstName} ${lastName} - ${programId}`,
                     html: `
@@ -80,7 +80,7 @@ app.post('/api/leads', express.json(), async (req, res) => {
 
                 // Email de confirmare către Lead
                 await resend.emails.send({
-                    from: 'NeoBoost <raresh@neo-boost.com>',
+                    from: 'NeoBoost <contact@neoboost.ro>',
                     to: [email],
                     subject: 'Am primit aplicarea ta la NeoBoost!',
                     html: `
