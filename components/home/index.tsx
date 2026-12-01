@@ -56,16 +56,16 @@ export const Section: React.FC<{
     </section>
 );
 
-export const Heading: React.FC<{ eyebrow: string; title: React.ReactNode; sub?: string; center?: boolean }> = ({
-    eyebrow, title, sub, center = true,
+export const Heading: React.FC<{ eyebrow: string; title: React.ReactNode; sub?: string; center?: boolean; as?: 'h1' | 'h2' }> = ({
+    eyebrow, title, sub, center = true, as: Tag = 'h2',
 }) => (
     <div className={`mb-14 ${center ? 'mx-auto max-w-2xl text-center' : ''}`}>
         <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.35em] text-[var(--accent-primary)]">
             {eyebrow}
         </p>
-        <h2 className="font-display text-3xl font-black uppercase italic leading-[1.05] tracking-tight text-[var(--text-primary)] md:text-5xl">
+        <Tag className="font-display text-3xl font-black uppercase italic leading-[1.05] tracking-tight text-[var(--text-primary)] md:text-5xl">
             {typeof title === 'string' ? <StaggeredText text={title} /> : title}
-        </h2>
+        </Tag>
         {sub && <p className="mt-5 text-base leading-relaxed text-[var(--text-secondary)] md:text-lg">{sub}</p>}
     </div>
 );
@@ -111,7 +111,7 @@ export const WhatsappCta: React.FC<{ text: string; children: React.ReactNode; cl
 
 const MARQUEE_ITEMS = [
     { icon: '⚡', text: '90% mușchi activați' },
-    { icon: '⭐', text: '5.0 · 127 recenzii Google' },
+    { icon: '⭐', text: '5.0 din 5 pe Google' },
     { icon: '🕐', text: '30 minute = 4h sală' },
     { icon: '🎯', text: 'Antrenor dedicat 1:1' },
     { icon: '📍', text: 'Oradea · Ramada & GetFit' },
@@ -510,7 +510,7 @@ export const FinalCta: React.FC<{ onOpenBooking: () => void }> = ({ onOpenBookin
                         {[0, 1, 2, 3, 4].map((i) => (
                             <Star key={i} size={16} className="fill-amber-400 text-amber-400" />
                         ))}
-                        <span className="ml-2 text-sm text-[var(--bg-tertiary)]">5.0 · 127 recenzii</span>
+                        <span className="ml-2 text-sm text-[var(--bg-tertiary)]">5.0 pe Google</span>
                     </div>
                     <h2 className="font-display text-3xl font-black uppercase italic leading-[1.05] tracking-tight text-[var(--bg-primary)] md:text-5xl">
                         Prima ședință<br />e din partea casei
