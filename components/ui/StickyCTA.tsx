@@ -21,13 +21,15 @@ export const StickyCTA = () => {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
+    // Pe telefon butonul stă deasupra barei de navigare de jos, inclusiv pe iPhone-urile
+    // cu bară de sistem (safe-area-inset-bottom), ca să nu se calce cu ea.
     return (
         <a
             href={WA_LINK}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Scrie-ne pe WhatsApp"
-            className={`fixed bottom-24 right-4 z-[90] flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-110 active:scale-95 md:right-6 xl:bottom-6
+            className={`fixed bottom-[calc(6rem_+_env(safe-area-inset-bottom))] right-4 z-[90] flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-110 active:scale-95 md:right-6 xl:bottom-6
             ${isVisible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-16 opacity-0'}`}
             style={{ background: '#25D366' }}
         >
