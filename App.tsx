@@ -1,11 +1,12 @@
 
 import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
-// Sistemul vizual cinematic (tema + fonturi), aplicat pe tot site-ul
+import { SEO } from './components/SEO';
+import { NotFound } from './components/NotFound';
+// Sistemul vizual cinematic (tema), aplicat pe tot site-ul. Fonturile se încarcă din index.html.
 import './styles/cinematic.css';
-import './lib/loadFonts';
 // Lazy Load Pages
 const TeamPage = lazy(() => import('./pages/TeamPage').then(module => ({ default: module.TeamPage })));
 const ProfilePage = lazy(() => import('./pages/ProfilePage').then(module => ({ default: module.ProfilePage })));
@@ -34,13 +35,20 @@ import { SkeletonLoader } from './components/ui/SkeletonLoader';
 import { GamificationProvider } from './context/GamificationContext';
 
 const App: React.FC = () => {
-  // ... useEffect ...
+  // UTM-urile din link (reclame, newsletter) se salvează la intrarea pe site,
+  // ca formularele de lead să le poată trimite mai departe.
+  useEffect(() => {
+    captureUTMParameters();
+  }, []);
 
   return (
     <BrowserRouter>
       <GamificationProvider>
         <SmoothScroll>
           {/* Performance: Removed heavy global overlays */}
+
+          {/* Titlu, descriere, canonical și date structurate pentru ruta curentă (sursa: seo/routes.ts) */}
+          <SEO fallback />
 
           <Routes>
             {/* Standalone booking page — no navbar/footer, shareable link for Instagram */}
@@ -56,11 +64,9 @@ const App: React.FC = () => {
                   <SciencePage />
                 </Suspense>
               } />
-              <Route path="blog" element={
-                <Suspense fallback={<SkeletonLoader />}>
-                  <SciencePage />
-                </Suspense>
-              } />
+              {/* Adrese vechi: /blog era o copie a paginii /science, iar /oferta-speciala nu a existat niciodată */}
+              <Route path="blog" element={<Navigate to="/science" replace />} />
+              <Route path="oferta-speciala" element={<Navigate to="/programare" replace />} />
               <Route path="legal/:type?" element={
                 <Suspense fallback={<SkeletonLoader />}>
                   <LegalPage />
@@ -131,8 +137,8 @@ const App: React.FC = () => {
                 </Suspense>
               } />
 
-              {/* Fallback */}
-              <Route path="*" element={<HomePage />} />
+              {/* Orice altă adresă: pagină 404 reală, nu prima pagină */}
+              <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
         </SmoothScroll>

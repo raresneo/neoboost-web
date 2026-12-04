@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Heart, Target, Zap, Users, Award } from 'lucide-react';
 import { Section, Heading, PrimaryCta, WhatsappCta } from '../components/home';
 import { Footer } from '../components/Footer';
@@ -20,12 +19,6 @@ const stats = [
 
 export const DespreNoiPage: React.FC = () => (
     <main className="min-h-screen bg-[var(--bg-primary)]">
-        <Helmet>
-            <title>Despre NeoBoost – EMS Studio Oradea | Povestea Noastră</title>
-            <meta name="description" content="Descoperă povestea NeoBoost Oradea. Studio EMS wireless cu antrenori dedicați, program 1-la-1 și rezultate dovedite. Prima ședință gratuită." />
-            <link rel="canonical" href="https://neo-boost.com/despre-noi" />
-        </Helmet>
-
         {/* HERO */}
         <Section>
             <div className="max-w-3xl">

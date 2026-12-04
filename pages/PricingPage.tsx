@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { Session } from '@supabase/supabase-js';
 import { Gift, ArrowRight } from 'lucide-react';
@@ -17,21 +16,13 @@ export const PricingPage: React.FC = () => {
 
     return (
         <main className="min-h-screen bg-[var(--bg-primary)] pt-24">
-            <Helmet>
-                <title>Prețuri și Abonamente EMS Oradea | NeoBoost</title>
-                <meta
-                    name="description"
-                    content="Prețuri transparente pentru antrenamentul EMS în Oradea. Grup mic de maximum 2 persoane sau Exclusive 1 la 1, cu toată sala rezervată pentru tine. Ședințe de 30 de minute, de la 460 RON pe lună. Prima ședință gratuită."
-                />
-                <link rel="canonical" href="https://neo-boost.com/preturi" />
-            </Helmet>
-
             {/* Hero */}
             <Section>
                 <Heading
+                    as="h1"
                     eyebrow="Prețuri transparente"
-                    title={<>Investește în tine,<br />nu în abonamente uitate</>}
-                    sub="Toate pachetele includ plan alimentar, acces la sală și analiză corporală. Ședința durează 30 de minute. Testează gratuit, apoi alege ritmul și formatul care ți se potrivesc."
+                    title={<>Prețuri și abonamente<br />EMS în Oradea</>}
+                    sub="Investește în tine, nu în abonamente uitate. Toate pachetele includ plan alimentar, acces la sală și analiză corporală. Ședința durează 30 de minute. Testează gratuit, apoi alege ritmul și formatul care ți se potrivesc."
                 />
 
                 {/* 3+1 cross-sell banner */}

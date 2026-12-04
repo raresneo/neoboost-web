@@ -60,9 +60,9 @@ app.post('/api/leads', express.json(), async (req, res) => {
         if (resend) {
             try {
                 // Email către Admin
-                await resend.emails.send({
-                    from: 'NeoBoost Leads <raresh@neo-boost.com>',
-                    to: ['raresh@neo-boost.com'],
+                const { error: adminEmailError } = await resend.emails.send({
+                    from: 'NeoBoost Leads <contact@neoboost.ro>',
+                    to: ['contact@neoboost.ro'],
                     subject: `Lead Nou: ${firstName} ${lastName} - ${programId}`,
                     html: `
                         <h1>Lead Nou de la Formular!</h1>
@@ -77,10 +77,11 @@ app.post('/api/leads', express.json(), async (req, res) => {
                         <p><strong>Marketing Source:</strong> ${utmSource || 'direct'} / ${utmMedium || 'none'}</p>
                     `
                 });
+                if (adminEmailError) console.error('EMAIL ERROR (notificare internă):', adminEmailError);
 
                 // Email de confirmare către Lead
-                await resend.emails.send({
-                    from: 'NeoBoost <raresh@neo-boost.com>',
+                const { error: leadEmailError } = await resend.emails.send({
+                    from: 'NeoBoost <contact@neoboost.ro>',
                     to: [email],
                     subject: 'Am primit aplicarea ta la NeoBoost!',
                     html: `
@@ -91,6 +92,7 @@ app.post('/api/leads', express.json(), async (req, res) => {
                         <p>Cu drag,<br />Echipa NeoBoost</p>
                     `
                 });
+                if (leadEmailError) console.error('EMAIL ERROR (confirmare lead):', leadEmailError);
             } catch (emailError) {
                 console.error('EMAIL ERROR:', emailError);
             }

@@ -66,7 +66,7 @@ Dacă după acest program decizi să continui și cumperi un pachet de 3 luni (o
 3.  Sinceritate legată de starea de sănătate (acord medical dacă e cazul).
 
 ### PRIMUL PAS? CONSULTAȚIE GRATUITĂ
-Nu cumperi nimic "orb". Ne vedem la studio (Ramada sau Lotus):
+Nu cumperi nimic "orb". Ne vedem la studio, la Hotel Ramada:
 *   Facem o analiză corporală detaliată.
 *   Discutăm obiectivele tale specifice.
 *   Vedem dacă Kickstart este potrivit pentru tine.
@@ -76,7 +76,7 @@ Dacă ne potrivim, stabilim orarul și începem prima ședință. Dacă nu, plec
 
 ### UNDE NE GĂSEȘTI?
 **NeoBoost Oradea**
-Locații: Ramada și Lotus.
+Locație: Hotel Ramada, Calea Aradului nr. 9.
 Program: L–V 07:00–21:00, S 10:00–14:00, D închis.
 
 [WHATSAPP_LINK]
@@ -165,7 +165,7 @@ Stabilim orarul care să se potrivească cu programul bebelușului (pe cât posi
 
 ### UNDE NE GĂSEȘTI?
 **NeoBoost Oradea**
-Locații: Ramada și Lotus.
+Locație: Hotel Ramada, Calea Aradului nr. 9.
 Program: L–V 07:00–21:00, S 10:00–14:00, D închis.
 
 [WHATSAPP_LINK]
@@ -251,7 +251,7 @@ Hai să ne cunoaștem. Vedem dacă ești compatibil cu grupurile existente sau f
 
 ### UNDE NE GĂSEȘTI?
 **NeoBoost Oradea**
-Locații: Ramada și Lotus.
+Locație: Hotel Ramada, Calea Aradului nr. 9.
 Program: L–V 07:00–21:00, S 10:00–14:00, D închis.
 
 [WHATSAPP_LINK]
@@ -336,7 +336,7 @@ Primești planul, orarul și intrăm în sală.
 
 ### UNDE NE GĂSEȘTI?
 **NeoBoost Oradea**
-Locații: Ramada și Lotus.
+Locație: Hotel Ramada, Calea Aradului nr. 9.
 Program: L–V 07:00–21:00, S 10:00–14:00, D închis.
 
 [WHATSAPP_LINK]
@@ -416,7 +416,7 @@ Alegi Opțiunea A sau B și începem a doua zi.
 
 ### UNDE NE GĂSEȘTI?
 **NeoBoost Oradea**
-Locații: Ramada și Lotus.
+Locație: Hotel Ramada, Calea Aradului nr. 9.
 Program: L–V 07:00–21:00, S 10:00–14:00, D închis.
 
 [WHATSAPP_LINK]
@@ -498,7 +498,7 @@ Primești kit-ul de bun venit (digital), regulile casei și intrăm în pâine.
 
 ### UNDE NE GĂSEȘTI?
 **NeoBoost Oradea**
-Locații: Ramada și Lotus.
+Locație: Hotel Ramada, Calea Aradului nr. 9.
 Program: L–V 07:00–21:00, S 10:00–14:00, D închis.
 
 [WHATSAPP_LINK]
@@ -547,7 +547,7 @@ Totul se învârte în jurul tău și al nevoilor tale din ziua respectivă.
 ### CE INCLUDE PROGRAMUL?
 *   **Acces Exclusiv:** Sloturi blocate doar pentru tine.
 *   **Concierge Fitness:** Ne ocupăm de programări, prosoape, echipament, apă, suplimente.
-*   **Discreție Totală:** Spațiu privat în locațiile noastre.
+*   **Discreție Totală:** Spațiu privat în studioul nostru.
 *   **Monitorizare Avansată:** Analiză corporală, postură, stres.
 
 ### PREȚURI & OPȚIUNI
@@ -581,7 +581,7 @@ Dacă suntem compatibili, îți deschidem accesul la calendarul VIP.
 
 ### UNDE NE GĂSEȘTI?
 **NeoBoost Oradea**
-Locații: Ramada și Lotus.
+Locație: Hotel Ramada, Calea Aradului nr. 9.
 Program: L–V 07:00–21:00, S 10:00–14:00, D închis.
 
 [WHATSAPP_LINK]

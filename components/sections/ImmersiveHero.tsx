@@ -155,7 +155,7 @@ export const ImmersiveHero = ({ onOpenBooking }: { onOpenBooking?: () => void })
                         </span>
                         <MapPin size={13} className="text-[var(--text-muted)]" />
                         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
-                            Oradea · Ramada &amp; GetFit
+                            Oradea · Hotel Ramada
                         </span>
                     </div>
 

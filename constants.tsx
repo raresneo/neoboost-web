@@ -12,7 +12,7 @@ export const BRAND = {
   name: "NeoBoost",
   oldName: "Neodynamix",
   location: "Oradea, Bihor, România",
-  address: "Ramada Oradea / GetFit Oradea",
+  address: "Hotel Ramada, Calea Aradului nr. 9, Oradea",
   schedule: "Luni–Vineri 07:00–21:00, Sâmbătă 10:00–14:00",
   phone: "+40 769 124 019",
   email: "contact@neoboost.ro",
@@ -410,7 +410,6 @@ export const QUARTERLY_PACKAGES: NeoPackage[] = [
       "Protocol intensiv de sculptare",
       "Rezultate sustenabile",
       "Freeze abonament (3 săptămâni)",
-      "Acces în ambele locații",
       "Consiliere nutrițională VIP"
     ]
   },
@@ -449,25 +448,6 @@ export const LOCATIONS: Location[] = [
       "/ramada_ems_6.webp",
       "/ramada_ems_7.webp",
       "/ramada_ems_8.webp"
-    ]
-  },
-  {
-    id: "getfit",
-    name: "Sala GetFit 🏋️",
-    address: "Lotus Center, Nufărului, Oradea",
-    description: "O locație energică, plină de lumină naturală, ideală pentru antrenamente dinamice ⚡.",
-    perks: ["Locație centrală 📍", "Lumină naturală ☀️", "Acces facil 🚶"],
-    calendlyUrl: "https://calendly.com/neoboost-getfit",
-    gallery: [
-      "/Ionut_Maris_Get_fit.webp",
-      "/Sala_Get_fit.webp",
-      "/Ionut_Maris_1.webp",
-      "/Ionut_Maris_2.webp",
-      "/Ionut_Maris_3.webp",
-      "/getfit.webp",
-      "/getfit_ems_1.webp",
-      "/getfit_ems_2.webp",
-      "/getfit_ems_3.webp"
     ]
   }
 ];

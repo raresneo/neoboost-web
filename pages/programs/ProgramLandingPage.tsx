@@ -342,11 +342,10 @@ export const ProgramLandingPage: React.FC = () => {
 
                 {/* ── LOCATION ── */}
                 <section className="border-t border-gray-100 py-16 md:py-20">
-                    <SectionHead eyebrow="Unde?" title="Locații NeoBoost" />
-                    <div className="grid gap-4 md:grid-cols-2">
+                    <SectionHead eyebrow="Unde?" title="Locația NeoBoost" />
+                    <div className="grid gap-4 md:max-w-xl">
                         {[
                             { name: 'Hotel Ramada', address: 'Calea Aradului nr. 9, Oradea', maps: 'https://maps.google.com/?q=Hotel+Ramada+Oradea' },
-                            { name: 'Sala GetFit', address: 'Lotus Center, Nufărului, Oradea', maps: 'https://maps.google.com/?q=GetFit+Lotus+Center+Oradea' },
                         ].map((loc) => (
                             <a key={loc.name} href={loc.maps} target="_blank" rel="noopener noreferrer"
                                 className="flex items-start gap-4 rounded-[var(--radius-lg)] border border-gray-100 bg-gray-50 p-6 transition-colors hover:border-[#3A86FF]">

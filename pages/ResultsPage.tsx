@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { useOutletContext } from 'react-router-dom';
 import { Session } from '@supabase/supabase-js';
 import { Quote, TrendingDown } from 'lucide-react';
@@ -12,12 +11,6 @@ export const ResultsPage = () => {
 
     return (
         <main className="min-h-screen bg-[var(--bg-primary)]">
-            <Helmet>
-                <title>Rezultate Clienți & Transformări Reale | NeoBoost Oradea</title>
-                <meta name="description" content="Transformări reale ale clienților NeoBoost Oradea — slăbire, tonifiere și corectarea posturii prin EMS wireless. Rezultate validate prin măsurători biometrice." />
-                <link rel="canonical" href="https://neo-boost.com/rezultate" />
-            </Helmet>
-
             {/* HERO */}
             <Section>
                 <div className="max-w-3xl">

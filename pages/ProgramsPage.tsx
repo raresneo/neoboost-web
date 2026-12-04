@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { Session } from '@supabase/supabase-js';
 import { ArrowRight, MessageCircle, Clock } from 'lucide-react';
@@ -22,12 +21,6 @@ export const ProgramsPage = () => {
 
     return (
         <main className="min-h-screen bg-[var(--bg-primary)]">
-            <Helmet>
-                <title>Programe EMS Oradea – Slăbire, Post-Natal, Transformare | NeoBoost</title>
-                <meta name="description" content="Programe EMS structurate la NeoBoost Oradea: 6 Week Kickstart, Fit Mamma post-natal, transformare în 8 săptămâni și reset de 30 de zile. Rezultate susținute de disciplină." />
-                <link rel="canonical" href="https://neo-boost.com/programe" />
-            </Helmet>
-
             {/* HERO */}
             <Section>
                 <div className="max-w-3xl">

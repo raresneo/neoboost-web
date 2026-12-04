@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { useOutletContext } from 'react-router-dom';
 import { Session } from '@supabase/supabase-js';
 import { CheckCircle2, Zap, Heart, Activity, Timer, Phone } from 'lucide-react';
@@ -35,12 +34,6 @@ export const ServicesPage: React.FC = () => {
 
     return (
         <main className="min-h-screen bg-[var(--bg-primary)]">
-            <Helmet>
-                <title>Servicii EMS Oradea – Cum Funcționează | NeoBoost</title>
-                <meta name="description" content="Servicii EMS NeoBoost Oradea: antrenament funcțional, kineto și performance. Prima ședință gratuită. Ședințe de 30 de minute, ghidate de un antrenor." />
-                <link rel="canonical" href="https://neo-boost.com/servicii-ems" />
-            </Helmet>
-
             {/* HERO */}
             <Section>
                 <div className="max-w-3xl">

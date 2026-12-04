@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from 'react';
-import { Calendar, Clock, MapPin, Zap, TrendingUp, MessageCircle, ChevronLeft, ChevronRight, Check } from 'lucide-react';
+import { Calendar, Clock, MapPin, Zap, MessageCircle, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import { BRAND } from '../constants';
 
 interface LocationSchedule {
-    id: 'getfit' | 'ramada';
+    id: 'ramada';
     name: string;
     type: string;
     icon: React.ReactNode;
@@ -15,21 +15,6 @@ interface LocationSchedule {
 }
 
 const LOCATIONS: LocationSchedule[] = [
-    {
-        id: 'getfit',
-        name: 'GetFit',
-        type: 'Functional & EMS (La Cerere)',
-        description: 'Locație parteneră în GetFit Gym (Lotus Center). Focus pe antrenamente funcționale și cardio pe suprafețe generoase. *EMS disponibil doar la cerere, în limita echipamentelor mobile.*',
-        icon: <TrendingUp size={24} />,
-        image: '/getfit.webp',
-        schedule: {
-            1: [{ start: '07:00', end: '10:00' }], // Mon
-            2: [{ start: '16:00', end: '19:00' }], // Tue
-            3: [{ start: '07:00', end: '10:00' }], // Wed
-            4: [{ start: '16:00', end: '19:00' }], // Thu
-            5: [{ start: '07:00', end: '10:00' }], // Fri
-        },
-    },
     {
         id: 'ramada',
         name: 'Ramada',
@@ -247,8 +232,8 @@ export const BookingCalendar: React.FC<{ onClose: () => void; preselectedLocatio
                         <p className="text-[#3A86FF] text-xs font-bold uppercase tracking-widest">{selectedLocation.name}</p>
                     </div>
 
-                    {/* Location Tabs - Hidden in compact mode or if view is NOT date */}
-                    {!compact && view === 'date' && (
+                    {/* Location Tabs - Hidden in compact mode, if view is NOT date, or when there is a single location */}
+                    {!compact && view === 'date' && LOCATIONS.length > 1 && (
                         <div className="flex bg-gray-100 p-1 rounded-xl mb-8 w-fit gap-1">
                             {LOCATIONS.map(loc => (
                                 <button

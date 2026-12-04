@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useOutletContext } from 'react-router-dom';
 import { MoveUpRight } from 'lucide-react';
 import { BenefitArticlesSection } from '../components/sections/BenefitArticlesSection';
 import { MuscleActivation } from "../components/visuals/MuscleActivation";
@@ -7,6 +7,8 @@ import { MuscleActivation } from "../components/visuals/MuscleActivation";
 // --- Science Page Component ---
 export const SciencePage: React.FC = () => {
     const location = useLocation();
+    // Tema aleasă în Layout: logo-ul e alb, deci se inversează doar pe tema deschisă
+    const ctx = useOutletContext<{ isLight?: boolean } | undefined>();
     useEffect(() => {
         window.scrollTo(0, 0);
         if (location.hash) {
@@ -35,22 +37,28 @@ export const SciencePage: React.FC = () => {
                         </span>
                     </Link>
                 </div>
-                <div className="mono-font text-gray-400 text-[10px] md:text-xs font-bold tracking-[0.4em] uppercase hidden sm:block">
-                    NEOBOOST / RESEARCH
+                <div className="font-mono text-gray-400 text-[10px] md:text-xs font-bold tracking-[0.4em] uppercase hidden sm:block">
+                    NEOBOOST / BLOG
                 </div>
-                <img src="/logo_white.webp" alt="Logo" className="w-8 h-8 object-contain opacity-100 invert" />
+                <img src="/logo_white.webp" alt="NeoBoost" className={`w-8 h-8 object-contain ${ctx?.isLight ? 'invert' : ''}`} />
             </div>
 
-            <div className="pt-20">
-                <BenefitArticlesSection className="!bg-transparent" />
+            <main className="pt-20">
+                {/* Titlul vizibil al paginii este H1-ul (același text ca în seo/routes.ts) */}
+                <BenefitArticlesSection
+                    className="!bg-transparent"
+                    headingAs="h1"
+                    eyebrow="Blog NeoBoost"
+                    heading={<>Blog EMS: <span className="text-[var(--accent-primary)]">știință, mituri și rezultate</span></>}
+                />
                 <div className="mx-auto max-w-lg py-12 px-4">
                     <MuscleActivation />
                 </div>
-            </div>
+            </main>
 
             {/* Footer minimal for this page */}
             <div className="py-10 border-t border-[var(--border-subtle)] text-center">
-                <p className="text-[var(--text-muted)] text-xs">© 2024 NeoBoost Oradea. Science & Research.</p>
+                <p className="text-[var(--text-muted)] text-xs">© {new Date().getFullYear()} NeoBoost Oradea. Știință și cercetare.</p>
             </div>
         </div>
     );

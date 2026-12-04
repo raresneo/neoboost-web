@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { MoveUpRight, Activity, Target, Share2, Facebook, MessageCircle, ArrowRight, Clock, ChevronRight } from 'lucide-react';
 import { BENEFIT_ARTICLES } from '../constants';
-import { SEO } from '../components/SEO';
+import { guidesForArticle, nextInCycle } from '../seo/article-links';
 import { HabitLoopAnimation } from '../components/ui/HabitLoopAnimation';
 import { HiitEffectAnimation } from '../components/ui/HiitEffectAnimation';
 
@@ -14,10 +14,11 @@ export const ArticlePage: React.FC = () => {
 
     const article = BENEFIT_ARTICLES.find(a => a.id === articleId);
 
-    // Get Related Articles (exclude current, take 2)
-    const relatedArticles = BENEFIT_ARTICLES
-        .filter(a => a.id !== articleId)
-        .slice(0, 2);
+    // Următoarele trei articole din listă, luate în cerc. Înainte, toate articolele trimiteau
+    // spre aceleași două, iar celelalte rămâneau fără niciun link dintr-un alt articol.
+    const relatedArticles = nextInCycle(BENEFIT_ARTICLES, BENEFIT_ARTICLES.findIndex(a => a.id === articleId), 3);
+    // Ghidurile pe același subiect (seo/article-links.ts)
+    const guides = guidesForArticle(articleId);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -49,9 +50,9 @@ export const ArticlePage: React.FC = () => {
 
     if (!article) {
         return (
-            <div className="min-h-screen bg-black text-white flex items-center justify-center">
+            <main className="min-h-screen bg-black text-white flex items-center justify-center">
                 <div className="text-center">
-                    <h1 className="text-4xl font-black mb-4">Articolul nu a fost găsit</h1>
+                    <h1 className="text-4xl font-black mb-4 text-white">Articolul nu a fost găsit</h1>
                     <button
                         onClick={() => navigate('/')}
                         className="text-[var(--accent-primary)] hover:underline"
@@ -59,64 +60,37 @@ export const ArticlePage: React.FC = () => {
                         Înapoi la pagina principală
                     </button>
                 </div>
-            </div>
+            </main>
         );
     }
 
+    // Timp de citire estimat din lungimea reală a textului, la aproximativ 200 de cuvinte pe minut
+    const wordCount = [article.intro, article.science, article.expectations, ...article.mechanisms.flatMap((m) => [m.title, m.desc])]
+        .map((part) => (typeof part === 'string' ? part : ''))
+        .join(' ')
+        .split(/\s+/)
+        .filter(Boolean).length;
+    const readingMinutes = Math.max(1, Math.round(wordCount / 200));
+
     return (
         <div className="min-h-screen bg-white text-gray-900 selection:bg-blue-100 selection:text-blue-900 pb-24 md:pb-0">
-            {/* SEO */}
-            {article.seo && (
-                <SEO
-                    title={article.seo.title}
-                    description={article.seo.description}
-                    keywords={article.seo.keywords}
-                    ogImage={article.image}
-                    canonical={`/articol/${article.id}`}
-                    ogType="article"
-                    jsonLd={{
-                        "@context": "https://schema.org",
-                        "@type": "Article",
-                        "headline": article.title,
-                        "image": [
-                            `https://neo-boost.com${article.image}`
-                        ],
-                        "author": {
-                            "@type": "Organization",
-                            "name": "NeoBoost EMS"
-                        },
-                        "publisher": {
-                            "@type": "Organization",
-                            "name": "NeoBoost",
-                            "logo": {
-                                "@type": "ImageObject",
-                                "url": "https://neo-boost.com/assets/logo.png"
-                            }
-                        },
-                        "description": article.seo.description,
-                        "mainEntityOfPage": {
-                            "@type": "WebPage",
-                            "@id": `https://neo-boost.com/articol/${article.id}`
-                        }
-                    }}
-                />
-            )}
+            {/* Titlul, descrierea și datele structurate vin din seo/routes.ts, prin componenta SEO globală din App.tsx. */}
 
             {/* Navigation Header */}
             <div className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white/90 backdrop-blur-md border-b border-gray-100 py-3 shadow-sm' : 'bg-transparent py-6'}`}>
                 <div className="container mx-auto px-6 flex items-center justify-between">
-                    <button
-                        onClick={() => navigate('/science')}
-                        className={`group flex items-center gap-2 text-sm font-bold uppercase tracking-widest transition-colors ${scrolled ? 'text-gray-900 hover:text-brand' : 'text-white hover:text-blue-200'}`}
+                    <Link
+                        to="/science"
+                        className={`group flex items-center gap-2 text-sm font-bold uppercase tracking-widest transition-colors ${scrolled ? 'text-gray-900 hover:text-[#3A86FF]' : 'text-white hover:text-blue-200'}`}
                     >
-                        <ChevronRight className="rotate-180 group-hover:-translate-x-1 transition-transform" />
+                        <ChevronRight aria-hidden="true" className="rotate-180 group-hover:-translate-x-1 transition-transform" />
                         Înapoi la Blog
-                    </button>
+                    </Link>
 
                     <div className="hidden md:flex items-center gap-4">
-                        <span className={`text-[10px] font-bold uppercase tracking-widest ${scrolled ? 'text-gray-400' : 'text-white/60'}`}>Share:</span>
-                        <button onClick={() => handleShare('facebook')} className="hover:text-[#1877F2] transition-colors"><Facebook size={18} /></button>
-                        <button onClick={() => handleShare('whatsapp')} className="hover:text-[#25D366] transition-colors"><MessageCircle size={18} /></button>
+                        <span className={`text-[10px] font-bold uppercase tracking-widest ${scrolled ? 'text-gray-400' : 'text-white/60'}`}>Distribuie:</span>
+                        <button type="button" onClick={() => handleShare('facebook')} aria-label="Distribuie pe Facebook" className="hover:text-[#1877F2] transition-colors"><Facebook size={18} aria-hidden="true" /></button>
+                        <button type="button" onClick={() => handleShare('whatsapp')} aria-label="Distribuie pe WhatsApp" className="hover:text-[#25D366] transition-colors"><MessageCircle size={18} aria-hidden="true" /></button>
                     </div>
                 </div>
             </div>
@@ -131,6 +105,7 @@ export const ArticlePage: React.FC = () => {
                         <img
                             src={article.image}
                             alt={article.title}
+                            fetchPriority="high"
                             className="w-full h-full object-cover absolute inset-0 z-0"
                         />
                         {/* Interactive Background Video */}
@@ -162,6 +137,7 @@ export const ArticlePage: React.FC = () => {
                     <img
                         src={article.image}
                         alt={article.title}
+                        fetchPriority="high"
                         className="w-full h-full object-cover"
                     />
                 )}
@@ -170,18 +146,18 @@ export const ArticlePage: React.FC = () => {
                     <div className="container mx-auto px-6 md:px-24">
                         <div className="max-w-4xl">
                             <div className="flex items-center gap-3 mb-6">
-                                <div className="px-3 py-1 bg-brand text-white text-[10px] font-black uppercase tracking-widest rounded-full">
-                                    Research
+                                <div className="px-3 py-1 bg-[#3A86FF] text-white text-[10px] font-black uppercase tracking-widest rounded-full">
+                                    Blog EMS
                                 </div>
                                 <div className="flex items-center gap-2 text-gray-800 font-bold uppercase tracking-widest text-xs bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm">
                                     <Clock size={14} />
-                                    <span>5 Min Read</span>
+                                    <span>{readingMinutes} min de citit</span>
                                 </div>
                             </div>
                             <h1 className="text-4xl md:text-7xl font-black font-display text-gray-900 uppercase leading-none mb-6" style={{ textShadow: '0 2px 15px rgba(255,255,255,1), 0 0 30px rgba(255,255,255,0.8), 0 4px 25px rgba(255,255,255,0.6)' }}>
                                 {article.title}
                             </h1>
-                            <p className="text-xl md:text-2xl text-brand-dark font-medium border-l-4 border-brand pl-6 italic bg-white/80 backdrop-blur-md py-3 pr-5 rounded-r-xl shadow-sm">
+                            <p className="text-xl md:text-2xl text-[#2563EB] font-medium border-l-4 border-[#3A86FF] pl-6 italic bg-white/80 backdrop-blur-md py-3 pr-5 rounded-r-xl shadow-sm">
                                 "{article.subtitle}"
                             </p>
                         </div>
@@ -197,7 +173,7 @@ export const ArticlePage: React.FC = () => {
                     <article className="space-y-16">
                         {/* Intro Drop Cap */}
                         <div className="prose prose-lg prose-gray max-w-none">
-                            <p className="text-xl md:text-2xl text-gray-700 leading-relaxed font-normal first-letter:text-6xl first-letter:font-black first-letter:text-brand first-letter:mr-4 first-letter:float-left">
+                            <p className="text-xl md:text-2xl text-gray-700 leading-relaxed font-normal first-letter:text-6xl first-letter:font-black first-letter:text-[#3A86FF] first-letter:mr-4 first-letter:float-left">
                                 {article.intro}
                             </p>
                         </div>
@@ -207,7 +183,8 @@ export const ArticlePage: React.FC = () => {
                             <div className="my-12 rounded-2xl overflow-hidden shadow-2xl border border-gray-100">
                                 <img
                                     src={(article as any).infographic}
-                                    alt={`${article.title} Infographic`}
+                                    alt={`Infografic: ${article.title}`}
+                                    loading="lazy"
                                     className="w-full h-auto"
                                 />
                             </div>
@@ -227,8 +204,8 @@ export const ArticlePage: React.FC = () => {
                         {/* Myths / Mechanisms Cards */}
                         <div className="grid gap-6">
                             {article.mechanisms.map((mech, idx) => (
-                                <div key={idx} className="group relative bg-white border border-gray-200 p-8 rounded-2xl hover:border-brand-light hover:bg-blue-50/30 transition-all hover:translate-x-2 shadow-sm hover:shadow-md">
-                                    <div className="absolute top-8 left-0 w-1.5 h-12 bg-brand rounded-r-full"></div>
+                                <div key={idx} className="group relative bg-white border border-gray-200 p-8 rounded-2xl hover:border-[#60A5FA] hover:bg-blue-50/30 transition-all hover:translate-x-2 shadow-sm hover:shadow-md">
+                                    <div className="absolute top-8 left-0 w-1.5 h-12 bg-[#3A86FF] rounded-r-full"></div>
                                     <h3 className="text-xl font-display font-bold text-gray-900 uppercase mb-3 pl-4 flex items-center gap-3">
                                         {mech.title}
                                     </h3>
@@ -243,18 +220,18 @@ export const ArticlePage: React.FC = () => {
 
                             <div className="relative z-10 grid md:grid-cols-2 gap-10 md:gap-12">
                                 <div>
-                                    <div className="flex items-center gap-3 mb-4 text-brand-dark">
+                                    <div className="flex items-center gap-3 mb-4 text-[#2563EB]">
                                         <Activity size={22} />
-                                        <h4 className="font-black uppercase tracking-widest text-sm">Știința din Spate</h4>
+                                        <h4 className="font-black uppercase tracking-widest text-sm text-inherit">Știința din Spate</h4>
                                     </div>
                                     <p className="text-gray-700 text-sm leading-7">
                                         {article.science}
                                     </p>
                                 </div>
                                 <div>
-                                    <div className="flex items-center gap-3 mb-4 text-brand-dark">
+                                    <div className="flex items-center gap-3 mb-4 text-[#2563EB]">
                                         <Target size={22} />
-                                        <h4 className="font-black uppercase tracking-widest text-sm">Ce să te aștepți</h4>
+                                        <h4 className="font-black uppercase tracking-widest text-sm text-inherit">Ce să te aștepți</h4>
                                     </div>
                                     <p className="text-gray-700 text-sm leading-7">
                                         {article.expectations}
@@ -268,10 +245,10 @@ export const ArticlePage: React.FC = () => {
                             <span className="text-gray-600 text-xs font-bold uppercase tracking-widest">Ți-a plăcut articolul?</span>
                             <div className="flex gap-4">
                                 <button onClick={() => handleShare('facebook')} className="flex items-center gap-2 px-4 py-2 bg-[#1877F2]/10 text-[#1877F2] rounded-lg hover:bg-[#1877F2] hover:text-white transition-all text-xs font-bold uppercase">
-                                    <Facebook size={16} /> Share
+                                    <Facebook size={16} aria-hidden="true" /> Distribuie
                                 </button>
                                 <button onClick={() => handleShare('whatsapp')} className="flex items-center gap-2 px-4 py-2 bg-[#25D366]/10 text-[#25D366] rounded-lg hover:bg-[#25D366] hover:text-white transition-all text-xs font-bold uppercase">
-                                    <MessageCircle size={16} /> WhatsApp
+                                    <MessageCircle size={16} aria-hidden="true" /> WhatsApp
                                 </button>
                             </div>
                         </div>
@@ -283,9 +260,9 @@ export const ArticlePage: React.FC = () => {
                         <div className="sticky top-32 p-6 bg-gray-50 border border-gray-100 rounded-2xl text-center hidden md:block shadow-sm">
                             <h3 className="text-xl font-black font-display text-gray-900 uppercase mb-4">Vrei rezultate reale?</h3>
                             <p className="text-gray-600 text-sm mb-6">Programează o ședință de încercare gratuită și simte diferența NeoBoost.</p>
-                            <button onClick={() => navigate('/oferta-speciala')} className="w-full py-4 bg-brand text-white font-black uppercase text-xs tracking-widest hover:bg-brand-dark transition-colors rounded-lg shadow-lg shadow-brand/20">
-                                Rezervă Test Gratuit
-                            </button>
+                            <Link to="/programare" className="block w-full py-4 bg-[#3A86FF] text-center text-white font-black uppercase text-xs tracking-widest hover:bg-[#2563EB] transition-colors rounded-lg shadow-lg shadow-blue-500/20">
+                                Rezervă ședința gratuită
+                            </Link>
                         </div>
 
                         {/* Related Articles */}
@@ -295,13 +272,28 @@ export const ArticlePage: React.FC = () => {
                                 {relatedArticles.map((rel, i) => (
                                     <Link key={i} to={`/articol/${rel.id}`} className="block group">
                                         <div className="aspect-video rounded-lg overflow-hidden mb-3 border border-gray-100 shadow-sm">
-                                            <img src={rel.image} alt={rel.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                                            <img src={rel.image} alt={rel.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                                         </div>
-                                        <h5 className="text-gray-900 font-bold uppercase text-sm leading-tight group-hover:text-brand transition-colors mb-1">{rel.title}</h5>
+                                        <h5 className="text-gray-900 font-bold uppercase text-sm leading-tight group-hover:text-[#3A86FF] transition-colors mb-1">{rel.title}</h5>
                                         <p className="text-gray-500 text-[11px] uppercase tracking-wider">{rel.subtitle}</p>
                                     </Link>
                                 ))}
                             </div>
+                        </div>
+
+                        {/* Ghiduri pe același subiect */}
+                        <div>
+                            <h4 className="text-gray-900 font-bold uppercase tracking-widest text-xs mb-4 border-b border-gray-100 pb-2">Ghid EMS</h4>
+                            <ul className="space-y-3">
+                                {guides.map((guide) => (
+                                    <li key={guide.to}>
+                                        <Link to={guide.to} className="group flex items-center justify-between gap-3 text-sm font-semibold text-gray-700 hover:text-[#3A86FF] transition-colors">
+                                            {guide.label}
+                                            <ArrowRight size={14} aria-hidden="true" className="shrink-0 text-[#3A86FF] group-hover:translate-x-1 transition-transform" />
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
                     </aside>
 
@@ -309,14 +301,14 @@ export const ArticlePage: React.FC = () => {
             </main>
 
             {/* Sticky Mobile CTA */}
-            <div className="fixed bottom-0 left-0 w-full p-4 bg-white/90 backdrop-blur-xl border-t border-gray-100 md:hidden z-50 flex items-center justify-between gap-4 shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
+            <div className="fixed bottom-0 left-0 w-full px-4 pt-4 pb-[calc(1rem_+_env(safe-area-inset-bottom))] bg-white/90 backdrop-blur-xl border-t border-gray-100 md:hidden z-50 flex items-center justify-between gap-4 shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
                 <div className="text-gray-900 text-xs">
-                    <p className="font-bold uppercase">Te-a convins știința?</p>
-                    <p className="text-brand text-[10px]">Încearcă gratuit o ședință.</p>
+                    <p className="font-bold uppercase text-gray-900">Te-a convins știința?</p>
+                    <p className="text-[#2563EB] text-[10px]">Încearcă gratuit o ședință.</p>
                 </div>
-                <button onClick={() => navigate('/oferta-speciala')} className="px-6 py-3 bg-brand text-white font-bold uppercase text-xs rounded shadow-lg shadow-brand/30">
+                <Link to="/programare" className="shrink-0 px-6 py-3 bg-[#3A86FF] text-white font-bold uppercase text-xs rounded shadow-lg shadow-blue-500/30">
                     Rezervă Acum
-                </button>
+                </Link>
             </div>
         </div>
     );
