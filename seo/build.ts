@@ -118,7 +118,7 @@ const offersBlock = () =>
 
 const locationsBlock = () =>
     section(
-        'Două locații în Oradea',
+        'Unde ne găsești în Oradea',
         (LOCATIONS as any[])
             .map((location) => `<h3>${text(location.name)}</h3><p>${text(location.address)}</p>${paragraph(location.description)}`)
             .join('') + `<p>Program: ${text(BRAND.schedule)}. Telefon: <a href="${PHONE_HREF}">${text(PHONE)}</a>.</p>`,
