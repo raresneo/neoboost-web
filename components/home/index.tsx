@@ -114,7 +114,7 @@ const MARQUEE_ITEMS = [
     { icon: '⭐', text: '5.0 din 5 pe Google' },
     { icon: '🕐', text: '30 minute = 4h sală' },
     { icon: '🎯', text: 'Antrenor dedicat 1:1' },
-    { icon: '📍', text: 'Oradea · Ramada & GetFit' },
+    { icon: '📍', text: 'Oradea · Hotel Ramada' },
     { icon: '🆓', text: 'Prima ședință GRATUITĂ' },
     { icon: '💪', text: 'EMS Wireless Drysuit' },
     { icon: '🏆', text: '500+ clienți transformați' },
@@ -395,8 +395,8 @@ export const Pricing: React.FC<{ session: Session | null; onOpenBooking: () => v
 
 export const Locations: React.FC<{ onOpenLocation?: (loc: any) => void }> = ({ onOpenLocation }) => (
     <Section id="locatii">
-        <Heading eyebrow="Unde ne găsești" title={<>Două locații în Oradea</>} />
-        <div className="grid gap-5 md:grid-cols-2">
+        <Heading eyebrow="Unde ne găsești" title={<>Studioul NeoBoost din Oradea</>} />
+        <div className={`grid gap-5 ${LOCATIONS.length > 1 ? 'md:grid-cols-2' : 'mx-auto max-w-2xl'}`}>
             {LOCATIONS.map((loc) => (
                 <div
                     key={loc.id}
