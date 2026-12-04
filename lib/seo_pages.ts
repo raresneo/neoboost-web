@@ -183,20 +183,19 @@ export const SEO_PAGES: SeoPageConfig[] = [
         keyword: 'Studio EMS Oradea',
         intent: 'local',
         cluster: 'studio',
-        title: 'Studio EMS Oradea: Hotel Ramada și GetFit Lotus | NeoBoost',
-        description: 'Două locații NeoBoost în Oradea: Hotel Ramada, pe Calea Aradului nr. 9, și sala GetFit din Lotus Center. Program luni-vineri 07:00-21:00, sâmbătă 10:00-14:00.',
-        h1: 'Studio EMS în Oradea: două locații',
-        intro: 'Ne găsești în două locuri din Oradea: la Hotel Ramada, pe Calea Aradului nr. 9, și în sala GetFit din Lotus Center. Alegi locația care îți vine mai la îndemână atunci când faci programarea.',
+        title: 'Studio EMS Oradea: la Hotel Ramada, Calea Aradului | NeoBoost',
+        description: 'Studioul NeoBoost din Oradea este la Hotel Ramada, pe Calea Aradului nr. 9, cu parcare. Program luni-vineri 07:00-21:00, sâmbătă 10:00-14:00.',
+        h1: 'Studio EMS în Oradea, la Hotel Ramada',
+        intro: 'Ne găsești la Hotel Ramada, pe Calea Aradului nr. 9, în Oradea. Ai parcare la hotel, iar ziua și ora le alegi atunci când faci programarea.',
         points: [
             'Hotel Ramada, Calea Aradului nr. 9, cu parcare',
-            'Sala GetFit, Lotus Center, strada Nufărului',
             'Program: luni-vineri 07:00-21:00, sâmbătă 10:00-14:00',
             'Programare pe WhatsApp sau online',
         ],
         faq: [
             {
                 q: 'Cum fac o programare?',
-                a: 'Alegi ziua și ora pe pagina de programare sau ne scrii pe WhatsApp la numărul afișat pe site. Îți confirmăm locația și intervalul.',
+                a: 'Alegi ziua și ora pe pagina de programare sau ne scrii pe WhatsApp la numărul afișat pe site. Îți confirmăm ziua și intervalul.',
             },
             {
                 q: 'La ce oră pot veni?',
@@ -204,7 +203,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
             },
         ],
         related: ['program-ems', 'ems-oradea', 'sesiune-ems'],
-        more: { label: 'Contact și locații', to: '/contact' },
+        more: { label: 'Contact și adresă', to: '/contact' },
     },
     {
         slug: 'ems-oradea',
@@ -212,7 +211,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
         intent: 'local',
         cluster: 'general',
         title: 'EMS Oradea: electrostimulare cu costum wireless uscat | NeoBoost',
-        description: `EMS în Oradea la NeoBoost: electrostimulare musculară cu costum wireless uscat și antrenor dedicat. ${SESSION_MINUTES} de minute pe ședință, două locații, prima ședință gratuită.`,
+        description: `EMS în Oradea la NeoBoost: electrostimulare musculară cu costum wireless uscat și antrenor dedicat. ${SESSION_MINUTES} de minute pe ședință, la Hotel Ramada, prima ședință gratuită.`,
         h1: 'EMS în Oradea, cu costum wireless',
         intro: 'EMS înseamnă electrostimulare musculară: un costum trimite impulsuri ușoare către mușchi în timp ce faci exerciții simple, ghidat de antrenor. La NeoBoost costumul este uscat și fără cabluri, așa că te miști liber și nu te ia frigul.',
         points: [
@@ -296,7 +295,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
         intro: `Ținem ședințe de luni până vineri între 07:00 și 21:00 și sâmbăta între 10:00 și 14:00. Îți alegi ziua și ora online, iar noi îți confirmăm locul. O ședință durează ${SESSION_MINUTES} de minute, deci încape și într-o pauză de masă.`,
         points: [
             'Alegi ziua și ora, apoi trimiți cererea pe WhatsApp',
-            'Două locații: Hotel Ramada și GetFit, Lotus Center',
+            'Locație: Hotel Ramada, Calea Aradului nr. 9',
             'Prima ședință este gratuită',
         ],
         faq: [
@@ -305,8 +304,8 @@ export const SEO_PAGES: SeoPageConfig[] = [
                 a: `Ședința durează ${SESSION_MINUTES} de minute. Cu tot cu echipare și schimbat, socotește în jur de 45 de minute.`,
             },
             {
-                q: 'În ce locație mă programez?',
-                a: 'Alegi la rezervare: Hotel Ramada, pe Calea Aradului nr. 9, sau sala GetFit din Lotus Center.',
+                q: 'Unde au loc ședințele?',
+                a: 'La Hotel Ramada, pe Calea Aradului nr. 9, în Oradea.',
             },
         ],
         related: ['studio-ems-oradea', 'sesiune-ems', 'abonamente-ems'],
