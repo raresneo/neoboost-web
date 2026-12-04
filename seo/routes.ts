@@ -148,16 +148,16 @@ const MAIN_ROUTES: SeoRoute[] = [
         kind: 'about',
         title: 'Despre NeoBoost: povestea studioului EMS din Oradea',
         description:
-            'Povestea NeoBoost Oradea: studio EMS wireless cu antrenori dedicați și două locații, la Hotel Ramada și GetFit. Prima ședință este gratuită.',
+            'Povestea NeoBoost Oradea: studio EMS wireless cu antrenori dedicați, la Hotel Ramada, pe Calea Aradului nr. 9. Prima ședință este gratuită.',
         h1: 'Despre NeoBoost Oradea',
         label: 'Despre noi',
     }),
     route({
         path: '/contact',
         kind: 'contact',
-        title: 'Contact NeoBoost Oradea: telefon, program și locații',
+        title: 'Contact NeoBoost Oradea: telefon, program și adresă',
         description:
-            'Contactează NeoBoost Oradea: Hotel Ramada, Calea Aradului nr. 9, și GetFit Lotus Center. Program luni-vineri 07:00-21:00, sâmbătă 10:00-14:00. Tel. +40 769 124 019.',
+            'Contactează NeoBoost Oradea: Hotel Ramada, Calea Aradului nr. 9. Program luni-vineri 07:00-21:00, sâmbătă 10:00-14:00. Tel. +40 769 124 019.',
         h1: 'Contact NeoBoost Oradea',
         label: 'Contact',
     }),
@@ -174,7 +174,7 @@ const MAIN_ROUTES: SeoRoute[] = [
         path: '/programare',
         kind: 'booking',
         title: 'Programează prima ședință EMS gratuită | NeoBoost Oradea',
-        description: `Alege ziua și ora pentru prima ta ședință EMS gratuită la NeoBoost Oradea. Durează ${SESSION_MINUTES} de minute, la Hotel Ramada sau GetFit Lotus Center.`,
+        description: `Alege ziua și ora pentru prima ta ședință EMS gratuită la NeoBoost Oradea. Durează ${SESSION_MINUTES} de minute, la Hotel Ramada, pe Calea Aradului nr. 9.`,
         h1: 'Programează-ți ședința',
         label: 'Programare',
     }),

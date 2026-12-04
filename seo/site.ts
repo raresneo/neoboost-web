@@ -15,7 +15,7 @@ export const SITE_LANGUAGE = 'ro-RO';
 
 export const DEFAULT_TITLE = 'Antrenament EMS Oradea în 30 de minute | NeoBoost';
 export const DEFAULT_DESCRIPTION =
-    'Studio EMS în Oradea, la Hotel Ramada și GetFit Lotus Center. Ședințe de 30 de minute cu costum wireless și antrenor dedicat. Prima ședință este gratuită.';
+    'Studio EMS în Oradea, la Hotel Ramada. Ședințe de 30 de minute cu costum wireless și antrenor dedicat. Prima ședință este gratuită.';
 
 /** Cardul social implicit, generat la build din public/hero-ems.webp. */
 export const DEFAULT_OG_IMAGE = '/og-default.jpg';
