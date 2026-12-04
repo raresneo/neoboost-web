@@ -13,7 +13,6 @@ export const Preloader = ({ onFinish }: { onFinish: () => void }) => {
             '/DSC00205.webp',
             '/DSC04717.webp',
             '/ramada.webp',
-            '/getfit.webp',
         ];
 
         let loadedCount = 0;
