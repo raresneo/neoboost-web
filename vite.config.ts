@@ -46,6 +46,12 @@ function responsiveImages(): Plugin {
   };
 }
 
+const reportPage = (title: string, lines: string[]) =>
+  '<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="robots" content="noindex">' +
+  `<title>${title}</title></head><body><h1>${title}</h1>` +
+  lines.map((l) => `<p>${l}</p>`).join('') +
+  '</body></html>';
+
 /**
  * Raport de build, doar pe preview (nu și în producție): /nb-build-report.html
  * Spune cât JS și CSS se încarcă la start (chunk-ul de intrare + tot ce importă el static)
@@ -103,15 +109,94 @@ function buildReport(): Plugin {
         ...code.map((f) => `${startJs.has(f.name) || startCss.has(f.name) ? 'START' : 'lazy'} | ${f.name} | ${f.raw} brut | ${f.gzip} gzip`),
         ...imageReport,
       ];
-      this.emitFile({
-        type: 'asset',
-        fileName: 'nb-build-report.html',
-        source:
-          '<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="robots" content="noindex">' +
-          '<title>NeoBoost build report</title></head><body><h1>NeoBoost build report</h1>' +
-          lines.map((l) => `<p>${l}</p>`).join('') +
-          '</body></html>',
-      });
+      this.emitFile({ type: 'asset', fileName: 'nb-build-report.html', source: reportPage('NeoBoost build report', lines) });
+    },
+  };
+}
+
+/**
+ * Inventar de culori, doar pe preview: /nb-color-report.html
+ * Numără, pe fișier, culorile în nuanțe de albastru rămase în cod: hexuri (#3A86FF, 0x3a86ff), rgb()/rgba()
+ * și clase Tailwind (blue, indigo, sky, cyan, slate). Doar citește fișierele, nu schimbă nimic.
+ * "Albastru" = nuanță între 170 și 285 de grade, cu saturație de cel puțin 12% (prinde și navy-ul aproape negru).
+ */
+const SCAN_EXT = /\.(tsx?|jsx?|css|html|svg|json)$/;
+const SCAN_SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.vercel', '.vscode', 'opt']);
+const SCAN_SKIP_FILES = new Set(['package-lock.json', 'package.json', 'tsconfig.json', 'lighthouse-desktop.json']);
+
+function isBlue(r: number, g: number, b: number): boolean {
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const d = max - min;
+  if (d < 3) return false;
+  const l = (max + min) / 510;
+  const s = d / (l > 0.5 ? 510 - max - min : max + min);
+  let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h *= 60;
+  if (h < 0) h += 360;
+  return s >= 0.12 && h >= 170 && h <= 285;
+}
+
+async function listSourceFiles(dir: string, out: string[]): Promise<void> {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (!SCAN_SKIP_DIRS.has(entry.name)) await listSourceFiles(full, out);
+    } else if (SCAN_EXT.test(entry.name) && !SCAN_SKIP_FILES.has(entry.name)) {
+      out.push(full);
+    }
+  }
+}
+
+function colorReport(): Plugin {
+  return {
+    name: 'nb-color-report',
+    apply: 'build',
+    enforce: 'post',
+    async generateBundle() {
+      if (process.env.VERCEL_ENV === 'production') return;
+      const files: string[] = [];
+      await listSourceFiles(__dirname, files);
+      const rows: { file: string; total: number; line: string }[] = [];
+      let grand = 0;
+      for (const file of files) {
+        const stat = await fs.stat(file);
+        if (stat.size > 400_000) continue;
+        const text = await fs.readFile(file, 'utf8');
+        const values = new Map<string, number>();
+        const classes = new Map<string, number>();
+        const bump = (map: Map<string, number>, key: string) => map.set(key, (map.get(key) || 0) + 1);
+        for (const m of text.matchAll(/(?<!&)#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])/g)) {
+          let hex = m[1];
+          if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');
+          const n = parseInt(hex.slice(0, 6), 16);
+          if (isBlue((n >> 16) & 255, (n >> 8) & 255, n & 255)) bump(values, '#' + m[1].toUpperCase());
+        }
+        for (const m of text.matchAll(/0x([0-9a-fA-F]{6})(?![0-9a-fA-F])/g)) {
+          const n = parseInt(m[1], 16);
+          if (isBlue((n >> 16) & 255, (n >> 8) & 255, n & 255)) bump(values, '0x' + m[1].toUpperCase());
+        }
+        for (const m of text.matchAll(/rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/g)) {
+          if (isBlue(+m[1], +m[2], +m[3])) bump(values, `rgb(${m[1]},${m[2]},${m[3]})`);
+        }
+        for (const m of text.matchAll(/\b(?:bg|text|border|from|via|to|ring|shadow|fill|stroke|decoration|outline|divide|accent|caret)-(blue|indigo|sky|cyan|slate)-\d{2,3}\b/g)) {
+          bump(classes, m[1]);
+        }
+        const total = [...values.values(), ...classes.values()].reduce((a, b) => a + b, 0);
+        if (!total) continue;
+        grand += total;
+        const fmt = (map: Map<string, number>) =>
+          [...map.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} x${v}`).join(', ');
+        rows.push({
+          file,
+          total,
+          line: `${path.relative(__dirname, file)} | ${total} | valori: ${fmt(values) || 'niciuna'} | clase: ${fmt(classes) || 'niciuna'}`,
+        });
+      }
+      rows.sort((a, b) => b.total - a.total);
+      const lines = [`Total: ${grand} aparitii in ${rows.length} fisiere (din ${files.length} citite)`, ...rows.map((r) => r.line)];
+      this.emitFile({ type: 'asset', fileName: 'nb-color-report.html', source: reportPage('NeoBoost color report', lines) });
     },
   };
 }
@@ -130,7 +215,7 @@ export default defineConfig(({ mode }) => {
         }
       }
     },
-    plugins: [react(), responsiveImages(), buildReport()],
+    plugins: [react(), responsiveImages(), buildReport(), colorReport()],
     define: {
       'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
