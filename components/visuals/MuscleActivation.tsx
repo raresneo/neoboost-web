@@ -178,7 +178,7 @@ export const MuscleActivation: React.FC = () => {
   return (
     <div
       style={{
-        background: "#09090B",
+        background: "#0E0C0B",
         borderRadius: 20,
         padding: 32,
         maxWidth: 480,
@@ -194,7 +194,7 @@ export const MuscleActivation: React.FC = () => {
             fontFamily: "monospace",
             fontSize: 10,
             letterSpacing: "0.25em",
-            color: "#3B82F6",
+            color: "#FF6A2B",
             textTransform: "uppercase",
             marginBottom: 6,
           }}
@@ -231,9 +231,9 @@ export const MuscleActivation: React.FC = () => {
             style={{
               padding: "6px 18px",
               borderRadius: 8,
-              border: view === v ? "1px solid rgba(59,130,246,0.6)" : "1px solid rgba(63,63,70,0.6)",
-              background: view === v ? "rgba(59,130,246,0.15)" : "transparent",
-              color: view === v ? "#93C5FD" : "#71717A",
+              border: view === v ? "1px solid rgba(255,106,43,0.6)" : "1px solid rgba(63,63,70,0.6)",
+              background: view === v ? "rgba(255,106,43,0.15)" : "transparent",
+              color: view === v ? "#FFCBA8" : "#71717A",
               fontSize: 12,
               fontWeight: 600,
               cursor: "pointer",
@@ -256,8 +256,8 @@ export const MuscleActivation: React.FC = () => {
         >
           <defs>
             <radialGradient id="muscleGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#3B82F6" />
-              <stop offset="100%" stopColor="#818CF8" />
+              <stop offset="0%" stopColor="#FF6A2B" />
+              <stop offset="100%" stopColor="#FFAE52" />
             </radialGradient>
             <filter id="glowFilter" x="-30%" y="-30%" width="160%" height="160%">
               <feGaussianBlur stdDeviation={4} result="blur" />
@@ -274,7 +274,7 @@ export const MuscleActivation: React.FC = () => {
             const isHovered = hoveredId === muscle.id;
             const someHovered = hoveredId !== null;
             const opacity = someHovered && !isHovered ? 0.3 : 1;
-            const fill = isHovered ? "url(#muscleGlow)" : "rgba(59,130,246,0.25)";
+            const fill = isHovered ? "url(#muscleGlow)" : "rgba(255,106,43,0.25)";
             const filter = isHovered ? "url(#glowFilter)" : undefined;
 
             return (
@@ -283,7 +283,7 @@ export const MuscleActivation: React.FC = () => {
                 style={{ cursor: "pointer", opacity, transition: "opacity 0.2s" }}
                 fill={fill}
                 filter={filter}
-                stroke={isHovered ? "#818CF8" : "rgba(59,130,246,0.5)"}
+                stroke={isHovered ? "#FFAE52" : "rgba(255,106,43,0.5)"}
                 strokeWidth={isHovered ? 1.5 : 1}
                 onMouseEnter={() => setHoveredId(muscle.id)}
                 onMouseLeave={() => setHoveredId(null)}
@@ -302,19 +302,19 @@ export const MuscleActivation: React.FC = () => {
               left: `${(hoveredMuscle.tooltipX / 200) * 100}%`,
               top: `${(hoveredMuscle.tooltipY / 400) * 100}%`,
               transform: "translate(-50%, -110%)",
-              background: "rgba(17,17,23,0.95)",
-              border: "1px solid rgba(59,130,246,0.3)",
+              background: "rgba(27,23,20,0.95)",
+              border: "1px solid rgba(255,106,43,0.3)",
               borderRadius: 10,
               padding: "10px 14px",
               minWidth: 160,
-              boxShadow: "0 0 20px rgba(59,130,246,0.25), 0 4px 24px rgba(0,0,0,0.6)",
+              boxShadow: "0 0 20px rgba(255,106,43,0.25), 0 4px 24px rgba(0,0,0,0.6)",
               pointerEvents: "none",
               zIndex: 10,
             }}
           >
             <p
               style={{
-                color: "#93C5FD",
+                color: "#FFCBA8",
                 fontSize: 11,
                 fontWeight: 700,
                 letterSpacing: "0.08em",
@@ -326,7 +326,7 @@ export const MuscleActivation: React.FC = () => {
             </p>
             <p style={{ color: "#E4E4E7", fontSize: 12, margin: "0 0 3px 0" }}>
               Activare EMS:{" "}
-              <span style={{ color: "#60A5FA", fontWeight: 700 }}>
+              <span style={{ color: "#FF8A52", fontWeight: 700 }}>
                 {hoveredMuscle.activation}%
               </span>
             </p>

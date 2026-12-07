@@ -5,7 +5,7 @@ import React, { useState, useRef, useEffect } from 'react';
 export const PowerBoxLifestyle = () => (
     <div className="relative w-full h-full flex items-center justify-center overflow-hidden bg-black/80 rounded-2xl">
         {/* Grid Background */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(58,134,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(58,134,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px] z-0"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,106,43,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,106,43,0.05)_1px,transparent_1px)] bg-[size:40px_40px] z-0"></div>
 
         <div className="relative w-full h-full scale-[1.05] transition-transform duration-700 group-hover:scale-[1.15]">
             <iframe
@@ -15,7 +15,7 @@ export const PowerBoxLifestyle = () => (
                 style={{ border: 0 }}
             />
             {/* Holographic Overlay */}
-            <div className="absolute inset-0 bg-[#3A86FF] mix-blend-color opacity-50"></div>
+            <div className="absolute inset-0 bg-[#FF6A2B] mix-blend-color opacity-50"></div>
             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50"></div>
             <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.5)_50%,transparent_50%)] bg-[size:100%_4px] opacity-10 pointer-events-none"></div>
         </div>
@@ -38,7 +38,7 @@ export const EMSAppUI = () => (
         {/* Header */}
         <div className="flex justify-between items-center mb-8 border-b border-white/5 pb-4">
             <div className="flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-[#3A86FF] animate-pulse"></div>
+                <div className="w-2 h-2 rounded-full bg-[#FF6A2B] animate-pulse"></div>
                 <span className="text-[8px] font-bold text-white/40 tracking-widest uppercase">ID-EMS OS v3.4.2</span>
             </div>
             <div className="flex items-center gap-6 text-[8px] text-white/20 font-bold uppercase tracking-wider">
@@ -70,7 +70,7 @@ export const EMSAppUI = () => (
                         <div className="text-[6px] text-white/30 uppercase mb-1">Channel {i + 1}</div>
                         <div className="text-sm font-bold text-white">{val}%</div>
                         <div className="h-0.5 bg-white/10 mt-2 rounded-full overflow-hidden">
-                            <div className="h-full bg-[#3A86FF]" style={{ width: `${val}%` }}></div>
+                            <div className="h-full bg-[#FF6A2B]" style={{ width: `${val}%` }}></div>
                         </div>
                     </div>
                 ))}
@@ -117,7 +117,7 @@ export const Oscilloscope = () => {
             const centerY = height / 2;
 
             ctx.beginPath();
-            ctx.strokeStyle = 'rgba(58, 134, 255, 0.4)'; // #3A86FF with low opacity
+            ctx.strokeStyle = 'rgba(255, 106, 43, 0.4)'; // accent with low opacity
             ctx.lineWidth = 1;
 
             for (let x = 0; x < width; x++) {
@@ -147,7 +147,7 @@ export const Oscilloscope = () => {
 export const TabletReal = () => (
     <div className="relative w-full h-full flex items-center justify-center overflow-hidden group bg-black/80 rounded-2xl">
         {/* Grid Background */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(58,134,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(58,134,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px] z-0"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,106,43,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,106,43,0.05)_1px,transparent_1px)] bg-[size:40px_40px] z-0"></div>
 
         <div className="relative w-full h-full scale-[1.5] transition-transform duration-700 group-hover:scale-[1.6]">
             <iframe
@@ -157,7 +157,7 @@ export const TabletReal = () => (
                 style={{ border: 0 }}
             />
             {/* Holographic Overlay */}
-            <div className="absolute inset-0 bg-[#3A86FF] mix-blend-color opacity-50"></div>
+            <div className="absolute inset-0 bg-[#FF6A2B] mix-blend-color opacity-50"></div>
             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50"></div>
             <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.5)_50%,transparent_50%)] bg-[size:100%_4px] opacity-10 pointer-events-none"></div>
         </div>
@@ -177,7 +177,7 @@ export const DrysuitLifestyle = () => {
     return (
         <div className="relative w-full h-full flex items-center justify-center overflow-hidden bg-black/80 rounded-2xl">
             {/* Grid Background */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(58,134,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(58,134,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px] z-0"></div>
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,106,43,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,106,43,0.05)_1px,transparent_1px)] bg-[size:40px_40px] z-0"></div>
 
             <div className="relative w-full h-full scale-[1.05] transition-transform duration-700 group-hover:scale-[1.1]">
                 {isYouTube ? (
@@ -201,7 +201,7 @@ export const DrysuitLifestyle = () => {
                     />
                 )}
                 {/* Holographic Overlay */}
-                <div className="absolute inset-0 bg-[#3A86FF] mix-blend-color opacity-50"></div>
+                <div className="absolute inset-0 bg-[#FF6A2B] mix-blend-color opacity-50"></div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50"></div>
                 <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.5)_50%,transparent_50%)] bg-[size:100%_4px] opacity-10 pointer-events-none"></div>
             </div>
@@ -249,7 +249,7 @@ export const TiltImage: React.FC<{ src: string; alt: string; isPowerBox?: boolea
                     <DrysuitLifestyle />
                 ) : (
                     <div className="relative w-full h-full bg-black/80 rounded-2xl overflow-hidden">
-                        <div className="absolute inset-0 bg-[linear-gradient(rgba(58,134,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(58,134,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px] z-0"></div>
+                        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,106,43,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,106,43,0.05)_1px,transparent_1px)] bg-[size:40px_40px] z-0"></div>
                         <img
                             src={src}
                             alt={alt}
@@ -260,7 +260,7 @@ export const TiltImage: React.FC<{ src: string; alt: string; isPowerBox?: boolea
                             loading="lazy"
                         />
                         {/* Holographic Overlay */}
-                        <div className="absolute inset-0 bg-[#3A86FF] mix-blend-color opacity-50"></div>
+                        <div className="absolute inset-0 bg-[#FF6A2B] mix-blend-color opacity-50"></div>
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50"></div>
                         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.5)_50%,transparent_50%)] bg-[size:100%_4px] opacity-10 pointer-events-none"></div>
                     </div>
