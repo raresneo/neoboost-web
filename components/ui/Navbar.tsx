@@ -190,7 +190,7 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                                 onClick={onOpenBooking}
                                 className={`relative rounded-full shadow-lg shadow-blue-500/20 transition-all whitespace-nowrap ${isScrolled ? '!px-6 !py-2.5' : '!px-8 !py-3'}`}
                             >
-                                <span className="mr-1.5">⚡</span> Programează-te
+                                Programează-te
                             </Button>
                         </motion.div>
                     </div>
@@ -252,13 +252,14 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                                     className={`w-full group flex items-center justify-between p-4 rounded-2xl border border-transparent transition-all duration-300 ${isLight ? 'hover:bg-white hover:shadow-lg hover:shadow-blue-500/5 hover:border-blue-100' : 'hover:bg-white/5 hover:border-white/10'}`}
                                 >
                                     <span className="flex items-center gap-4">
+                                        {/* numărul de ordine în loc de fulger */}
                                         <span className={`w-8 h-8 rounded-full font-mono text-xs flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors ${isLight ? 'bg-gray-100 text-gray-400' : 'bg-white/10 text-gray-400'}`}>
-                                            ⚡
+                                            {String(idx + 1).padStart(2, '0')}
                                         </span>
                                         <span className={`text-xl font-bold group-hover:translate-x-1 transition-all ${isLight ? 'text-gray-800 group-hover:text-gray-900' : 'text-gray-100 group-hover:text-white'}`}>{item.label}</span>
                                     </span>
-                                    <span className="w-8 h-8 rounded-full flex items-center justify-center text-gray-300 group-hover:text-yellow-500 group-hover:bg-yellow-50 transition-all opacity-0 group-hover:opacity-100 transform translate-x-[-10px] group-hover:translate-x-0">
-                                        ⚡
+                                    <span aria-hidden="true" className="w-8 h-8 rounded-full flex items-center justify-center text-gray-300 group-hover:text-yellow-500 group-hover:bg-yellow-50 transition-all opacity-0 group-hover:opacity-100 transform translate-x-[-10px] group-hover:translate-x-0">
+                                        →
                                     </span>
                                 </button>
                             ) : (
@@ -269,12 +270,12 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                                 >
                                     <span className="flex items-center gap-4">
                                         <span className={`w-8 h-8 rounded-full font-mono text-xs flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors ${isLight ? 'bg-gray-100 text-gray-400' : 'bg-white/10 text-gray-400'}`}>
-                                            ⚡
+                                            {String(idx + 1).padStart(2, '0')}
                                         </span>
                                         <span className={`text-xl font-bold group-hover:translate-x-1 transition-all ${isLight ? 'text-gray-800 group-hover:text-gray-900' : 'text-gray-100 group-hover:text-white'}`}>{item.label}</span>
                                     </span>
-                                    <span className="w-8 h-8 rounded-full flex items-center justify-center text-gray-300 group-hover:text-yellow-500 group-hover:bg-yellow-50 transition-all opacity-0 group-hover:opacity-100 transform translate-x-[-10px] group-hover:translate-x-0">
-                                        ⚡
+                                    <span aria-hidden="true" className="w-8 h-8 rounded-full flex items-center justify-center text-gray-300 group-hover:text-yellow-500 group-hover:bg-yellow-50 transition-all opacity-0 group-hover:opacity-100 transform translate-x-[-10px] group-hover:translate-x-0">
+                                        →
                                     </span>
                                 </Link>
                             )}

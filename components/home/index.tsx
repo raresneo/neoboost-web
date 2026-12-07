@@ -9,9 +9,7 @@ import {
     BRAND, UNIFIED_BENEFITS, GYM_VS_EMS, EMS_STEPS, MONTHLY_PACKAGES, LOCATIONS, FAQS,
 } from '../../constants';
 import { useStripeCheckout } from '../../lib/useStripeCheckout';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-gsap.registerPlugin(ScrollTrigger);
+import { noEmoji } from '../../lib/cleanText';
 
 /* ------------------------------------------------------------------ */
 /*  Shared helpers — single source of truth for endpoints & layout    */
@@ -19,6 +17,54 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const waLink = (text: string) =>
     `https://wa.me/${BRAND.phone.replace(/\s/g, '')}?text=${encodeURIComponent(text)}`;
+
+const prefersReducedMotion = () =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Numărul de ordine al unui card: 01, 02, 03... */
+const ordinal = (i: number) => String(i + 1).padStart(2, '0');
+
+/**
+ * Intrarea cardurilor la scroll, una după alta. IntersectionObserver + Web Animations API,
+ * în locul GSAP ScrollTrigger (care era în bundle-ul de pornire doar pentru asta).
+ * Cardurile sunt ținute ascunse tot printr-o animație, nu prin stil inline, ca hover-ul lor să rămână neatins.
+ * Fără suport în browser sau la prefers-reduced-motion, cardurile stau pur și simplu vizibile.
+ */
+function useStaggerReveal(selector: string, opts: { y: number; stagger: number; duration: number; start: number }) {
+    const ref = useRef<HTMLDivElement>(null);
+    const { y, stagger, duration, start } = opts;
+    useEffect(() => {
+        const root = ref.current;
+        if (!root || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return;
+        const items = Array.from(root.querySelectorAll<HTMLElement>(selector));
+        if (!items.length || typeof items[0].animate !== 'function') return;
+        const holds = items.map((el) => el.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, fill: 'forwards' }));
+        const io = new IntersectionObserver(
+            (entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+                io.disconnect();
+                items.forEach((el, i) => {
+                    el.animate(
+                        [
+                            { opacity: 0, transform: `translateY(${y}px)` },
+                            { opacity: 1, transform: 'translateY(0)' },
+                        ],
+                        { duration, delay: i * stagger, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+                    );
+                    holds[i].cancel();
+                });
+            },
+            // pornește când marginea de sus a grilei ajunge la `start` din înălțimea ecranului
+            { rootMargin: `0px 0px -${Math.round((1 - start) * 100)}% 0px` }
+        );
+        io.observe(root);
+        return () => {
+            io.disconnect();
+            holds.forEach((hold) => hold.cancel());
+        };
+    }, [selector, y, stagger, duration, start]);
+    return ref;
+}
 
 /* ------------------------------------------------------------------ */
 /*  CounterUp — animates a number from 0 to `end` on scroll entry     */
@@ -29,15 +75,34 @@ export const CounterUp: React.FC<{ end: number; suffix?: string }> = ({ end, suf
     useEffect(() => {
         const el = ref.current;
         if (!el) return;
-        const obj = { val: 0 };
-        const tween = gsap.to(obj, {
-            val: end,
-            duration: 2,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-            onUpdate() { el.textContent = Math.round(obj.val) + suffix; },
-        });
-        return () => { tween.kill(); };
+        const show = (value: number) => {
+            el.textContent = Math.round(value) + suffix;
+        };
+        if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+            show(end);
+            return;
+        }
+        let raf = 0;
+        const io = new IntersectionObserver(
+            (entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+                io.disconnect();
+                const t0 = performance.now();
+                const step = (now: number) => {
+                    const p = Math.min(1, (now - t0) / 2000);
+                    // aceeași curbă ca înainte (power2.out), 2 secunde
+                    show(end * (1 - Math.pow(1 - p, 2)));
+                    if (p < 1) raf = requestAnimationFrame(step);
+                };
+                raf = requestAnimationFrame(step);
+            },
+            { rootMargin: '0px 0px -12% 0px' }
+        );
+        io.observe(el);
+        return () => {
+            io.disconnect();
+            cancelAnimationFrame(raf);
+        };
     }, [end, suffix]);
     return <span ref={ref}>0{suffix}</span>;
 };
@@ -104,20 +169,19 @@ export const WhatsappCta: React.FC<{ text: string; children: React.ReactNode; cl
 );
 
 /* ------------------------------------------------------------------ */
-/*  Benefits                                                           */
-/* ------------------------------------------------------------------ */
 /*  Stats Marquee Strip                                                */
 /* ------------------------------------------------------------------ */
 
+// Aceleași texte ca înainte, fără emoticonul din fața fiecăruia.
 const MARQUEE_ITEMS = [
-    { icon: '⚡', text: '90% mușchi activați' },
-    { icon: '⭐', text: '5.0 · 127 recenzii Google' },
-    { icon: '🕐', text: '30 minute = 4h sală' },
-    { icon: '🎯', text: 'Antrenor dedicat 1:1' },
-    { icon: '📍', text: 'Oradea · Ramada & GetFit' },
-    { icon: '🆓', text: 'Prima ședință GRATUITĂ' },
-    { icon: '💪', text: 'EMS Wireless Drysuit' },
-    { icon: '🏆', text: '500+ clienți transformați' },
+    '90% mușchi activați',
+    '5.0 · 127 recenzii Google',
+    '30 minute = 4h sală',
+    'Antrenor dedicat 1:1',
+    'Oradea · Ramada & GetFit',
+    'Prima ședință GRATUITĂ',
+    'EMS Wireless Drysuit',
+    '500+ clienți transformați',
 ];
 
 export const StatsMarquee: React.FC = () => (
@@ -126,13 +190,12 @@ export const StatsMarquee: React.FC = () => (
         style={{ background: 'rgba(255,255,255,0.02)' }}
     >
         <Marquee pauseOnHover repeat={3} className="[--duration:35s]">
-            {MARQUEE_ITEMS.map((item, i) => (
+            {MARQUEE_ITEMS.map((text, i) => (
                 <span
                     key={i}
                     className="mx-8 inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)] whitespace-nowrap"
                 >
-                    <span>{item.icon}</span>
-                    {item.text}
+                    {text}
                     <span className="ml-6 text-[var(--border-subtle)]">·</span>
                 </span>
             ))}
@@ -141,21 +204,11 @@ export const StatsMarquee: React.FC = () => (
 );
 
 /* ------------------------------------------------------------------ */
+/*  Benefits                                                           */
+/* ------------------------------------------------------------------ */
 
 export const Benefits: React.FC = () => {
-    const gridRef = useRef<HTMLDivElement>(null);
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.fromTo('.benefit-card-anim',
-                { y: 40, opacity: 0 },
-                {
-                    y: 0, opacity: 1, stagger: 0.1, duration: 0.65, ease: 'power2.out',
-                    scrollTrigger: { trigger: gridRef.current, start: 'top 78%' },
-                }
-            );
-        }, gridRef);
-        return () => ctx.revert();
-    }, []);
+    const gridRef = useStaggerReveal('.benefit-card-anim', { y: 40, stagger: 100, duration: 650, start: 0.78 });
     return (
         <Section id="beneficii">
             <Heading
@@ -164,26 +217,36 @@ export const Benefits: React.FC = () => {
                 sub="Antrenamentul EMS rezolvă problemele concrete pentru care oamenii vin la noi — de la slăbire la dureri de spate."
             />
             <div ref={gridRef} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {UNIFIED_BENEFITS.map((b) => (
-                    <div
-                        key={b.id}
-                        className="benefit-card-anim group relative flex flex-col rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7 transition-all duration-150 hover:-translate-y-1 hover:border-[var(--accent-primary)] hover:shadow-[var(--shadow-lg)]"
-                    >
-                        {(b as any).badge && (
-                            <span className="absolute right-5 top-5 rounded-full bg-[var(--bg-tertiary)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
-                                {(b as any).badge}
-                            </span>
-                        )}
-                        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] transition-colors group-hover:bg-[var(--accent-primary)] group-hover:text-white">
-                            {b.icon}
+                {UNIFIED_BENEFITS.map((b, i) => {
+                    const badge = (b as any).badge ? noEmoji((b as any).badge) : '';
+                    return (
+                        <div
+                            key={b.id}
+                            className="benefit-card-anim group relative flex flex-col rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7 transition-all duration-150 hover:-translate-y-1 hover:border-[var(--accent-primary)] hover:shadow-[var(--shadow-lg)]"
+                        >
+                            {/* număr și linie fină în loc de iconiță; eticheta stă pe același rând */}
+                            <div className="mb-6 flex items-center gap-3">
+                                <span className="font-mono text-xs font-medium tabular-nums tracking-[0.2em] text-[var(--accent-primary)]">
+                                    {ordinal(i)}
+                                </span>
+                                <span
+                                    aria-hidden="true"
+                                    className="h-px flex-1 bg-[var(--border-subtle)] transition-colors duration-150 group-hover:bg-[var(--accent-primary)]"
+                                />
+                                {badge && (
+                                    <span className="rounded-full bg-[var(--bg-tertiary)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+                                        {badge}
+                                    </span>
+                                )}
+                            </div>
+                            <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent-primary)]">
+                                {noEmoji(b.subtitle)}
+                            </p>
+                            <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">{noEmoji(b.title)}</h3>
+                            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">{noEmoji(b.desc)}</p>
                         </div>
-                        <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent-primary)]">
-                            {b.subtitle}
-                        </p>
-                        <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">{b.title}</h3>
-                        <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">{b.desc}</p>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
         </Section>
     );
@@ -210,8 +273,7 @@ export const Comparison: React.FC = () => (
                     key={i}
                     className="grid grid-cols-12 items-center border-b border-[var(--border-subtle)] last:border-0 transition-colors hover:bg-[var(--bg-secondary)]"
                 >
-                    <div className="col-span-4 flex items-center gap-3 p-4 md:p-5">
-                        <span className="hidden text-[var(--accent-primary)] sm:block">{row.icon}</span>
+                    <div className="col-span-4 p-4 md:p-5">
                         <span className="text-sm font-semibold text-[var(--text-primary)]">{row.feature}</span>
                     </div>
                     <div className="col-span-4 p-3 text-center md:p-5">
@@ -237,19 +299,7 @@ export const Comparison: React.FC = () => (
 /* ------------------------------------------------------------------ */
 
 export const HowItWorks: React.FC = () => {
-    const stepsRef = useRef<HTMLDivElement>(null);
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.fromTo('.step-card-anim',
-                { y: 30, opacity: 0 },
-                {
-                    y: 0, opacity: 1, stagger: 0.15, duration: 0.6, ease: 'power2.out',
-                    scrollTrigger: { trigger: stepsRef.current, start: 'top 80%' },
-                }
-            );
-        }, stepsRef);
-        return () => ctx.revert();
-    }, []);
+    const stepsRef = useStaggerReveal('.step-card-anim', { y: 30, stagger: 150, duration: 600, start: 0.8 });
     return (
         <Section id="metoda">
             <Heading eyebrow="Cum funcționează" title={<>Prima ta ședință,<br />pas cu pas</>} />
@@ -259,12 +309,11 @@ export const HowItWorks: React.FC = () => {
                         key={s.id}
                         className="step-card-anim relative rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7"
                     >
+                        {/* numărul pasului și o linie fină, fără iconiță */}
                         <span className="font-display text-5xl font-black text-[var(--bg-tertiary)]">{s.id}</span>
-                        <div className="-mt-4 mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]">
-                            {s.icon}
-                        </div>
-                        <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">{s.title}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{s.description}</p>
+                        <span aria-hidden="true" className="mb-4 mt-1 block h-px w-10 bg-[var(--accent-primary)]" />
+                        <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">{noEmoji(s.title)}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{noEmoji(s.description)}</p>
                     </div>
                 ))}
             </div>
@@ -393,11 +442,19 @@ export const Pricing: React.FC<{ session: Session | null; onOpenBooking: () => v
 /*  Locations                                                         */
 /* ------------------------------------------------------------------ */
 
+// Aceleași locații, cu numele, descrierea și avantajele fără emoticoane. Varianta curată ajunge și în fereastra locației.
+const CLEAN_LOCATIONS = LOCATIONS.map((loc) => ({
+    ...loc,
+    name: noEmoji(loc.name),
+    description: noEmoji(loc.description),
+    perks: loc.perks.map(noEmoji),
+}));
+
 export const Locations: React.FC<{ onOpenLocation?: (loc: any) => void }> = ({ onOpenLocation }) => (
     <Section id="locatii">
         <Heading eyebrow="Unde ne găsești" title={<>Două locații în Oradea</>} />
         <div className="grid gap-5 md:grid-cols-2">
-            {LOCATIONS.map((loc) => (
+            {CLEAN_LOCATIONS.map((loc) => (
                 <div
                     key={loc.id}
                     className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7"
@@ -461,8 +518,12 @@ export const Faq: React.FC = () => {
                                 aria-expanded={isOpen}
                                 className="flex w-full items-center gap-4 py-5 text-left"
                             >
-                                <span className={`shrink-0 transition-colors ${isOpen ? 'text-[var(--accent-primary)]' : 'text-[var(--text-disabled)]'}`}>
-                                    {f.icon}
+                                {/* numărul întrebării în loc de iconiță */}
+                                <span
+                                    aria-hidden="true"
+                                    className={`w-8 shrink-0 font-mono text-xs font-medium tabular-nums transition-colors ${isOpen ? 'text-[var(--accent-primary)]' : 'text-[var(--text-disabled)]'}`}
+                                >
+                                    {ordinal(i)}
                                 </span>
                                 <h3 className="flex-1 font-display text-base font-bold text-[var(--text-primary)] md:text-lg">
                                     {f.question}
