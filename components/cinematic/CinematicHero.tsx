@@ -90,7 +90,7 @@ const Mono: React.FC<{ text: string; t: number; start: number; end: number; clas
     // citire de aparat: cip cu LED verde, textul se „tastează”
     return (
         <div
-            className={`nb-mono inline-flex items-center gap-3 rounded-full border border-white/10 bg-[#0B0F1C]/70 px-4 py-2 text-[13px] uppercase tracking-[0.2em] text-[var(--text-secondary)] ${className}`}
+            className={`nb-mono inline-flex items-center gap-3 rounded-full border border-white/10 bg-[#1B1714]/70 px-4 py-2 text-[13px] uppercase tracking-[0.2em] text-[var(--text-secondary)] ${className}`}
             style={{ opacity: 1 - seg(t, end, end + 0.4) }}
         >
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#39F5A0] shadow-[0_0_10px_#39F5A0]" />
@@ -103,9 +103,9 @@ const Mono: React.FC<{ text: string; t: number; start: number; end: number; clas
 };
 
 const display = 'nb-display font-bold uppercase leading-[0.86] tracking-[-0.045em]';
-/** Cifrele mari primesc o „extrudare” 3D: straturi albastre în spate, ca un relief. */
+/** Cifrele mari primesc o „extrudare” 3D: straturi chihlimbar în spate, ca un relief. */
 const extrude: React.CSSProperties = {
-    textShadow: '0 1px 0 #C9DAFF, 0 2px 0 #8FB4FF, 0 4px 0 #3A86FF, 0 6px 0 #2A6AD6, 0 8px 0 #1C4FA8, 0 10px 0 #12306B, 0 26px 50px rgba(58,134,255,0.38)',
+    textShadow: '0 1px 0 #FFE1CC, 0 2px 0 #FFB48C, 0 4px 0 #FF6A2B, 0 6px 0 #D9531A, 0 8px 0 #A83709, 0 10px 0 #6E270C, 0 26px 50px rgba(255,106,43,0.34)',
 };
 const perspective: React.CSSProperties = { perspective: '1100px' };
 
@@ -199,10 +199,10 @@ const SceneFour: React.FC<{ t: number; photo: string }> = ({ t, photo }) => {
             >
                 <div className="absolute inset-0 overflow-hidden" style={{ clipPath: toClip(pts) }}>
                     <img src={photo} alt="" decoding="async" className="h-full w-full object-cover" style={{ transform: `scale(${kb})` }} />
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#06070B]/50 via-transparent to-[#3A86FF]/15" />
+                    <div className="absolute inset-0 bg-gradient-to-tr from-[#0E0C0B]/50 via-transparent to-[#FF6A2B]/15" />
                 </div>
                 <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <polygon points={toPoints(pts, 50, 50, 50, 50)} fill="none" stroke="#3A86FF" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 2 }} />
+                    <polygon points={toPoints(pts, 50, 50, 50, 50)} fill="none" stroke="#FF6A2B" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 2 }} />
                 </svg>
             </div>
         </div>
@@ -219,14 +219,14 @@ const SceneFive: React.FC<{ t: number; onCta: () => void }> = ({ t, onCta }) => 
                 <div className={`${display} text-[clamp(36px,5.2vw,80px)] tracking-[-0.02em] text-[var(--text-primary)]`}>
                     <Letters text="Prima ședință e" t={t} start={12.1} end={99} stagger={0.025} out="none" />
                 </div>
-                <div className={`${display} mt-1 text-[clamp(72px,15vw,230px)] text-[var(--accent-primary)]`} style={{ textShadow: '0 0 60px rgba(58,134,255,0.45)' }}>
+                <div className={`${display} mt-1 text-[clamp(72px,15vw,230px)] text-[var(--accent-primary)]`} style={{ textShadow: '0 0 60px rgba(255,106,43,0.4)' }}>
                     <Letters text="gratuită" t={t} start={12.4} end={99} stagger={0.06} dur={0.85} inn="slam" out="none" />
                 </div>
                 <button
                     type="button"
                     onClick={onCta}
                     tabIndex={t > 13 ? 0 : -1}
-                    className="pointer-events-auto mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--accent-primary)] px-8 py-4 nb-display text-[16px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_0_40px_rgba(58,134,255,0.55)] transition-colors hover:bg-[var(--accent-secondary)]"
+                    className="pointer-events-auto mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--accent-primary)] px-8 py-4 nb-display text-[16px] font-bold uppercase tracking-[0.06em] text-[var(--on-accent)] shadow-[0_0_40px_rgba(255,106,43,0.5)] transition-colors hover:bg-[var(--accent-secondary)]"
                     style={{ transform: `scale(${btn})`, opacity: clamp(btn) }}
                 >
                     Rezervă ședința gratuită <span aria-hidden="true">→</span>
@@ -252,8 +252,8 @@ const Cuts: React.FC<{ t: number }> = ({ t }) => {
     const rot = p * Math.PI * 0.6;
     return (
         <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice" style={{ opacity: Math.sin(Math.PI * p) }}>
-            <polygon points={toPoints(pts, 0, 0, s, s, rot)} fill="none" stroke="#3A86FF" strokeWidth={lerp(0.6, 3, p)} />
-            <polygon points={toPoints(pts, 0, 0, s * 0.82, s * 0.82, -rot)} fill="none" stroke="#BFD4FF" strokeWidth={lerp(0.3, 1.2, p)} opacity="0.6" />
+            <polygon points={toPoints(pts, 0, 0, s, s, rot)} fill="none" stroke="#FF6A2B" strokeWidth={lerp(0.6, 3, p)} />
+            <polygon points={toPoints(pts, 0, 0, s * 0.82, s * 0.82, -rot)} fill="none" stroke="#FFD9C2" strokeWidth={lerp(0.3, 1.2, p)} opacity="0.6" />
         </svg>
     );
 };
@@ -269,7 +269,7 @@ const ScrollCue: React.FC = () => {
         >
             <span className="nb-mono text-[12px] uppercase tracking-[0.3em] text-[var(--text-secondary)]">Scroll</span>
             <span className="relative h-12 w-px overflow-hidden bg-white/15">
-                <span className="nb-scroll-dot absolute left-0 top-0 h-4 w-px bg-[var(--accent-primary)] shadow-[0_0_8px_#3A86FF]" />
+                <span className="nb-scroll-dot absolute left-0 top-0 h-4 w-px bg-[var(--accent-primary)] shadow-[0_0_8px_#FF6A2B]" />
             </span>
         </div>
     );
@@ -363,7 +363,7 @@ export const CinematicHero: React.FC<{ onOpenBooking?: () => void; photo?: strin
                     className="pointer-events-none absolute inset-0"
                     style={{
                         background:
-                            'radial-gradient(ellipse 75% 65% at 50% 46%, rgba(6,7,11,0) 45%, rgba(6,7,11,0.7) 100%), linear-gradient(180deg, rgba(6,7,11,0) 78%, #06070B 100%)',
+                            'radial-gradient(ellipse 75% 65% at 50% 46%, rgba(14,12,11,0) 45%, rgba(14,12,11,0.7) 100%), linear-gradient(180deg, rgba(14,12,11,0) 78%, #0E0C0B 100%)',
                     }}
                 />
                 <Overlay onCta={onCta} photo={photo} />

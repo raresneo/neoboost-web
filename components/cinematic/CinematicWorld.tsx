@@ -26,9 +26,10 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { clock, DURATION, seg, easeOutExpo, easeInOut, clamp } from './timeline';
 
-const INK = 0x06070b;
-const CURRENT = 0x3a86ff;
-const ION = 0xbfd4ff;
+// Paleta 2: negru cald + chihlimbar. INK = fundalul, CURRENT = accentul, ION = lumina caldă deschisă.
+const INK = 0x0e0c0b;
+const CURRENT = 0xff6a2b;
+const ION = 0xffd9c2;
 
 function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
     const isMobile = window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
@@ -52,7 +53,7 @@ function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
     const point = new THREE.PointLight(CURRENT, 40, 30, 1.6);
     point.position.set(0, 2.4, 1.5);
     scene.add(point);
-    const rim = new THREE.DirectionalLight(0xdde6ff, 1.2);
+    const rim = new THREE.DirectionalLight(0xffe9d6, 1.2);
     rim.position.set(-5, 6, -4);
     scene.add(rim);
 
@@ -62,7 +63,7 @@ function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
     for (let z = 12; z >= -160; z -= 1) gridPts.push(-60, 0, z, 60, 0, z);
     const gridGeo = new THREE.BufferGeometry();
     gridGeo.setAttribute('position', new THREE.Float32BufferAttribute(gridPts, 3));
-    const grid = new THREE.LineSegments(gridGeo, new THREE.LineBasicMaterial({ color: 0x1b2c55, transparent: true, opacity: 0.5 }));
+    const grid = new THREE.LineSegments(gridGeo, new THREE.LineBasicMaterial({ color: 0x4a2a17, transparent: true, opacity: 0.5 }));
     grid.position.y = -0.6;
     scene.add(grid);
 
@@ -78,7 +79,7 @@ function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
         const g = new THREE.Group();
         g.position.set(x, 0, Math.abs(x) * 0.28);
         const bar = new THREE.Mesh(barGeo, new THREE.MeshPhysicalMaterial({
-            color: 0x0a1630, emissive: CURRENT, emissiveIntensity: 0.4,
+            color: 0x1f120b, emissive: CURRENT, emissiveIntensity: 0.4,
             metalness: 0.7, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.15, envMapIntensity: 1.1,
         }));
         const cap = new THREE.Mesh(capGeo, new THREE.MeshBasicMaterial({ color: ION, transparent: true, opacity: 1 }));
@@ -94,7 +95,7 @@ function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
     const crystal = new THREE.Mesh(
         new THREE.IcosahedronGeometry(0.62, 0),
         new THREE.MeshPhysicalMaterial({
-            color: 0x0d1f45, emissive: CURRENT, emissiveIntensity: 0.25, metalness: 0.9, roughness: 0.08,
+            color: 0x2b160a, emissive: CURRENT, emissiveIntensity: 0.25, metalness: 0.9, roughness: 0.08,
             clearcoat: 1, flatShading: true, envMapIntensity: 1.6,
         })
     );
@@ -396,14 +397,14 @@ export const CinematicWorld: React.FC = () => {
                 aria-hidden="true"
                 style={{
                     position: 'fixed', inset: 0, width: '100vw', height: '100vh', zIndex: -1, display: 'block',
-                    background: '#06070B', opacity: 0, transition: 'opacity 1.4s ease',
+                    background: '#0E0C0B', opacity: 0, transition: 'opacity 1.4s ease',
                 }}
             />
             {/* văl care se îndesește la scroll, ca textul secțiunilor să rămână lizibil peste 3D */}
             <div
                 ref={veilRef}
                 aria-hidden="true"
-                style={{ position: 'fixed', inset: 0, zIndex: -1, background: '#06070B', opacity: 0, pointerEvents: 'none' }}
+                style={{ position: 'fixed', inset: 0, zIndex: -1, background: '#0E0C0B', opacity: 0, pointerEvents: 'none' }}
             />
         </>,
         document.body
