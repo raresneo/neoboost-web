@@ -8,7 +8,7 @@ interface RadarChartProps {
     className?: string;
 }
 
-export const RadarChart: React.FC<RadarChartProps> = ({ data, color = '#3A86FF', className = '' }) => {
+export const RadarChart: React.FC<RadarChartProps> = ({ data, color = '#FF6A2B', className = '' }) => {
     const [animationProgress, setAnimationProgress] = useState(0);
 
     useEffect(() => {
@@ -93,7 +93,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({ data, color = '#3A86FF',
                     fillOpacity="0.2"
                     stroke={color}
                     strokeWidth="2"
-                    className="transition-all duration-1000 ease-out drop-shadow-[0_0_8px_rgba(58,134,255,0.5)]"
+                    className="transition-all duration-1000 ease-out drop-shadow-[0_0_8px_rgba(255,106,43,0.5)]"
                 />
 
                 {/* Data Points (Dots) */}
