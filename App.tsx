@@ -19,7 +19,7 @@ const ProgramsPage = lazy(() => import('./pages/ProgramsPage').then(module => ({
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then(module => ({ default: module.ServicesPage })));
 const PricingPage = lazy(() => import('./pages/PricingPage').then(module => ({ default: module.PricingPage })));
 const OfertaTreiPlusUnuPage = lazy(() => import('./pages/OfertaTreiPlusUnuPage').then(module => ({ default: module.OfertaTreiPlusUnuPage })));
-const AntrenamentFaraCostumPage = lazy(() => import('./pages/AntrenamentFaraCostumPage').then(module => ({ default: module.AntrenamentFaraCostumPage })));
+const AntrenamentFunctionalKinetoterapiePage = lazy(() => import('./pages/AntrenamentFunctionalKinetoterapiePage').then(module => ({ default: module.AntrenamentFunctionalKinetoterapiePage })));
 const BookingPage = lazy(() => import('./pages/BookingPage').then(module => ({ default: module.BookingPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(module => ({ default: module.ContactPage })));
 const DespreNoiPage = lazy(() => import('./pages/DespreNoiPage').then(module => ({ default: module.DespreNoiPage })));
@@ -102,9 +102,9 @@ const App: React.FC = () => {
                   <OfertaTreiPlusUnuPage />
                 </Suspense>
               } />
-              <Route path="antrenament-fara-costum" element={
+              <Route path="antrenament-functional-kinetoterapie" element={
                 <Suspense fallback={<SkeletonLoader />}>
-                  <AntrenamentFaraCostumPage />
+                  <AntrenamentFunctionalKinetoterapiePage />
                 </Suspense>
               } />
               <Route path="contact" element={
