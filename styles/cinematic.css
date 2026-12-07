@@ -3,33 +3,159 @@
  * Fișier separat (nu în index.css), importat din App.tsx, ca să nu intre în conflict cu PR #6.
  * Regulile sunt în afara oricărui @layer, deci bat utilitarele Tailwind fără !important.
  *
- * Paletă: Ink #06070B · Current #3A86FF · Ion #E8EEFF · Steel #B4BCD0 · LED #39F5A0 · Panel #0B0F1C
+ * Paletă 2 (negru cald + chihlimbar): Fundal #0E0C0B · Suprafață #1B1714 · Text #F4EAD9 · Accent #FF6A2B · LED #39F5A0
+ * Contrast (WCAG): text pe fundal 16,4:1 · accent ca text pe fundal 6,8:1 · text închis pe buton accent 6,8:1.
+ * Albul pe accent are doar 2,9:1, de aceea textul de pe butoanele accent e închis (--on-accent).
  * Fonturi: Space Grotesk (titluri și text) + Azeret Mono (cifre, etichete, tot ce e „citire de aparat”)
  */
 
 html:root:not([data-theme="light"]) {
-  --bg-primary: #06070B;
-  --bg-secondary: #0B0F1C;
-  --bg-tertiary: #131A2C;
+  --bg-primary: #0E0C0B;
+  --bg-secondary: #1B1714;
+  --bg-tertiary: #2A231E;
 
-  --text-primary: #E8EEFF;
-  --text-secondary: #B4BCD0;
-  --text-muted: #949CB2;
-  --text-disabled: #5A6278;
+  --text-primary: #F4EAD9;
+  --text-secondary: #CDBFAA;
+  --text-muted: #A89A86;
+  --text-disabled: #968A78;
 
-  --accent-primary: #3A86FF;
-  --accent-secondary: #5A9BFF;
-  --accent-glow: rgba(58, 134, 255, 0.22);
+  --accent-primary: #FF6A2B;
+  --accent-secondary: #FF8A52;
+  --accent-glow: rgba(255, 106, 43, 0.22);
+  --on-accent: #0E0C0B;
 
   --success: #39F5A0;
 
   --radius-lg: 18px;
   --radius-xl: 28px;
 
-  --border-subtle: rgba(232, 238, 255, 0.09);
-  --glass-bg: rgba(11, 15, 28, 0.72);
-  --glass-border: rgba(232, 238, 255, 0.1);
-  --shadow-glow: 0 0 40px rgba(58, 134, 255, 0.25);
+  --border-subtle: rgba(244, 234, 217, 0.09);
+  --glass-bg: rgba(27, 23, 20, 0.72);
+  --glass-border: rgba(244, 234, 217, 0.1);
+  --shadow-glow: 0 0 40px rgba(255, 106, 43, 0.25);
+}
+
+/*
+ * Culorile Tailwind din familiile albastre (blue, indigo, sky, cyan) și griurile albăstrui (slate, gray)
+ * sunt redefinite aici, o singură dată. Clasele vechi din componente (bg-blue-600, text-blue-400,
+ * border-slate-700 etc.) rămân cu același nume, dar se văd în chihlimbar și în griuri calde.
+ * Tokenii --nb-* sunt pentru panourile albe (calendar, modalul de locații), aceleași în ambele teme.
+ */
+:root {
+  --nb-amber: #FF6A2B;
+  --nb-amber-hover: #FF8A52;
+  --nb-amber-ink: #B53C0B;
+  --nb-on-amber: #0E0C0B;
+
+  --color-blue-50: #FFF4EC;
+  --color-blue-100: #FFE5D3;
+  --color-blue-200: #FFCBA8;
+  --color-blue-300: #FFAA7A;
+  --color-blue-400: #FF8A52;
+  --color-blue-500: #FF6A2B;
+  --color-blue-600: #C8430D;
+  --color-blue-700: #A83709;
+  --color-blue-800: #8A2F0B;
+  --color-blue-900: #6E270C;
+  --color-blue-950: #3D1506;
+
+  --color-indigo-50: #FFF4EC;
+  --color-indigo-100: #FFE5D3;
+  --color-indigo-200: #FFCBA8;
+  --color-indigo-300: #FFAA7A;
+  --color-indigo-400: #FF8A52;
+  --color-indigo-500: #FF6A2B;
+  --color-indigo-600: #C8430D;
+  --color-indigo-700: #A83709;
+  --color-indigo-800: #8A2F0B;
+  --color-indigo-900: #6E270C;
+  --color-indigo-950: #3D1506;
+
+  --color-sky-50: #FFF6EA;
+  --color-sky-100: #FFEBD1;
+  --color-sky-200: #FFD9A8;
+  --color-sky-300: #FFC47A;
+  --color-sky-400: #FFAE52;
+  --color-sky-500: #FF9633;
+  --color-sky-600: #C8430D;
+  --color-sky-700: #A8560C;
+  --color-sky-800: #86450D;
+  --color-sky-900: #6B380E;
+  --color-sky-950: #3B1D05;
+
+  --color-cyan-50: #FFF6EA;
+  --color-cyan-100: #FFEBD1;
+  --color-cyan-200: #FFD9A8;
+  --color-cyan-300: #FFC47A;
+  --color-cyan-400: #FFAE52;
+  --color-cyan-500: #FF9633;
+  --color-cyan-600: #C8430D;
+  --color-cyan-700: #A8560C;
+  --color-cyan-800: #86450D;
+  --color-cyan-900: #6B380E;
+  --color-cyan-950: #3B1D05;
+
+  --color-slate-50: #FAFAF9;
+  --color-slate-100: #F5F5F4;
+  --color-slate-200: #E7E5E4;
+  --color-slate-300: #D6D3D1;
+  --color-slate-400: #A8A29E;
+  --color-slate-500: #78716C;
+  --color-slate-600: #57534E;
+  --color-slate-700: #44403C;
+  --color-slate-800: #292524;
+  --color-slate-900: #1C1917;
+  --color-slate-950: #0C0A09;
+
+  --color-gray-50: #FAFAF9;
+  --color-gray-100: #F5F5F4;
+  --color-gray-200: #E7E5E4;
+  --color-gray-300: #D6D3D1;
+  --color-gray-400: #A8A29E;
+  --color-gray-500: #78716C;
+  --color-gray-600: #57534E;
+  --color-gray-700: #44403C;
+  --color-gray-800: #292524;
+  --color-gray-900: #1C1917;
+  --color-gray-950: #0C0A09;
+}
+
+/*
+ * Text pe umplutură accent. Albul pe #FF6A2B are 2,9:1 (pică), negrul cald are 6,8:1.
+ * Regula prinde orice element umplut cu accentul, chiar dacă are text-white în clasă.
+ * Pe tema deschisă accentul e mai închis (#B53C0B), iar --on-accent devine alb (5,8:1).
+ */
+[class~="bg-[var(--accent-primary)]"],
+[class~="bg-[var(--accent-secondary)]"],
+[class~="bg-[var(--accent)]"],
+[class~="bg-[var(--neon-accent)]"],
+[class~="hover:bg-[var(--accent-primary)]"]:hover,
+[class~="hover:bg-[var(--accent-secondary)]"]:hover,
+.group:hover [class~="group-hover:bg-[var(--accent-primary)]"] {
+  color: var(--on-accent);
+}
+
+/* La fel pentru umpluturile Tailwind care acum sunt chihlimbar deschis (treptele 400 și 500).
+ * Treptele 600+ sunt destul de închise ca albul să treacă (4,9:1 pe 600), deci rămân cu text alb. */
+[class~="bg-blue-400"],
+[class~="bg-blue-500"],
+[class~="bg-indigo-400"],
+[class~="bg-indigo-500"],
+[class~="bg-sky-400"],
+[class~="bg-sky-500"],
+[class~="bg-cyan-400"],
+[class~="bg-cyan-500"],
+[class~="hover:bg-blue-400"]:hover,
+[class~="hover:bg-blue-500"]:hover,
+[class~="hover:bg-indigo-500"]:hover,
+[class~="hover:bg-cyan-500"]:hover,
+[class~="to-blue-400"]:not([class~="text-transparent"]),
+[class~="to-blue-500"]:not([class~="text-transparent"]),
+[class~="from-blue-400"]:not([class~="text-transparent"]),
+[class~="from-blue-500"]:not([class~="text-transparent"]),
+[class~="to-cyan-400"]:not([class~="text-transparent"]),
+[class~="to-cyan-500"]:not([class~="text-transparent"]) {
+  color: var(--nb-on-amber);
 }
 
 body {
@@ -76,12 +202,12 @@ h2.font-display {
 }
 
 ::selection {
-  background: #3A86FF;
-  color: #06070B;
+  background: #FF6A2B;
+  color: #0E0C0B;
 }
 
 footer {
-  background-color: #04050A;
+  background-color: #090807;
 }
 
 /* Sunetul ambient a fost scos: ascundem și butoanele lui din Navbar (desktop + mobil). */
@@ -104,7 +230,7 @@ button[aria-label="Dezactivează sunetul ambient"] {
 
 /* Fără backdrop-filter: blur peste un canvas WebGL animat se recalcula la fiecare cadru și bloca scroll-ul. */
 .nb-cinematic-home section.bg-\[var\(--bg-secondary\)\] {
-  background-color: rgba(11, 15, 28, 0.86);
+  background-color: rgba(27, 23, 20, 0.86);
 }
 
 /* Efecte vechi din Layout care rulau peste lumea 3D și dublau munca GPU-ului:
@@ -122,34 +248,34 @@ body:has(.nb-cinematic-home) div.fixed.top-0.left-0.w-full.h-full.overflow-hidde
 
 /* Cardurile (beneficii, pași, prețuri, locații, tabel): panou închis cu muchie de lumină sus */
 .nb-cinematic-home [class*="rounded-[var(--radius-lg)]"][class*="border"] {
-  background-color: #090C16;
-  background-image: linear-gradient(180deg, rgba(232, 238, 255, 0.045) 0%, rgba(232, 238, 255, 0) 38%);
-  box-shadow: inset 0 1px 0 rgba(232, 238, 255, 0.07), 0 24px 48px -32px rgba(0, 0, 0, 0.9);
+  background-color: #141110;
+  background-image: linear-gradient(180deg, rgba(244, 234, 217, 0.045) 0%, rgba(244, 234, 217, 0) 38%);
+  box-shadow: inset 0 1px 0 rgba(244, 234, 217, 0.07), 0 24px 48px -32px rgba(0, 0, 0, 0.9);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
 .nb-cinematic-home [class*="rounded-[var(--radius-lg)]"][class*="border"]:hover {
-  box-shadow: inset 0 1px 0 rgba(232, 238, 255, 0.1), 0 0 0 1px rgba(58, 134, 255, 0.35), 0 30px 60px -30px rgba(58, 134, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(244, 234, 217, 0.1), 0 0 0 1px rgba(255, 106, 43, 0.35), 0 30px 60px -30px rgba(255, 106, 43, 0.45);
 }
 
 /* Cardul recomandat strălucește și în repaus */
 .nb-cinematic-home [class*="rounded-[var(--radius-lg)]"][class*="border-[var(--accent-primary)]"] {
-  background-image: linear-gradient(180deg, rgba(58, 134, 255, 0.14) 0%, rgba(58, 134, 255, 0) 45%);
-  box-shadow: inset 0 1px 0 rgba(232, 238, 255, 0.12), 0 30px 70px -30px rgba(58, 134, 255, 0.6);
+  background-image: linear-gradient(180deg, rgba(255, 106, 43, 0.14) 0%, rgba(255, 106, 43, 0) 45%);
+  box-shadow: inset 0 1px 0 rgba(244, 234, 217, 0.12), 0 30px 70px -30px rgba(255, 106, 43, 0.5);
 }
 
 /* Iconițele din carduri: cip cu contur și halou */
 .nb-cinematic-home .bg-\[var\(--accent-primary\)\]\/10 {
-  box-shadow: inset 0 0 0 1px rgba(58, 134, 255, 0.3), 0 0 24px -6px rgba(58, 134, 255, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 106, 43, 0.3), 0 0 24px -6px rgba(255, 106, 43, 0.45);
 }
 
-/* Cifrele pașilor (01, 02…): contur albastru în loc de gri aproape invizibil */
+/* Cifrele pașilor (01, 02…): contur chihlimbar în loc de gri aproape invizibil */
 .nb-cinematic-home span.font-display.text-5xl.text-\[var\(--bg-tertiary\)\] {
   display: block;
   margin-bottom: 1.5rem;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(58, 134, 255, 0.6);
+  -webkit-text-stroke: 1px rgba(255, 106, 43, 0.6);
 }
 
 /* Eyebrow-urile titlurilor: linii de citire de o parte și de alta */
@@ -169,46 +295,46 @@ body:has(.nb-cinematic-home) div.fixed.top-0.left-0.w-full.h-full.overflow-hidde
   margin-left: 0;
 }
 
-/* Butoanele principale: volum (lumină sus) și halou albastru, pe tot site-ul */
+/* Butoanele principale: volum (lumină sus) și halou chihlimbar, pe tot site-ul */
 a.rounded-full.bg-\[var\(--accent-primary\)\],
 button.rounded-full.bg-\[var\(--accent-primary\)\] {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 55%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 30px -10px rgba(58, 134, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 30px -10px rgba(255, 106, 43, 0.7);
 }
 
 a.rounded-full.bg-\[var\(--accent-primary\)\]:hover,
 button.rounded-full.bg-\[var\(--accent-primary\)\]:hover {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 14px 40px -8px rgba(58, 134, 255, 0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 14px 40px -8px rgba(255, 106, 43, 0.9);
 }
 
-/* CTA-ul final: panou închis cu lumină albastră de sus, nu bloc alb peste tema dark */
+/* CTA-ul final: panou închis cu lumină caldă de sus, nu bloc alb peste tema dark */
 .nb-cinematic-home div.bg-\[var\(--text-primary\)\][class*="rounded-[var(--radius-xl)]"] {
-  background: radial-gradient(120% 90% at 50% 0%, rgba(58, 134, 255, 0.3) 0%, rgba(58, 134, 255, 0) 58%), #0B0F1C;
-  border-color: rgba(58, 134, 255, 0.35);
-  box-shadow: inset 0 1px 0 rgba(232, 238, 255, 0.1), 0 40px 120px -40px rgba(58, 134, 255, 0.6);
+  background: radial-gradient(120% 90% at 50% 0%, rgba(255, 106, 43, 0.26) 0%, rgba(255, 106, 43, 0) 58%), #1B1714;
+  border-color: rgba(255, 106, 43, 0.35);
+  box-shadow: inset 0 1px 0 rgba(244, 234, 217, 0.1), 0 40px 120px -40px rgba(255, 106, 43, 0.5);
 }
 
 .nb-cinematic-home div.bg-\[var\(--text-primary\)\] h2.text-\[var\(--bg-primary\)\] {
-  color: #E8EEFF;
+  color: #F4EAD9;
 }
 
 .nb-cinematic-home div.bg-\[var\(--text-primary\)\] p.text-\[var\(--text-disabled\)\],
 .nb-cinematic-home div.bg-\[var\(--text-primary\)\] .text-\[var\(--bg-tertiary\)\] {
-  color: #B4BCD0;
+  color: #CDBFAA;
 }
 
 .nb-cinematic-home div.bg-\[var\(--text-primary\)\] a.text-\[var\(--bg-tertiary\)\]:hover {
-  color: #E8EEFF;
+  color: #F4EAD9;
 }
 
 /* Focus vizibil la tastatură și scrollbar în ton cu tema */
 :focus-visible {
-  outline: 2px solid #3A86FF;
+  outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
 }
 
 html {
-  scrollbar-color: #24304F #06070B;
+  scrollbar-color: #3A3029 #0E0C0B;
   scrollbar-width: thin;
 }
 
@@ -281,9 +407,9 @@ html {
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(60% 42% at 50% 40%, rgba(58, 134, 255, 0.2) 0%, rgba(58, 134, 255, 0) 70%),
-    radial-gradient(90% 55% at 50% 108%, rgba(58, 134, 255, 0.16) 0%, rgba(6, 7, 11, 0) 62%),
-    #06070B;
+    radial-gradient(60% 42% at 50% 40%, rgba(255, 106, 43, 0.16) 0%, rgba(255, 106, 43, 0) 70%),
+    radial-gradient(90% 55% at 50% 108%, rgba(255, 106, 43, 0.13) 0%, rgba(14, 12, 11, 0) 62%),
+    #0E0C0B;
 }
 
 /* podeaua-grilă, în perspectivă, ca în lumea 3D */
@@ -295,8 +421,8 @@ html {
   bottom: 0;
   height: 52%;
   background-image:
-    linear-gradient(rgba(58, 134, 255, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(58, 134, 255, 0.22) 1px, transparent 1px);
+    linear-gradient(rgba(255, 106, 43, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 106, 43, 0.18) 1px, transparent 1px);
   background-size: 56px 56px;
   transform: perspective(520px) rotateX(64deg);
   transform-origin: 50% 100%;
@@ -337,9 +463,9 @@ html {
   overflow: hidden;
   isolation: isolate;
   border-radius: 28px;
-  border: 1px solid rgba(232, 238, 255, 0.12);
-  background: #0B0F1C;
-  box-shadow: 0 40px 120px -40px rgba(58, 134, 255, 0.55);
+  border: 1px solid rgba(244, 234, 217, 0.12);
+  background: #1B1714;
+  box-shadow: 0 40px 120px -40px rgba(255, 106, 43, 0.45);
   transform: perspective(1400px) rotateX(calc((0.5 - var(--nb-p)) * 16deg));
   will-change: transform;
 }
@@ -365,8 +491,8 @@ html {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(6, 7, 11, 0.12) 0%, rgba(6, 7, 11, 0) 35%, rgba(6, 7, 11, 0.5) 100%),
-    linear-gradient(120deg, rgba(58, 134, 255, 0.2) 0%, rgba(58, 134, 255, 0) 45%);
+    linear-gradient(180deg, rgba(14, 12, 11, 0.12) 0%, rgba(14, 12, 11, 0) 35%, rgba(14, 12, 11, 0.5) 100%),
+    linear-gradient(120deg, rgba(255, 106, 43, 0.14) 0%, rgba(255, 106, 43, 0) 45%);
 }
 
 /* Măștile: fâșii lipite de marginea pozei, din care cuvântul urcă (sus) sau coboară (jos) */
@@ -402,12 +528,12 @@ html {
 
 .nb-scene-mask--top .nb-scene-word {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(232, 238, 255, 0.9);
+  -webkit-text-stroke: 1.5px rgba(244, 234, 217, 0.9);
   transform: translate3d(0, calc((1 - var(--nb-word)) * 118%), 0);
 }
 
 .nb-scene-mask--bottom .nb-scene-word {
-  color: #3A86FF;
+  color: #FF6A2B;
   transform: translate3d(0, calc((1 - var(--nb-word)) * -118%), 0);
 }
 

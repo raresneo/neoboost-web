@@ -1,44 +1,24 @@
 @import "tailwindcss";
 
-/* 
-@theme {
-  --color-bg-primary: #FFFFFF;
-  --color-bg-secondary: #F8FAFC;
-  --color-bg-tertiary: #F1F5F9;
-  --color-accent-primary: #3A86FF;
-  --color-accent-secondary: #2563EB;
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748B;
-  --color-text-disabled: #94A3B8;
-  --color-success: #10B981;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
-
-  --font-display: "Outfit", sans-serif;
-  --font-body: Inter, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-} 
-*/
-
 :root {
-  /* --- 2026 Premium Dark Design System (DEFAULT) --- */
+  /* --- Paleta 2: negru cald + chihlimbar (DEFAULT, tema închisă) --- */
 
-  /* 1. Backgrounds — deep dark */
-  --bg-primary: #09090B;
-  --bg-secondary: #111117;
-  --bg-tertiary: #1C1C25;
+  /* 1. Backgrounds — warm black */
+  --bg-primary: #0E0C0B;
+  --bg-secondary: #1B1714;
+  --bg-tertiary: #2A231E;
 
-  /* 2. Text Colors — light on dark */
-  --text-primary: #F4F4F5;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
-  --text-disabled: #52525B;
+  /* 2. Text Colors — cream on warm black */
+  --text-primary: #F4EAD9;
+  --text-secondary: #CDBFAA;
+  --text-muted: #A89A86;
+  --text-disabled: #968A78;
 
-  /* 3. Brand Colors — electric blue accent */
-  --accent-primary: #3B82F6;
-  --accent-secondary: #818CF8;
-  --accent-glow: rgba(59, 130, 246, 0.2);
+  /* 3. Brand Colors — amber accent. --on-accent = culoarea textului pus pe o umplutură accent */
+  --accent-primary: #FF6A2B;
+  --accent-secondary: #FF8A52;
+  --accent-glow: rgba(255, 106, 43, 0.2);
+  --on-accent: #0E0C0B;
 
   /* 4. Status Colors */
   --success: #4ADE80;
@@ -60,10 +40,10 @@
   --shadow-md: 0 2px 8px -2px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 40px rgba(59, 130, 246, 0.12);
+  --shadow-glow: 0 0 40px rgba(255, 106, 43, 0.12);
 
   /* 7. Glass & Borders — dark glass */
-  --glass-bg: rgba(17, 17, 23, 0.85);
+  --glass-bg: rgba(27, 23, 20, 0.85);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-blur: 12px;
   --border-subtle: rgba(255, 255, 255, 0.07);
@@ -83,9 +63,11 @@
   --text-muted: #78716C;
   --text-disabled: #A8A29E;
 
-  --accent-primary: #2563EB;
-  --accent-secondary: #1D4ED8;
-  --accent-glow: rgba(37, 99, 235, 0.12);
+  /* Chihlimbar ars: destul de închis ca să fie lizibil pe fundal deschis (5,6:1) și cu text alb pe el (5,8:1) */
+  --accent-primary: #B53C0B;
+  --accent-secondary: #9A3412;
+  --accent-glow: rgba(181, 60, 11, 0.12);
+  --on-accent: #FFFFFF;
 
   --success: #16A34A;
   --warning: #EA580C;
@@ -137,7 +119,7 @@ body {
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #3A86FF;
+    background: var(--accent-primary);
     border-radius: 10px;
   }
 
@@ -297,8 +279,8 @@ body {
   inset: -5px;
   /* THICKER BORDER to be visible */
   z-index: -1;
-  /* Use the new Red-Blue-Turquoise gradient */
-  background: conic-gradient(from 0deg, #ff0000, #4a0404, #0000ff, #40e0d0, #ff0000);
+  /* Amber gradient, in ton cu paleta 2 */
+  background: conic-gradient(from 0deg, #FF6A2B, #4A1A04, #FFAE52, #F4EAD9, #FF6A2B);
   border-radius: inherit;
   /* Matches parent border-radius */
   animation: spin-gradient 4s linear infinite;
@@ -381,7 +363,7 @@ body {
 }
 
 [data-theme="light"] .text-glow {
-  text-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+  text-shadow: 0 0 20px rgba(181, 60, 11, 0.3);
 }
 
 [data-theme="light"] .text-glow-subtle {
@@ -528,7 +510,7 @@ body {
   left: 0;
   width: 20px;
   height: 20px;
-  border: 1px solid rgba(58, 134, 255, 0.5);
+  border: 1px solid rgba(255, 106, 43, 0.5);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
@@ -538,7 +520,7 @@ body {
 
 .planning-line {
   position: absolute;
-  background: linear-gradient(90deg, transparent, rgba(58, 134, 255, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 106, 43, 0.2), transparent);
   height: 1px;
   width: 100%;
   animation: scan-slow 15s infinite linear;
@@ -648,7 +630,7 @@ body {
 }
 
 .radial-gradient-glow {
-  background: radial-gradient(circle, rgba(58, 134, 255, 0.4) 0%, rgba(58, 134, 255, 0) 70%);
+  background: radial-gradient(circle, rgba(255, 106, 43, 0.4) 0%, rgba(255, 106, 43, 0) 70%);
 }
 
 @keyframes float {
@@ -1162,23 +1144,23 @@ body {
 /* === DARK MODE COMPONENT OVERRIDES (default :root) === */
 
 .glass-block {
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(27, 23, 20, 0.7);
   border-color: rgba(255, 255, 255, 0.06);
 }
 
 .glass-block:hover {
-  background: rgba(30, 41, 59, 0.85);
-  border-color: rgba(96, 165, 250, 0.3);
+  background: rgba(42, 35, 30, 0.85);
+  border-color: rgba(255, 138, 82, 0.3);
 }
 
 .air-glass {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(27, 23, 20, 0.6);
   border-color: rgba(255, 255, 255, 0.06);
 }
 
 .air-glass:hover {
-  background: rgba(30, 41, 59, 0.8);
-  border-color: rgba(96, 165, 250, 0.2);
+  background: rgba(42, 35, 30, 0.8);
+  border-color: rgba(255, 138, 82, 0.2);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -1186,7 +1168,7 @@ body {
 }
 
 .text-glow {
-  text-shadow: 0 0 20px rgba(96, 165, 250, 0.4);
+  text-shadow: 0 0 20px rgba(255, 138, 82, 0.4);
 }
 
 .grid-bg {
@@ -1204,7 +1186,7 @@ body {
 
 /* Footer stays deep dark */
 footer {
-  background-color: #030712;
+  background-color: #090807;
 }
 
 /* === LIGHT MODE COMPONENT OVERRIDES === */
@@ -1233,7 +1215,7 @@ footer {
 }
 
 [data-theme="light"] .text-glow {
-  text-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+  text-shadow: 0 0 20px rgba(181, 60, 11, 0.3);
 }
 
 [data-theme="light"] .grid-bg {
@@ -1277,8 +1259,8 @@ footer {
   cursor: pointer;
   background: linear-gradient(
     to right,
-    var(--slider-color, #3B82F6) 0%,
-    var(--slider-color, #3B82F6) var(--slider-pct, 0%),
+    var(--slider-color, #FF6A2B) 0%,
+    var(--slider-color, #FF6A2B) var(--slider-pct, 0%),
     rgba(255,255,255,0.12) var(--slider-pct, 0%),
     rgba(255,255,255,0.12) 100%
   );
@@ -1288,9 +1270,9 @@ footer {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--slider-color, #3B82F6);
+  background: var(--slider-color, #FF6A2B);
   cursor: pointer;
-  box-shadow: 0 0 0 4px rgba(255,255,255,0.1), 0 0 16px var(--slider-color, #3B82F6);
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.1), 0 0 16px var(--slider-color, #FF6A2B);
   transition: transform 0.1s;
 }
 .freq-slider::-webkit-slider-thumb:active {
@@ -1301,11 +1283,11 @@ footer {
   height: 28px;
   border-radius: 50%;
   border: none;
-  background: var(--slider-color, #3B82F6);
+  background: var(--slider-color, #FF6A2B);
   cursor: pointer;
-  box-shadow: 0 0 0 4px rgba(255,255,255,0.1), 0 0 16px var(--slider-color, #3B82F6);
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.1), 0 0 16px var(--slider-color, #FF6A2B);
 }
 
 [data-theme="light"] footer {
-  background-color: #1C1C25;
+  background-color: #1B1714;
 }
