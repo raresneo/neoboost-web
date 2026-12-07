@@ -45,8 +45,8 @@ export const ProgramsSection = ({ showSpecializedPrograms = true }: { showSpecia
                     {currentPackages.map((pkg, i) => (
                         <SpotlightCard
                             key={i}
-                            spotlightColor={pkg.isRecommended ? "rgba(59, 130, 246, 0.15)" : "rgba(0, 0, 0, 0.03)"}
-                            className={`p-6 md:p-10 rounded-[2.5rem] flex flex-col transition-all duration-500 relative overflow-hidden ${pkg.isRecommended ? 'bg-[var(--bg-secondary)] border border-blue-500/30 shadow-[0_30px_60px_-15px_rgba(59,130,246,0.15)] md:scale-105 z-10' : 'bg-[var(--bg-secondary)] backdrop-blur-xl border border-[var(--border-subtle)] shadow-premium hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08)] hover:border-blue-500/30'}`}
+                            spotlightColor={pkg.isRecommended ? "rgba(255, 106, 43, 0.15)" : "rgba(0, 0, 0, 0.03)"}
+                            className={`p-6 md:p-10 rounded-[2.5rem] flex flex-col transition-all duration-500 relative overflow-hidden ${pkg.isRecommended ? 'bg-[var(--bg-secondary)] border border-blue-500/30 shadow-[0_30px_60px_-15px_rgba(255,106,43,0.15)] md:scale-105 z-10' : 'bg-[var(--bg-secondary)] backdrop-blur-xl border border-[var(--border-subtle)] shadow-premium hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08)] hover:border-blue-500/30'}`}
                         >
                             {pkg.isRecommended && (
                                 <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brand text-white text-[10px] font-bold uppercase px-4 py-1.5 rounded-full shadow-lg tracking-widest border border-white">
@@ -113,7 +113,7 @@ export const ProgramsSection = ({ showSpecializedPrograms = true }: { showSpecia
 
                         <div className="grid lg:grid-cols-1 gap-12">
                             {PROGRAMS.map((prog, i) => (
-                                <SpotlightCard key={prog.id} spotlightColor="rgba(59, 130, 246, 0.1)" className="group bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-[2.5rem] flex flex-col md:flex-row hover:border-brand/30 transition-all shadow-[0_20px_50px_-10px_rgba(0,0,0,0.05)] overflow-hidden">
+                                <SpotlightCard key={prog.id} spotlightColor="rgba(255, 106, 43, 0.1)" className="group bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-[2.5rem] flex flex-col md:flex-row hover:border-brand/30 transition-all shadow-[0_20px_50px_-10px_rgba(0,0,0,0.05)] overflow-hidden">
 
                                     {/* Image */}
                                     <Link to={`/program/${prog.id}`} className="block relative md:w-2/5 lg:w-1/3 min-h-[300px] md:min-h-0 overflow-hidden">

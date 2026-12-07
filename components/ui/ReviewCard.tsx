@@ -68,7 +68,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review }) => {
                 {/* Play Button (Only for Video) */}
                 {isVideo && !isPlaying && !(review.videoUrl?.includes('youtube.com') || review.videoUrl?.includes('youtu.be')) && (
                     <div
-                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 text-white cursor-pointer hover:scale-110 hover:bg-white/20 transition-all duration-300 z-20 group-hover:shadow-[0_0_30px_rgba(59,130,246,0.6)]"
+                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 text-white cursor-pointer hover:scale-110 hover:bg-white/20 transition-all duration-300 z-20 group-hover:shadow-[0_0_30px_rgba(255,106,43,0.6)]"
                         onClick={handlePlayToggle}
                     >
                         <Play fill="currentColor" size={24} className="ml-1" />
@@ -84,17 +84,17 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review }) => {
                         </div>
                         <div>
                             <div className="font-bold text-white text-sm drop-shadow-md">{review.name}</div>
-                            <div className="text-[10px] text-blue-300 uppercase tracking-widest drop-shadow-sm">{review.role}</div>
+                            <div className="text-[10px] text-[#FFAA7A] uppercase tracking-widest drop-shadow-sm">{review.role}</div>
                         </div>
                     </div>
-                    <p className="text-white/95 text-sm font-medium italic border-l-2 border-blue-500 pl-3 leading-relaxed drop-shadow-md">
+                    <p className="text-white/95 text-sm font-medium italic border-l-2 border-[#FF6A2B] pl-3 leading-relaxed drop-shadow-md">
                         "{review.quote}"
                     </p>
                 </div>
 
                 {/* Status Indicator */}
                 <div className="absolute top-4 right-4 z-20">
-                    <span className={`px-2 py-1 rounded backdrop-blur text-white text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 ${isVideo ? 'bg-red-500/80' : 'bg-blue-500/80'}`}>
+                    <span className={`px-2 py-1 rounded backdrop-blur text-white text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 ${isVideo ? 'bg-red-500/80' : 'bg-[#A83709]/90'}`}>
                         {isVideo ? <><Play size={8} fill="currentColor" /> Preview</> : <><Star size={8} fill="currentColor" /> Verified</>}
                     </span>
                 </div>
@@ -108,16 +108,16 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review }) => {
 
     return (
         <SpotlightCard
-            spotlightColor="rgba(59, 130, 246, 0.1)"
+            spotlightColor="rgba(255, 106, 43, 0.1)"
             className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] h-full min-h-[350px] w-[300px] md:w-[350px] flex-shrink-0 flex flex-col justify-between relative group hover:-translate-y-1 transition-transform duration-300"
         >
             <div>
-                <div className="absolute top-6 right-8 opacity-10 text-blue-600 group-hover:opacity-20 transition-opacity flex flex-col items-center gap-1">
+                <div className="absolute top-6 right-8 opacity-10 text-[#B53C0B] group-hover:opacity-20 transition-opacity flex flex-col items-center gap-1">
                     <Quote size={40} />
                 </div>
 
                 <div className="flex items-center gap-4 mb-6">
-                    <div className={`w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-md flex items-center justify-center ${!review.imageUrl || review.imageUrl.includes('logo') ? 'bg-gradient-to-br from-blue-500 to-indigo-600' : ''}`}>
+                    <div className={`w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-md flex items-center justify-center ${!review.imageUrl || review.imageUrl.includes('logo') ? 'bg-gradient-to-br from-[#C8430D] to-[#8A2F0B]' : ''}`}>
                         {review.imageUrl && !review.imageUrl.includes('logo') ? (
                             <img src={review.imageUrl} alt={review.name} className="w-full h-full object-cover" />
                         ) : (

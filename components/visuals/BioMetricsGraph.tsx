@@ -34,7 +34,7 @@ export const BioMetricsGraph: React.FC<BioMetricsGraphProps> = ({ weight, bodyFa
             <div className="mb-6">
                 <div className="flex justify-between text-xs uppercase tracking-widest font-bold mb-2">
                     <span className="text-white/60">{label}</span>
-                    <span className={`${isPositive ? 'text-[#3A86FF]' : 'text-red-400'}`}>
+                    <span className={`${isPositive ? 'text-[#FF6A2B]' : 'text-red-400'}`}>
                         {change > 0 ? '+' : ''}{change.toFixed(1)}%
                     </span>
                 </div>
@@ -65,13 +65,13 @@ export const BioMetricsGraph: React.FC<BioMetricsGraphProps> = ({ weight, bodyFa
     return (
         <div className="bg-[var(--bg-primary)]/40 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8">
             <h4 className="text-white font-display font-bold uppercase text-xl mb-6 flex items-center gap-2">
-                <div className="w-2 h-2 bg-[#3A86FF] rounded-full animate-pulse"></div>
+                <div className="w-2 h-2 bg-[#FF6A2B] rounded-full animate-pulse"></div>
                 Bio-Metrics
             </h4>
 
             <MetricItem label={weight.label || "Greutate"} metric={weight} color="bg-white/80" inverse={true} />
-            <MetricItem label={bodyFat.label || "Grăsime Corporală"} metric={bodyFat} color="bg-[#3A86FF]" inverse={true} />
-            <MetricItem label={muscle.label || "Masă Musculară"} metric={muscle} color="bg-[#00F0FF]" />
+            <MetricItem label={bodyFat.label || "Grăsime Corporală"} metric={bodyFat} color="bg-[#FF6A2B]" inverse={true} />
+            <MetricItem label={muscle.label || "Masă Musculară"} metric={muscle} color="bg-[#FFAE52]" />
 
         </div>
     );
