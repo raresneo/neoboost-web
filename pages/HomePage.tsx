@@ -61,12 +61,14 @@ export const HomePage = () => {
             <div className="relative z-10">
                 <StatsMarquee />
                 <Benefits />
-                {/* Cuvintele sunt cele din scena 4 a hero-ului, decorative. Pozele: reale, din /public. */}
-                <PhotoScene src="/ramada_ems_4.webp" top="Wireless." bottom="1 la 1." />
+                {/* Cuvintele sunt cele din scena 4 a hero-ului, decorative. Pozele: reale, din /public.
+                    Scena 1: costumul EMS cu unitatea wireless (1400x2100). */}
+                <PhotoScene src="/DSC04709.webp" top="Wireless." bottom="1 la 1." focus="50% 62%" />
                 <Comparison />
                 <HowItWorks />
                 <PricingSection onOpenBooking={onOpenBooking} />
-                <PhotoScene src="/sala_ramada.webp" top="În Oradea." />
+                {/* Scena 2: antrenament EMS în sala Ramada (1400x1750). */}
+                <PhotoScene src="/DSC08856.webp" top="În Oradea." focus="50% 46%" />
                 <Locations onOpenLocation={onOpenLocation} />
                 <Faq />
                 <FinalCta onOpenBooking={onOpenBooking} />
