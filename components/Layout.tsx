@@ -58,6 +58,8 @@ export const Layout: React.FC = () => {
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
         localStorage.setItem('theme-preference', isLight ? 'light' : 'dark');
+        // Bara browserului pe telefon ia culoarea fundalului temei (valoarea din index.html e doar cea de pornire).
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#FAFAF9' : '#0E0C0B');
     }, [isLight]);
 
     // Auth State
@@ -133,7 +135,7 @@ export const Layout: React.FC = () => {
     const isHome = location.pathname === '/';
 
     return (
-        <div className="relative min-h-screen selection:bg-[#3A86FF] selection:text-black pb-[80px] xl:pb-0">
+        <div className="relative min-h-screen selection:bg-[#FF6A2B] selection:text-black pb-[80px] xl:pb-0">
             <CustomCursor />
             <SocialProofToast />
             {/* Default Global SEO - Pages can override */}
@@ -150,8 +152,8 @@ export const Layout: React.FC = () => {
             )}
 
             <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-                <div className={`absolute -top-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full blur-[80px] opacity-40 ${isLight ? 'bg-blue-500/10 mix-blend-multiply' : 'bg-blue-500/15 mix-blend-screen'}`} />
-                <div className={`absolute -bottom-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full blur-[80px] opacity-40 ${isLight ? 'bg-orange-500/10 mix-blend-multiply' : 'bg-indigo-500/15 mix-blend-screen'}`} />
+                <div className={`absolute -top-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full blur-[80px] opacity-40 ${isLight ? 'bg-[#FF6A2B]/10 mix-blend-multiply' : 'bg-[#FF6A2B]/15 mix-blend-screen'}`} />
+                <div className={`absolute -bottom-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full blur-[80px] opacity-40 ${isLight ? 'bg-orange-500/10 mix-blend-multiply' : 'bg-[#FF9633]/15 mix-blend-screen'}`} />
             </div>
 
             {!isSpecialPage && (

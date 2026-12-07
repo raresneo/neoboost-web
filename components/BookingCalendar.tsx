@@ -207,14 +207,14 @@ export const BookingCalendar: React.FC<{ onClose: () => void; preselectedLocatio
                         <h2 className="text-4xl font-display font-bold text-white mb-2 uppercase leading-none">
                             Programare
                         </h2>
-                        <p className="text-[#3A86FF] mono-font text-[10px] uppercase tracking-[0.4em] font-bold">
+                        <p className="text-[#FF6A2B] mono-font text-[10px] uppercase tracking-[0.4em] font-bold">
                             {selectedLocation.name} Experience
                         </p>
                     </div>
 
                     <div className="relative z-10 space-y-6 mt-12 md:mt-0">
                         <div className="glass-block p-4 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md">
-                            <div className="flex items-center gap-3 mb-2 text-[#3A86FF]">
+                            <div className="flex items-center gap-3 mb-2 text-[#FF6A2B]">
                                 {selectedLocation.icon}
                                 <span className="font-bold uppercase tracking-wider text-sm">Locație Selectată</span>
                             </div>
@@ -223,13 +223,13 @@ export const BookingCalendar: React.FC<{ onClose: () => void; preselectedLocatio
                         </div>
 
                         {selectedTime && (
-                            <div className="glass-block p-4 rounded-xl border border-[#3A86FF]/30 bg-[#3A86FF]/10 backdrop-blur-md animate-in slide-in-from-bottom duration-500">
+                            <div className="glass-block p-4 rounded-xl border border-[#FF6A2B]/30 bg-[#FF6A2B]/10 backdrop-blur-md animate-in slide-in-from-bottom duration-500">
                                 <div className="flex items-center gap-3 mb-2 text-white">
                                     <Clock size={18} />
                                     <span className="font-bold uppercase tracking-wider text-sm">Oră Selectată</span>
                                 </div>
                                 <p className="text-white font-bold text-2xl font-display tracking-wide">
-                                    {formatDate(selectedDate)} <span className="text-[#3A86FF]">/</span> {selectedTime}
+                                    {formatDate(selectedDate)} <span className="text-[#FF6A2B]">/</span> {selectedTime}
                                 </p>
                             </div>
                         )}
@@ -244,7 +244,7 @@ export const BookingCalendar: React.FC<{ onClose: () => void; preselectedLocatio
                     {/* Mobile Header (Visible only on Mobile) */}
                     <div className="md:hidden mb-6">
                         <h2 className="text-2xl font-display font-bold text-gray-900 uppercase leading-none">Programare</h2>
-                        <p className="text-[#3A86FF] text-xs font-bold uppercase tracking-widest">{selectedLocation.name}</p>
+                        <p className="text-[#B53C0B] text-xs font-bold uppercase tracking-widest">{selectedLocation.name}</p>
                     </div>
 
                     {/* Location Tabs - Hidden in compact mode or if view is NOT date */}
@@ -254,7 +254,7 @@ export const BookingCalendar: React.FC<{ onClose: () => void; preselectedLocatio
                                 <button
                                     key={loc.id}
                                     onClick={() => { setSelectedLocation(loc); setSelectedTime(null); setView('date'); }}
-                                    className={`px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 ${selectedLocation.id === loc.id ? 'bg-[#3A86FF] text-white shadow-[0_0_20px_rgba(58,134,255,0.4)]' : 'text-gray-400 hover:text-gray-900 hover:bg-gray-50'}`}
+                                    className={`px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 ${selectedLocation.id === loc.id ? 'bg-[#FF6A2B] text-[#0E0C0B] shadow-[0_0_20px_rgba(255,106,43,0.4)]' : 'text-gray-400 hover:text-gray-900 hover:bg-gray-50'}`}
                                 >
                                     {loc.name}
                                 </button>
@@ -268,13 +268,13 @@ export const BookingCalendar: React.FC<{ onClose: () => void; preselectedLocatio
                             <div className="p-6 rounded-2xl border border-gray-200 bg-gray-50/50 animate-in slide-in-from-left duration-300">
                                 <div className="flex items-center justify-between mb-6">
                                     <h3 className="text-gray-900 font-bold flex items-center gap-2">
-                                        <Calendar size={18} className="text-[#3A86FF]" />
+                                        <Calendar size={18} className="text-[#B53C0B]" />
                                         <span className="uppercase tracking-wide text-sm">Selectează Data</span>
                                     </h3>
                                     <div className="flex gap-1">
-                                        <button onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1))} className="p-2 hover:bg-gray-100 rounded-lg text-gray-400 hover:text-[#3A86FF] transition-colors"><ChevronLeft size={18} /></button>
+                                        <button onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1))} className="p-2 hover:bg-gray-100 rounded-lg text-gray-400 hover:text-[#B53C0B] transition-colors"><ChevronLeft size={18} /></button>
                                         <span className="min-w-[100px] text-center font-bold text-gray-900 text-sm uppercase py-2">{currentMonth.toLocaleDateString('ro-RO', { month: 'long', year: 'numeric' })}</span>
-                                        <button onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1))} className="p-2 hover:bg-gray-100 rounded-lg text-gray-400 hover:text-[#3A86FF] transition-colors"><ChevronRight size={18} /></button>
+                                        <button onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1))} className="p-2 hover:bg-gray-100 rounded-lg text-gray-400 hover:text-[#B53C0B] transition-colors"><ChevronRight size={18} /></button>
                                     </div>
                                 </div>
 
@@ -294,12 +294,12 @@ export const BookingCalendar: React.FC<{ onClose: () => void; preselectedLocatio
                                                 disabled={!isAvailable || !isCurrentMonth}
                                                 className={`aspect-square rounded-lg flex items-center justify-center text-xs font-bold transition-all duration-200 relative group
                           ${!isCurrentMonth ? 'opacity-0 pointer-events-none' : ''}
-                          ${isSelected ? 'bg-[#3A86FF] text-white shadow-[0_0_15px_rgba(58,134,255,0.5)] scale-110 z-10' :
-                                                        isAvailable ? 'bg-white text-gray-800 hover:bg-blue-50 hover:border hover:border-[#3A86FF]/50 border border-gray-100' : 'text-gray-200 cursor-not-allowed'}
+                          ${isSelected ? 'bg-[#FF6A2B] text-[#0E0C0B] shadow-[0_0_15px_rgba(255,106,43,0.5)] scale-110 z-10' :
+                                                        isAvailable ? 'bg-white text-gray-800 hover:bg-[#FFF4EC] hover:border hover:border-[#FF6A2B]/50 border border-gray-100' : 'text-gray-200 cursor-not-allowed'}
                         `}
                                             >
                                                 {date.getDate()}
-                                                {isAvailable && !isSelected && <div className="absolute bottom-1 w-1 h-1 rounded-full bg-[#3A86FF] opacity-50"></div>}
+                                                {isAvailable && !isSelected && <div className="absolute bottom-1 w-1 h-1 rounded-full bg-[#FF6A2B] opacity-50"></div>}
                                             </button>
                                         );
                                     })}
@@ -318,7 +318,7 @@ export const BookingCalendar: React.FC<{ onClose: () => void; preselectedLocatio
                                 </button>
 
                                 <h3 className="text-gray-900 font-bold flex items-center gap-2 mb-4">
-                                    <Clock size={18} className="text-[#3A86FF]" />
+                                    <Clock size={18} className="text-[#B53C0B]" />
                                     <span className="uppercase tracking-wide text-sm">Intervale pentru {formatDate(selectedDate)}</span>
                                     <span className="text-xs text-gray-400 font-normal normal-case ml-auto">{availableSlots.length > 0 ? `${availableSlots.length} locuri` : 'Niciun loc liber'}</span>
                                 </h3>
@@ -330,8 +330,8 @@ export const BookingCalendar: React.FC<{ onClose: () => void; preselectedLocatio
                                                 key={time}
                                                 onClick={() => handleTimeSelect(time)}
                                                 className={`py-3 rounded-lg text-xs font-bold transition-all duration-200 border ${selectedTime === time
-                                                    ? 'bg-[#3A86FF] border-[#3A86FF] text-white shadow-[0_0_15px_rgba(58,134,255,0.4)] scale-105'
-                                                    : 'bg-white border-gray-200 text-gray-700 hover:border-[#3A86FF]/50 hover:bg-blue-50'
+                                                    ? 'bg-[#FF6A2B] border-[#FF6A2B] text-[#0E0C0B] shadow-[0_0_15px_rgba(255,106,43,0.4)] scale-105'
+                                                    : 'bg-white border-gray-200 text-gray-700 hover:border-[#FF6A2B]/50 hover:bg-[#FFF4EC]'
                                                     }`}
                                             >
                                                 {time}
@@ -374,7 +374,7 @@ export const BookingCalendar: React.FC<{ onClose: () => void; preselectedLocatio
                                             <span className="text-gray-400 text-xs font-bold uppercase">Data & Ora</span>
                                             <div className="text-right">
                                                 <div className="text-gray-900 font-bold">{formatDate(selectedDate)}</div>
-                                                <div className="text-[#3A86FF] font-black">{selectedTime}</div>
+                                                <div className="text-[#B53C0B] font-black">{selectedTime}</div>
                                             </div>
                                         </div>
 
@@ -384,21 +384,21 @@ export const BookingCalendar: React.FC<{ onClose: () => void; preselectedLocatio
                                             <div className="grid grid-cols-1 gap-2">
                                                 <button
                                                     onClick={() => setTrainingType('EMS')}
-                                                    className={`w-full px-4 py-3 rounded-lg text-xs font-bold uppercase text-left flex justify-between items-center transition-all ${trainingType === 'EMS' ? 'bg-[#3A86FF] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
+                                                    className={`w-full px-4 py-3 rounded-lg text-xs font-bold uppercase text-left flex justify-between items-center transition-all ${trainingType === 'EMS' ? 'bg-[#FF6A2B] text-[#0E0C0B]' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
                                                 >
                                                     <span>EMS (cu costum)</span>
                                                     {trainingType === 'EMS' && <Check size={16} />}
                                                 </button>
                                                 <button
                                                     onClick={() => setTrainingType('Functional')}
-                                                    className={`w-full px-4 py-3 rounded-lg text-xs font-bold uppercase text-left flex justify-between items-center transition-all ${trainingType === 'Functional' ? 'bg-[#3A86FF] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
+                                                    className={`w-full px-4 py-3 rounded-lg text-xs font-bold uppercase text-left flex justify-between items-center transition-all ${trainingType === 'Functional' ? 'bg-[#FF6A2B] text-[#0E0C0B]' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
                                                 >
                                                     <span>Funcțional fără costum</span>
                                                     {trainingType === 'Functional' && <Check size={16} />}
                                                 </button>
                                                 <button
                                                     onClick={() => setTrainingType('Unsure')}
-                                                    className={`w-full px-4 py-3 rounded-lg text-xs font-bold uppercase text-left flex justify-between items-center transition-all ${trainingType === 'Unsure' ? 'bg-[#3A86FF] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
+                                                    className={`w-full px-4 py-3 rounded-lg text-xs font-bold uppercase text-left flex justify-between items-center transition-all ${trainingType === 'Unsure' ? 'bg-[#FF6A2B] text-[#0E0C0B]' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
                                                 >
                                                     <span>Nu știu încă, vreau să mă sfătuiți voi</span>
                                                     {trainingType === 'Unsure' && <Check size={16} />}

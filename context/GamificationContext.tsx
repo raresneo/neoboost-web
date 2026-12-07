@@ -124,7 +124,7 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
                     particleCount: 200,
                     spread: 100,
                     origin: { y: 0.6 },
-                    colors: ['#3A86FF', '#EF4444', '#FFD700']
+                    colors: ['#FF6A2B', '#EF4444', '#FFD700']
                 });
             }
         }

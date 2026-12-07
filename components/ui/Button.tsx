@@ -18,12 +18,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
         const baseStyles = "inline-flex items-center justify-center font-semibold transition-all duration-300 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed";
 
+        // Paleta 2: pe chihlimbar textul e negru cald (#0E0C0B). Contrast 5,5:1 pe capătul închis al gradientului
+        // și 8,4:1 pe cel deschis. Albul ar avea sub 3:1, deci nu se mai folosește pe accent.
         const variants = {
-            primary: "bg-gradient-to-br from-[#1E40AF] via-[#3B82F6] to-[#60A5FA] text-white hover:brightness-105 shadow-[0_10px_30px_-10px_rgba(59,130,246,0.3)] hover:shadow-[0_20px_40px_-12px_rgba(59,130,246,0.4)] rounded-full font-bold tracking-[0.05em] uppercase text-xs transition-all duration-500",
+            primary: "bg-gradient-to-br from-[#E85A1E] via-[#FF6A2B] to-[#FF8A52] text-[#0E0C0B] hover:brightness-105 shadow-[0_10px_30px_-10px_rgba(255,106,43,0.3)] hover:shadow-[0_20px_40px_-12px_rgba(255,106,43,0.4)] rounded-full font-bold tracking-[0.05em] uppercase text-xs transition-all duration-500",
             secondary: "bg-white/50 backdrop-blur-md text-[var(--text-primary)] hover:bg-white shadow-premium border border-white/20 rounded-full font-bold tracking-wide transition-all duration-500",
             outline: "bg-transparent border border-white/20 text-white hover:bg-white hover:text-black rounded-full font-bold tracking-wide transition-all duration-500",
             ghost: "bg-transparent text-[var(--text-secondary)] hover:bg-white/5 hover:text-[var(--text-primary)] rounded-full font-medium transition-colors duration-300",
-            pill: "bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] text-white rounded-full hover:brightness-110 shadow-premium hover:shadow-[0_10px_20px_rgba(59,130,246,0.2)] font-bold transition-all duration-300",
+            pill: "bg-gradient-to-r from-[#FF6A2B] to-[#FFAE52] text-[#0E0C0B] rounded-full hover:brightness-110 shadow-premium hover:shadow-[0_10px_20px_rgba(255,106,43,0.2)] font-bold transition-all duration-300",
             energy: "bg-[#FF5C00] text-white hover:bg-[#FF7A00] shadow-[0_10px_30px_rgba(255,92,0,0.2)] hover:shadow-[0_20px_40px_rgba(255,92,0,0.3)] rounded-full font-black uppercase tracking-widest transition-all duration-500",
             vibrant: "bg-gradient-to-r from-violet-600 via-fuchsia-500 to-orange-500 text-white font-bold hover:brightness-110 shadow-premium rounded-full border border-white/20 transition-all duration-300",
             holo: "bg-white/5 backdrop-blur-xl shadow-glass border border-white/10 text-white font-bold hover:bg-white/10 hover:border-white/20 rounded-full transition-all duration-500",
