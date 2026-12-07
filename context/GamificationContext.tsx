@@ -1,5 +1,15 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+
+// Confetti apare doar la level up sau la o misiune completă: îl descărcăm atunci, nu la fiecare vizită.
+const fireConfetti = (options: Record<string, unknown>) => {
+    import('canvas-confetti')
+        .then((module) => {
+            module.default(options as any);
+        })
+        .catch(() => {
+            // fără confetti nu se strică nimic
+        });
+};
 
 interface GamificationState {
     xp: number;
@@ -66,7 +76,7 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
             const nextLevelXp = level * 1000;
             if (newXp >= nextLevelXp) {
                 setLevel(l => l + 1);
-                confetti({
+                fireConfetti({
                     particleCount: 100,
                     spread: 70,
                     origin: { y: 0.6 }
@@ -110,7 +120,7 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
             if (activeMission?.id === missionId) {
                 setActiveMission(prev => prev ? { ...prev, isCompleted: true, currentStep: prev.totalSteps } : null);
                 addXP(activeMission?.xpReward || 0, `Misiune Completată: ${activeMission?.title}`);
-                confetti({
+                fireConfetti({
                     particleCount: 200,
                     spread: 100,
                     origin: { y: 0.6 },

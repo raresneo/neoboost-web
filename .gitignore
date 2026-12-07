@@ -29,3 +29,6 @@ server/.env
 public/*.mp4
 .vercel
 .env*.local
+
+# Variantele de poze făcute la build (vite.config.ts, responsiveImages)
+public/opt/
