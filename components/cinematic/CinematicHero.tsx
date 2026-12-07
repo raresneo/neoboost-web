@@ -2,14 +2,19 @@
  * Hero cinematic de 15 secunde: tipografie kinetică, forme care se transformă,
  * lume 3D în spate. Rulează singură în buclă, ca design viu al paginii, nu ca video:
  * fără player, fără timecode. Totul e calculat din același ceas.
+ *
+ * Lumea 3D (three.js) nu mai face parte din bundle-ul inițial: se importă dinamic după
+ * primul paint, când browserul e liber, și doar dacă dispozitivul o duce (vezi capability.ts).
+ * Până atunci, și pe dispozitivele slabe, în spate stă un fundal static din CSS.
  */
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
     clock, startClock, seg, clamp, lerp,
     easeOutExpo, easeInOut, easeInCubic, easeOutBack,
 } from './timeline';
 import { morph, toPoints, toClip, type ShapeName } from './shapes';
-import { CinematicWorld } from './CinematicWorld';
+import { canRun3D, whenIdle } from './capability';
 
 export function useClock() {
     const [, set] = useState(0);
@@ -193,7 +198,7 @@ const SceneFour: React.FC<{ t: number; photo: string }> = ({ t, photo }) => {
                 style={{ transform: `scale(${scale}) rotateY(${lerp(-18, -6, pm)}deg)`, transformStyle: 'preserve-3d' }}
             >
                 <div className="absolute inset-0 overflow-hidden" style={{ clipPath: toClip(pts) }}>
-                    <img src={photo} alt="" className="h-full w-full object-cover" style={{ transform: `scale(${kb})` }} />
+                    <img src={photo} alt="" decoding="async" className="h-full w-full object-cover" style={{ transform: `scale(${kb})` }} />
                     <div className="absolute inset-0 bg-gradient-to-tr from-[#06070B]/50 via-transparent to-[#3A86FF]/15" />
                 </div>
                 <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -271,13 +276,15 @@ const ScrollCue: React.FC = () => {
 };
 
 const Overlay: React.FC<{ onCta: () => void; photo: string }> = ({ onCta, photo }) => {
-    const { t, scroll, px, py } = useClock();
+    const { t, scroll, px, py, reduced } = useClock();
     const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
     const fade = 1 - clamp(scroll / (vh * 0.55));
     // după ce hero-ul a ieșit din ecran nu mai randăm nimic
     if (fade <= 0.001) return null;
+    // la scroll, tipografia zboară spre privitor: treci prin ea, spre secțiunile de dedesubt
+    const dive = reduced ? 0 : clamp(scroll / vh) * 420;
     // tipografia se înclină invers față de cameră: stă „în” spațiul 3D, nu lipită pe ecran
-    const tilt = `rotateY(${(px * 7).toFixed(2)}deg) rotateX(${(-py * 5).toFixed(2)}deg) translate3d(${(-px * 14).toFixed(1)}px, ${(-py * 10).toFixed(1)}px, 0)`;
+    const tilt = `rotateY(${(px * 7).toFixed(2)}deg) rotateX(${(-py * 5).toFixed(2)}deg) translate3d(${(-px * 14).toFixed(1)}px, ${(-py * 10).toFixed(1)}px, ${dive.toFixed(1)}px)`;
     return (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" style={{ opacity: fade, perspective: '1400px' }}>
             <div className="absolute inset-0" style={{ transform: tilt, transformStyle: 'preserve-3d' }}>
@@ -292,15 +299,59 @@ const Overlay: React.FC<{ onCta: () => void; photo: string }> = ({ onCta, photo 
     );
 };
 
+/**
+ * Fundalul static al home-ului: gradient + grilă în perspectivă, doar CSS (.nb-world-fallback).
+ * Se vede din prima clipă. Când lumea 3D e gata, canvasul ei intră cu fade deasupra.
+ * Pe dispozitive slabe și la prefers-reduced-motion rămâne singurul fundal.
+ */
+const WorldBackdrop: React.FC = () => {
+    if (typeof document === 'undefined') return null;
+    // Portal în body, ca la canvas: un părinte cu transform ar strica position: fixed.
+    return createPortal(<div className="nb-world-fallback" aria-hidden="true" />, document.body);
+};
+
 export const CinematicHero: React.FC<{ onOpenBooking?: () => void; photo?: string }> = ({ onOpenBooking, photo = '/hero-ems.webp' }) => {
+    const [World, setWorld] = useState<React.ComponentType | null>(null);
     useEffect(() => startClock(), []);
+    useEffect(() => {
+        let alive = true;
+        const cancels: (() => void)[] = [];
+        // Poza din scena 4 apare abia în secunda 9: o cerem din timp, dar după primul paint.
+        cancels.push(
+            whenIdle(() => {
+                const img = new Image();
+                img.decoding = 'async';
+                img.src = photo;
+            }, 4000)
+        );
+        // Lumea 3D: după load, când browserul e liber, și doar dacă dispozitivul o duce.
+        if (canRun3D()) {
+            cancels.push(
+                whenIdle(() => {
+                    import('./CinematicWorld')
+                        .then((m) => {
+                            if (alive) setWorld(() => m.CinematicWorld);
+                        })
+                        .catch((err) => {
+                            // Fără 3D rămâne fundalul static, tipografia merge oricum.
+                            console.warn('NeoBoost 3D world disabled:', err);
+                        });
+                })
+            );
+        }
+        return () => {
+            alive = false;
+            cancels.forEach((cancel) => cancel());
+        };
+    }, [photo]);
     const onCta = () => {
         if (onOpenBooking) onOpenBooking();
         else window.open('https://wa.me/40769124019?text=' + encodeURIComponent('Salut! Vreau să programez ședința EMS gratuită de 30 de minute.'), '_blank');
     };
     return (
         <>
-            <CinematicWorld />
+            <WorldBackdrop />
+            {World ? <World /> : null}
             <section className="nb-hero relative z-10 h-[100svh] min-h-[620px]" aria-label="NeoBoost EMS Oradea">
                 <h1 className="sr-only">NeoBoost: antrenament EMS de 30 de minute în Oradea. Prima ședință e gratuită.</h1>
                 <p className="sr-only">

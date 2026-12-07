@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Session } from '@supabase/supabase-js';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -17,10 +17,8 @@ import { SEO } from './SEO';
 import { CustomCursor } from './ui/CustomCursor';
 import { FilmGrain } from './ui/FilmGrain';
 import { SocialProofToast } from './ui/SocialProofToast';
-import { QuizModal } from './ui/QuizModal';
 
 // --- Modals ---
-import { LocationModal } from './modals/LocationModal';
 import { PaymentSuccessModal } from './modals/PaymentSuccessModal';
 import { BookingModal } from './BookingModal';
 import { AuthModal } from './Auth/AuthModal';
@@ -29,6 +27,11 @@ import { AuthModal } from './Auth/AuthModal';
 import { supabase } from '../lib/supabase';
 import { LOCATIONS } from '../constants';
 
+// Modalele grele și rar deschise se descarcă la prima deschidere, nu la fiecare vizită.
+// Rezervarea, autentificarea și confirmarea plății rămân în bundle-ul inițial: drumul spre bani nu așteaptă rețeaua.
+const QuizModal = lazy(() => import('./ui/QuizModal').then(module => ({ default: module.QuizModal })));
+const LocationModal = lazy(() => import('./modals/LocationModal').then(module => ({ default: module.LocationModal })));
+
 const trackEvent = (action: string, params: any) => {
     // Placeholder for analytics
     console.log('Track:', action, params);
@@ -36,7 +39,9 @@ const trackEvent = (action: string, params: any) => {
 
 export const Layout: React.FC = () => {
     const location = useLocation();
-    const [isLoading, setIsLoading] = useState(true);
+    // Fără ecran de încărcare: ținea tot conținutul ascuns 1,3 până la 3 secunde și cerea 7 poze
+    // (~980 KB) care nu apar pe home. Hero-ul cinematic este el însuși intrarea în site.
+    const [isLoading, setIsLoading] = useState(false);
 
     // Theme State - Smart Auto-Switching
     // Default: Light mode during day (06:00 - 17:00), Dark mode otherwise (17:01 - 05:59)
@@ -67,6 +72,12 @@ export const Layout: React.FC = () => {
     const [isQuizOpen, setIsQuizOpen] = useState(false);
     const [selectedLocation, setSelectedLocation] = useState<typeof LOCATIONS[0] | null>(null);
     const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
+
+    // Modalele lazy se montează la prima deschidere și rămân montate (închiderea se comportă ca înainte).
+    const quizEverOpen = useRef(false);
+    if (isQuizOpen) quizEverOpen.current = true;
+    const locationEverOpen = useRef(false);
+    if (isLocationModalOpen) locationEverOpen.current = true;
 
     // Audio State
     const [isMuted, setIsMuted] = useState(false);
@@ -120,6 +131,8 @@ export const Layout: React.FC = () => {
     };
 
     const isSpecialPage = location.pathname.startsWith('/science') || location.pathname.startsWith('/legal') || location.pathname.startsWith('/articol');
+    // Pe home particulele 2D sunt ascunse din CSS (acolo e lumea 3D), dar bucla lor rAF tot rula.
+    const isHome = location.pathname === '/';
 
     return (
         <div className="relative min-h-screen selection:bg-[#3A86FF] selection:text-black pb-[80px] xl:pb-0">
@@ -134,7 +147,7 @@ export const Layout: React.FC = () => {
             />
 
             <AmbientAudio isMuted={isMuted} />
-            <ParticleBackground />
+            {!isHome && <ParticleBackground />}
 
             <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
                 <div className={`absolute -top-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full blur-[80px] opacity-40 ${isLight ? 'bg-blue-500/10 mix-blend-multiply' : 'bg-blue-500/15 mix-blend-screen'}`} />
@@ -169,17 +182,25 @@ export const Layout: React.FC = () => {
                     <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />
                     <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
                     <PaymentSuccessModal isOpen={showSuccessModal} onClose={() => setShowSuccessModal(false)} />
-                    <LocationModal
-                        location={selectedLocation}
-                        isOpen={isLocationModalOpen}
-                        onClose={() => {
-                            setIsLocationModalOpen(false);
-                            setSelectedLocation(null);
-                        }}
-                    />
+                    {locationEverOpen.current && (
+                        <Suspense fallback={null}>
+                            <LocationModal
+                                location={selectedLocation}
+                                isOpen={isLocationModalOpen}
+                                onClose={() => {
+                                    setIsLocationModalOpen(false);
+                                    setSelectedLocation(null);
+                                }}
+                            />
+                        </Suspense>
+                    )}
                     <ScrollToTop />
                     <StickyCTA />
-                    <QuizModal isOpen={isQuizOpen} onClose={() => setIsQuizOpen(false)} />
+                    {quizEverOpen.current && (
+                        <Suspense fallback={null}>
+                            <QuizModal isOpen={isQuizOpen} onClose={() => setIsQuizOpen(false)} />
+                        </Suspense>
+                    )}
                     <CookieBanner />
 
                     <main className="flex-1 relative">

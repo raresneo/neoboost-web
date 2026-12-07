@@ -247,3 +247,176 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .nb-scroll-dot { animation: none; }
 }
+
+/* ====================================================================
+ * Imersiv 3D (branch feat/imersiv-3d)
+ * ==================================================================== */
+
+/* Aceeași intrare a secțiunilor și pe Safari / Firefox, unde animation-timeline lipsește.
+ * Clasa nb-io pe <html> și atributul data-nb-in vin din pages/HomePage.tsx (IntersectionObserver).
+ * Fără JS nimic nu rămâne ascuns: regula se aplică doar după ce observatorul a pornit. */
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.nb-io .nb-cinematic-home section:not(.nb-hero) > div {
+      opacity: 0;
+      transform: perspective(1200px) rotateX(14deg) translateY(48px);
+      transform-origin: 50% 100%;
+      transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1);
+    }
+
+    html.nb-io .nb-cinematic-home section:not(.nb-hero) > div[data-nb-in] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Fundalul static al home-ului: se vede din prima clipă, înainte ca three.js să fie cerut.
+ * Când lumea 3D e gata, canvasul ei (z-index -1) intră cu fade deasupra.
+ * Pe dispozitive slabe și la prefers-reduced-motion rămâne singurul fundal. Doar gradiente, zero imagini. */
+.nb-world-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 42% at 50% 40%, rgba(58, 134, 255, 0.2) 0%, rgba(58, 134, 255, 0) 70%),
+    radial-gradient(90% 55% at 50% 108%, rgba(58, 134, 255, 0.16) 0%, rgba(6, 7, 11, 0) 62%),
+    #06070B;
+}
+
+/* podeaua-grilă, în perspectivă, ca în lumea 3D */
+.nb-world-fallback::after {
+  content: "";
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  bottom: 0;
+  height: 52%;
+  background-image:
+    linear-gradient(rgba(58, 134, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 134, 255, 0.22) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 88%);
+  mask-image: linear-gradient(to top, #000 0%, transparent 88%);
+}
+
+/* ---------- Scenele foto (components/cinematic/PhotoScene.tsx) ----------
+ * --nb-in:   0..1 cât poza intră pe ecran (se mărește din adâncime)
+ * --nb-word: 0..1 cuvintele ies din marginea pozei, puțin după ea
+ * --nb-p:    0..1 cât scena traversează ecranul (zoom lent, paralaxă, înclinare) */
+.nb-scene {
+  --nb-in: 0;
+  --nb-word: 0;
+  --nb-p: 0.5;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: clamp(96px, 17vw, 260px) 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nb-scene-track {
+  width: min(86vw, 1040px);
+}
+
+.nb-scene-stage {
+  position: relative;
+  transform: scale(calc(0.86 + 0.14 * var(--nb-in)));
+  opacity: calc(0.35 + 0.65 * var(--nb-in));
+  will-change: transform, opacity;
+}
+
+.nb-scene-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 28px;
+  border: 1px solid rgba(232, 238, 255, 0.12);
+  background: #0B0F1C;
+  box-shadow: 0 40px 120px -40px rgba(58, 134, 255, 0.55);
+  transform: perspective(1400px) rotateX(calc((0.5 - var(--nb-p)) * 16deg));
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .nb-scene-frame {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* zoom lent (1,32 -> 1,14) + paralaxă pe verticală; scara lasă mereu rezervă pentru deplasare */
+.nb-scene-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate3d(0, calc((var(--nb-p) - 0.5) * -12%), 0) scale(calc(1.32 - 0.18 * var(--nb-p)));
+  will-change: transform;
+}
+
+.nb-scene-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 7, 11, 0.12) 0%, rgba(6, 7, 11, 0) 35%, rgba(6, 7, 11, 0.5) 100%),
+    linear-gradient(120deg, rgba(58, 134, 255, 0.2) 0%, rgba(58, 134, 255, 0) 45%);
+}
+
+/* Măștile: fâșii lipite de marginea pozei, din care cuvântul urcă (sus) sau coboară (jos) */
+.nb-scene-mask {
+  position: absolute;
+  left: -7vw;
+  right: -7vw;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.16em 0 0.04em;
+  font-size: clamp(44px, 11.5vw, 168px);
+}
+
+.nb-scene-mask--top {
+  bottom: 100%;
+}
+
+.nb-scene-mask--bottom {
+  top: 100%;
+  padding: 0.06em 0 0.12em;
+}
+
+.nb-scene-word {
+  display: block;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.nb-scene-mask--top .nb-scene-word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(232, 238, 255, 0.9);
+  transform: translate3d(0, calc((1 - var(--nb-word)) * 118%), 0);
+}
+
+.nb-scene-mask--bottom .nb-scene-word {
+  color: #3A86FF;
+  transform: translate3d(0, calc((1 - var(--nb-word)) * -118%), 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-scene-stage,
+  .nb-scene-frame,
+  .nb-scene-img,
+  .nb-scene-word {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

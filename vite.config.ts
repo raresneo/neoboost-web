@@ -34,6 +34,9 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks(id) {
             if (id.includes('node_modules')) {
+              // three.js stă în chunk-ul lui: îl cere doar lumea 3D, prin import dinamic, după primul paint.
+              // Înainte cădea în 'vendor', lângă gsap și lenis, deci se descărca și se executa la fiecare vizită.
+              if (id.includes('/three/')) return 'vendor-three';
               if (id.includes('react')) return 'vendor-react';
               if (id.includes('framer-motion')) return 'vendor-framer';
               if (id.includes('lucide-react')) return 'vendor-lucide';

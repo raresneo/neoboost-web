@@ -1,12 +1,16 @@
 /**
  * Lumea 3D din spatele home page-ului (three.js, fără alte dependențe).
- * Podea grilă, 10 bare = cele 10 canale ale aparatului EMS, un nucleu de cristal
- * care pulsează pe ritmul impulsului, inele, linia de curent bifazic și praf luminos.
+ * Podea grilă, 10 bare = cele 10 canale ale aparatului EMS, silueta EMS din puncte de lumină
+ * (cu electrozii care pulsează pe canalul lor), inele, linia de curent bifazic și praf luminos.
  * Camera urmează un spline închis pe cele 15 secunde, cu paralaxă de mouse,
  * apoi zboară înainte la scroll.
  *
+ * Încărcare: fișierul ăsta (și three.js) se descarcă abia după primul paint, prin import dinamic
+ * din CinematicHero, și deloc pe dispozitive slabe sau la prefers-reduced-motion (vezi capability.ts).
+ *
  * Performanță: pe telefon fără bloom, pixel ratio 1, mai puține particule.
  * Pe desktop, dacă FPS-ul scade sub ~40, bloom-ul se oprește singur.
+ * Dacă și fără bloom cadrele rămân lente, lumea trece pe un cadru din două.
  */
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
@@ -21,10 +25,16 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { clock, DURATION, seg, easeOutExpo, easeInOut, clamp } from './timeline';
+import { buildFigure, CHANNELS } from './emsFigure';
 
 const INK = 0x06070b;
 const CURRENT = 0x3a86ff;
 const ION = 0xbfd4ff;
+
+/** Silueta are ~1,78 unități; o ridicăm la ~2,3 ca să stea bine între bare și inele. */
+const FIGURE_SCALE = 1.3;
+/** Cristalul (fostul nucleu) rămâne mic, la piept, ca sursa impulsului. */
+const CORE_SCALE = 0.11;
 
 function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
     const isMobile = window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
@@ -83,10 +93,52 @@ function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
         bars.push({ bar, cap });
     }
 
-    // --- Nucleul: cristal fațetat + carcasă wireframe, pulsează pe impuls
+    const ringMat = (c: number) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
+
+    // --- Silueta EMS: corp din puncte de lumină, contururile costumului și electrozii celor 10 canale.
+    // Geometria e calculată în emsFigure.ts: niciun model și nicio textură de descărcat.
+    const figure = new THREE.Group();
+    figure.position.set(0, -0.6, -1.6);
+    figure.scale.setScalar(FIGURE_SCALE);
+    scene.add(figure);
+    const fig = buildFigure(isMobile ? 1500 : 3000);
+
+    const bodyGeo = new THREE.BufferGeometry();
+    bodyGeo.setAttribute('position', new THREE.BufferAttribute(fig.body, 3));
+    const bodyMat = new THREE.PointsMaterial({
+        color: ION, size: isMobile ? 0.045 : 0.034, transparent: true, opacity: 0.6,
+        sizeAttenuation: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    const bodyPts = new THREE.Points(bodyGeo, bodyMat);
+
+    const suitGeo = new THREE.BufferGeometry();
+    suitGeo.setAttribute('position', new THREE.BufferAttribute(fig.suit, 3));
+    const suitMat = new THREE.LineBasicMaterial({ color: CURRENT, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false });
+    const suitLines = new THREE.LineSegments(suitGeo, suitMat);
+
+    const padCount = fig.padChannel.length;
+    const padColors = new Float32Array(padCount * 3);
+    const padColorAttr = new THREE.BufferAttribute(padColors, 3);
+    const padGeo = new THREE.BufferGeometry();
+    padGeo.setAttribute('position', new THREE.BufferAttribute(fig.pads, 3));
+    padGeo.setAttribute('color', padColorAttr);
+    const padMat = new THREE.PointsMaterial({
+        size: isMobile ? 0.075 : 0.06, vertexColors: true, transparent: true, opacity: 1,
+        sizeAttenuation: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    const padPts = new THREE.Points(padGeo, padMat);
+    /** nivelul fiecărui canal (0..~1,6), același care mișcă barele */
+    const levels = new Float32Array(CHANNELS);
+
+    // inelul de scanare care urcă de-a lungul corpului
+    const scanMat = ringMat(ION);
+    const scan = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.004, 6, 96), scanMat);
+    scan.rotation.x = Math.PI / 2;
+
+    // cristalul fațetat + carcasa wireframe, mici, la piept: pulsează pe impuls
     const core = new THREE.Group();
-    core.position.set(0, 1.0, -1.6);
-    scene.add(core);
+    core.position.set(0, 1.3, 0.16);
+    core.scale.setScalar(CORE_SCALE);
     const crystal = new THREE.Mesh(
         new THREE.IcosahedronGeometry(0.62, 0),
         new THREE.MeshPhysicalMaterial({
@@ -99,9 +151,9 @@ function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
         new THREE.LineBasicMaterial({ color: ION, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })
     );
     core.add(crystal, shell);
+    figure.add(bodyPts, suitLines, padPts, scan, core);
 
     // --- Impulse rings
-    const ringMat = (c: number) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
     const rings = new THREE.Group();
     rings.position.set(0, 1, -1.2);
     scene.add(rings);
@@ -231,9 +283,14 @@ function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
     let last = performance.now();
     let raf = 0;
     let slowFrames = 0;
+    let lowPower = false;
+    let tick = 0;
+    let shown = false;
     const frame = (now: number) => {
         raf = requestAnimationFrame(frame);
         if (document.hidden) return;
+        // mod economic: randăm un cadru din două
+        if (lowPower && tick++ % 2 === 1) return;
         const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
         last = now;
 
@@ -246,7 +303,12 @@ function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
                 bloom = null;
                 renderer.setPixelRatio(1);
                 resize();
+                slowFrames = 0;
             }
+        } else if (!lowPower) {
+            // fără bloom și tot sub ~25 de cadre pe secundă: trecem pe modul economic
+            slowFrames = dt > 0.04 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+            if (slowFrames > 120) lowPower = true;
         }
 
         const t = clock.t;
@@ -289,16 +351,35 @@ function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
             (bar.material as THREE.MeshPhysicalMaterial).emissiveIntensity = (0.3 + pulse * 0.25 + riseBars * 0.35) * (1 - sink * 0.5);
             cap.position.y = -0.6 + h + 0.035;
             (cap.material as THREE.MeshBasicMaterial).opacity = 0.5 + pulse * 0.5;
+            levels[i] = 0.25 + wave * 0.5 + pulse * 0.45 + riseBars * 0.4;
         });
 
-        // core
-        core.visible = heroFade > 0.01;
+        // silueta EMS: se rotește lent, electrozii pulsează pe canalul lor, în ritm cu barele.
+        // Se stinge ușor la capătul buclei (ca reluarea să nu sară) și în scena cu poza.
         const beat = Math.pow(Math.max(0, Math.sin(t * Math.PI * 1.6)), 6);
-        core.scale.setScalar((0.9 + beat * 0.12) * Math.max(0.001, heroFade));
-        crystal.rotation.set(t * 0.35, t * 0.5, 0);
-        shell.rotation.set(-t * 0.18, -t * 0.27, t * 0.1);
-        (crystal.material as THREE.MeshPhysicalMaterial).emissiveIntensity = 0.2 + beat * 0.9;
-        (shell.material as THREE.LineBasicMaterial).opacity = 0.25 + beat * 0.4;
+        const outro = 1 - easeInOut(seg(t, 14.2, 15));
+        const figLevel = (0.2 + 0.8 * intro * outro) * (1 - sink * 0.55) * heroFade;
+        figure.visible = figLevel > 0.01;
+        if (figure.visible) {
+            figure.rotation.y = Math.sin(t * 0.42) * 0.6;
+            bodyMat.opacity = 0.62 * figLevel;
+            suitMat.opacity = (0.28 + pulse * 0.2) * figLevel;
+            for (let i = 0; i < padCount; i++) {
+                const k = levels[fig.padChannel[i]] * figLevel;
+                padColors[i * 3] = 0.227 * k;
+                padColors[i * 3 + 1] = 0.525 * k;
+                padColors[i * 3 + 2] = k;
+            }
+            padColorAttr.needsUpdate = true;
+            const su = (t * 0.2) % 1;
+            scan.position.y = su * fig.height;
+            scanMat.opacity = Math.sin(Math.PI * su) * 0.75 * figLevel;
+            core.scale.setScalar((0.9 + beat * 0.12) * CORE_SCALE);
+            crystal.rotation.set(t * 0.35, t * 0.5, 0);
+            shell.rotation.set(-t * 0.18, -t * 0.27, t * 0.1);
+            (crystal.material as THREE.MeshPhysicalMaterial).emissiveIntensity = 0.2 + beat * 0.9;
+            (shell.material as THREE.LineBasicMaterial).opacity = (0.25 + beat * 0.4) * figLevel;
+        }
         point.intensity = 32 + beat * 30;
 
         // rings: un "burst" la fiecare tăietură de scenă
@@ -336,6 +417,12 @@ function buildWorld(canvas: HTMLCanvasElement, veil: HTMLDivElement | null) {
 
         if (composer) composer.render();
         else renderer.render(scene, camera);
+
+        // primul cadru e gata: canvasul intră cu fade peste fundalul static
+        if (!shown) {
+            shown = true;
+            canvas.style.opacity = '1';
+        }
     };
     raf = requestAnimationFrame(frame);
 
@@ -362,7 +449,7 @@ export const CinematicWorld: React.FC = () => {
         try {
             dispose = buildWorld(ref.current, veilRef.current);
         } catch (err) {
-            // Fără WebGL: rămâne fundalul închis, tipografia merge oricum.
+            // Fără WebGL: rămâne fundalul static, tipografia merge oricum.
             console.warn('NeoBoost 3D world disabled:', err);
         }
         return () => dispose?.();
@@ -374,7 +461,10 @@ export const CinematicWorld: React.FC = () => {
             <canvas
                 ref={ref}
                 aria-hidden="true"
-                style={{ position: 'fixed', inset: 0, width: '100vw', height: '100vh', zIndex: -1, display: 'block', background: '#06070B' }}
+                style={{
+                    position: 'fixed', inset: 0, width: '100vw', height: '100vh', zIndex: -1, display: 'block',
+                    background: '#06070B', opacity: 0, transition: 'opacity 1.4s ease',
+                }}
             />
             {/* văl care se îndesește la scroll, ca textul secțiunilor să rămână lizibil peste 3D */}
             <div
