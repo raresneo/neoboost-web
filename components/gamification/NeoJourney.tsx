@@ -89,7 +89,7 @@ export const NeoJourney = () => {
 
                             {/* Content Card */}
                             <div className={`bg-[var(--bg-tertiary)] p-6 rounded-2xl border transition-all duration-300 
-                                ${isCurrent ? 'border-blue-500/50 shadow-[0_0_20px_rgba(59,130,246,0.2)]' : 'border-[var(--border-subtle)]'}
+                                ${isCurrent ? 'border-blue-500/50 shadow-[0_0_20px_rgba(255,106,43,0.2)]' : 'border-[var(--border-subtle)]'}
                                 ${!isLocked && hoveredStep === step.id ? 'transform translate-x-2' : ''}
                             `}>
                                 <div className="flex justify-between items-start mb-2">
