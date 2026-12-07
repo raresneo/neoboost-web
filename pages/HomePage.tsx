@@ -45,7 +45,7 @@ function useSectionReveal() {
  * Home cinematic: hero de 15 secunde peste o lume 3D care rămâne în spatele
  * întregii pagini. La scroll camera zboară înainte prin porți, iar secțiunile
  * (transparente pe home, vezi styles/cinematic.css) se înclină spre vizitator.
- * Între secțiuni, două scene foto cu poze reale din studio (PhotoScene).
+ * Între secțiuni, două scene foto cu poze reale (PhotoScene).
  */
 export const HomePage = () => {
     const { onOpenBooking, onOpenLocation } = useOutletContext<{
@@ -62,8 +62,9 @@ export const HomePage = () => {
                 <StatsMarquee />
                 <Benefits />
                 {/* Cuvintele sunt cele din scena 4 a hero-ului, decorative. Pozele: reale, din /public.
-                    Scena 1: costumul EMS cu unitatea wireless (1400x2100). */}
-                <PhotoScene src="/DSC04709.webp" top="Wireless." bottom="1 la 1." focus="50% 62%" />
+                    Scena 1: clientă în costum EMS și antrenor, 1 la 1 (1920x2880). Poza e din sala
+                    luminoasă cu geamuri, nu de la Ramada: acolo nu există una luminoasă la rezoluție bună. */}
+                <PhotoScene src="/DSC00870.webp" top="Wireless." bottom="1 la 1." focus="50% 60%" />
                 <Comparison />
                 <HowItWorks />
                 <PricingSection onOpenBooking={onOpenBooking} />
