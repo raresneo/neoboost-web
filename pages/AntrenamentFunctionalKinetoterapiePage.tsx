@@ -43,10 +43,13 @@ const WA_BOTH = 'Salut! Vreau detalii despre antrenamentul funcțional și kinet
 const WA_FUNCTIONAL = 'Salut! Vreau detalii despre antrenamentul funcțional.';
 const WA_KINETO = 'Salut! Vreau detalii despre kinetoterapie.';
 
+/* Pe telefon butonul plin e lat cât coloana, cu text puțin mai mic, ca eticheta să stea pe un rând. */
 const BTN_ACCENT =
-    'group inline-flex items-center justify-center gap-2 rounded-full bg-[#FF6A2B] px-7 py-4 text-sm font-bold uppercase tracking-wide text-[#0E0C0B] transition-colors duration-150 hover:bg-[#FF8A52]';
+    'group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FF6A2B] px-5 py-4 text-center text-[13px] font-bold uppercase leading-tight text-[#0E0C0B] transition-colors duration-150 hover:bg-[#FF8A52] min-[414px]:px-7 min-[414px]:text-sm min-[414px]:tracking-wide sm:w-auto';
 const BTN_OUTLINE =
-    'inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-7 py-4 text-sm font-bold text-[var(--text-primary)] transition-colors duration-150 hover:border-[#FF6A2B]';
+    'inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 py-4 text-sm font-bold text-[var(--text-primary)] transition-colors duration-150 hover:border-[#FF6A2B] min-[414px]:px-7';
+/* Săgeata din buton apare doar de la 414px în sus. */
+const BTN_ARROW = 'hidden shrink-0 transition-transform duration-200 group-hover:translate-x-1 min-[414px]:block';
 
 /* Marcaj vizibil pentru ce lipsește sau așteaptă confirmare. */
 const Todo: React.FC<{ children: React.ReactNode; label?: string }> = ({ children, label = 'De completat de Rareș' }) => (
@@ -252,7 +255,7 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                             Antrenament funcțional · Kinetoterapie · Ramada Oradea
                         </p>
                         <h1
-                            className="hero-rise mt-5 font-display text-[2.3rem] font-bold uppercase leading-[0.95] tracking-tight text-[var(--text-primary)] sm:text-6xl lg:text-7xl"
+                            className="hero-rise mt-5 break-words font-display text-[1.7rem] font-bold uppercase leading-[0.95] tracking-tight text-[var(--text-primary)] min-[360px]:text-[2rem] min-[414px]:text-[2.3rem] sm:text-6xl lg:text-7xl"
                             style={{ animationDelay: '60ms' }}
                         >
                             Antrenament funcțional
@@ -269,9 +272,9 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
 
                         <div className="hero-rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: '220ms' }}>
                             <a href={waBoth} target="_blank" rel="noopener noreferrer" className={BTN_ACCENT}>
-                                <MessageCircle size={17} />
+                                <MessageCircle size={17} className="shrink-0" />
                                 Scrie-ne pe WhatsApp
-                                <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-1" />
+                                <ArrowRight size={17} className={BTN_ARROW} />
                             </a>
                             <button
                                 type="button"
@@ -290,12 +293,13 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                         </p>
                     </div>
 
+                    {/* Pe telefon: un rând pe cifră (cifra în stânga, eticheta în dreapta). De la 640px: trei coloane. */}
                     <div className="relative z-10 mx-auto mt-14 max-w-6xl">
-                        <div className="grid grid-cols-3 divide-x divide-[var(--border-subtle)] rounded-[18px] border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+                        <div className="grid grid-cols-1 divide-y divide-[var(--border-subtle)] rounded-[18px] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                             {FACTS.map((f) => (
-                                <div key={f.label} className="px-3 py-6 text-center md:px-4">
-                                    <div className="font-display text-2xl font-bold text-[var(--text-primary)] md:text-4xl">{f.value}</div>
-                                    <div className="mt-1 text-xs font-medium uppercase tracking-wide text-[var(--text-muted)] md:text-sm">
+                                <div key={f.label} className="flex items-baseline justify-between gap-4 px-5 py-4 sm:block sm:px-3 sm:py-6 sm:text-center md:px-4">
+                                    <div className="shrink-0 whitespace-nowrap font-display text-2xl font-bold text-[var(--text-primary)] md:text-4xl">{f.value}</div>
+                                    <div className="text-right text-xs font-medium uppercase tracking-wide text-[var(--text-muted)] sm:mt-1 sm:text-center md:text-sm">
                                         {f.label}
                                     </div>
                                 </div>
@@ -324,9 +328,9 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                     </div>
                     <div className="mt-10">
                         <a href={waFunctional} target="_blank" rel="noopener noreferrer" className={BTN_ACCENT}>
-                            <MessageCircle size={17} />
+                            <MessageCircle size={17} className="shrink-0" />
                             Vreau antrenament funcțional
-                            <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-1" />
+                            <ArrowRight size={17} className={BTN_ARROW} />
                         </a>
                     </div>
                 </Block>
@@ -345,7 +349,7 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                             </div>
                             <div className="mt-8">
                                 <a href={waKineto} target="_blank" rel="noopener noreferrer" className={BTN_OUTLINE}>
-                                    <MessageCircle size={17} className="text-[var(--accent-primary)]" />
+                                    <MessageCircle size={17} className="shrink-0 text-[var(--accent-primary)]" />
                                     Întreabă de kinetoterapie
                                 </a>
                             </div>
@@ -492,7 +496,7 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                 <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] py-20 md:py-28">
                     <div className="mx-auto max-w-5xl px-6 lg:px-10">
                         <div
-                            className="rounded-[28px] border border-[#FF6A2B]/35 px-8 py-14 text-center md:px-16 md:py-20"
+                            className="rounded-[28px] border border-[#FF6A2B]/35 px-5 py-12 text-center min-[414px]:px-8 min-[414px]:py-14 md:px-16 md:py-20"
                             style={{ background: 'radial-gradient(120% 90% at 50% 0%, rgba(255, 106, 43, 0.22) 0%, rgba(255, 106, 43, 0) 58%), #1B1714' }}
                         >
                             <h2 className="font-display text-3xl font-bold uppercase leading-[1.05] tracking-tight text-[var(--text-primary)] md:text-5xl">
@@ -505,9 +509,9 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                             </p>
                             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                                 <a href={waBoth} target="_blank" rel="noopener noreferrer" className={BTN_ACCENT}>
-                                    <MessageCircle size={17} />
+                                    <MessageCircle size={17} className="shrink-0" />
                                     Scrie-ne pe WhatsApp
-                                    <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-1" />
+                                    <ArrowRight size={17} className={BTN_ARROW} />
                                 </a>
                                 <a
                                     href={phoneHref}
