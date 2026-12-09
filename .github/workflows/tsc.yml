@@ -1,0 +1,104 @@
+# Rulează verificarea de tipuri (tsc --noEmit) la fiecare push pe un PR care conține acest fișier.
+# Rezultatul ajunge într-un comentariu pe PR: câte erori sunt în fișierele atinse de PR și câte în tot proiectul.
+# Jobul pică doar dacă există erori în fișierele atinse de PR. Erorile vechi din restul proiectului sunt doar raportate.
+name: Typecheck (tsc)
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: tsc-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tsc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Fără scripturi de instalare: pentru tsc ajung pachetele și tipurile lor.
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund || npm install --ignore-scripts --no-audit --no-fund
+
+      - name: tsc --noEmit
+        id: tsc
+        run: |
+          set +e
+          npx tsc --noEmit --pretty false > tsc-output.txt 2>&1
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+          cat tsc-output.txt
+
+      - name: Report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          TSC_EXIT: ${{ steps.tsc.outputs.exit }}
+        run: |
+          total=$(grep -cE '^(error TS[0-9]+|[^ ].*\([0-9]+,[0-9]+\): error TS[0-9]+)' tsc-output.txt || true)
+
+          gh pr diff "$PR" --name-only > changed.txt
+          : > pr-errors.txt
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            awk -v f="$f(" 'index($0, f) == 1 && /\): error TS/' tsc-output.txt >> pr-errors.txt
+          done < changed.txt
+          inpr=$(wc -l < pr-errors.txt | tr -d ' ')
+
+          grep -E '^[^ ].*\([0-9]+,[0-9]+\): error TS[0-9]+' tsc-output.txt \
+            | sed -E 's/\([0-9]+,[0-9]+\): error TS.*//' \
+            | sort | uniq -c | sort -rn | head -n 40 > per-file.txt || true
+
+          {
+            echo "### tsc --noEmit pe \`${SHA:0:7}\`"
+            echo
+            echo "- Erori în fișierele atinse de acest PR: **$inpr**"
+            echo "- Erori în tot proiectul: **$total**"
+            echo "- Cod de ieșire tsc: $TSC_EXIT"
+            echo
+            echo "Fișiere atinse de PR:"
+            echo '```'
+            cat changed.txt
+            echo '```'
+            if [ "$inpr" -gt 0 ]; then
+              echo "Erori în fișierele PR-ului:"
+              echo '```'
+              cat pr-errors.txt
+              echo '```'
+            fi
+            if [ "$total" -gt 0 ]; then
+              echo "<details><summary>Erori pe fișier, în tot proiectul (primele 40)</summary>"
+              echo
+              echo '```'
+              cat per-file.txt
+              echo '```'
+              echo
+              echo "</details>"
+              echo
+              echo "<details><summary>Primele 80 de linii din ieșirea tsc</summary>"
+              echo
+              echo '```'
+              head -n 80 tsc-output.txt
+              echo '```'
+              echo
+              echo "</details>"
+            fi
+          } > comment.md
+
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$PR" --edit-last --body-file comment.md || gh pr comment "$PR" --body-file comment.md
+
+          if [ "$inpr" -gt 0 ]; then
+            echo "tsc: $inpr erori în fișierele atinse de PR"
+            exit 1
+          fi
