@@ -2,9 +2,9 @@
  * Pagina „Antrenament funcțional și kinetoterapie”. CIORNĂ: textele așteaptă aprobarea lui Rareș.
  *
  * Sursa textelor: docul „0 · Strategia NeoBoost pe 3 luni” (intrările „Vreau formă” și „Mă doare ceva”,
- * metoda în 4 pași, prețul funcționalului din playbook, ce spunem și ce nu spunem) și ce e deja pe site
- * (adresa Ramada, telefonul). Ce nu apare în niciuna din ele e marcat vizibil cu <Todo>.
- * Marcajele se scot pe măsură ce Rareș completează.
+ * metoda în 4 pași, prețul funcționalului din playbook, ce spunem și ce nu spunem), ce e deja pe site
+ * (adresa Ramada, telefonul) și propunerile aprobate de Rareș pe 9 decembrie 2026.
+ * Ce a rămas fără răspuns e marcat vizibil cu <Todo>. Marcajele se scot pe măsură ce Rareș completează.
  *
  * Paleta 2 e pusă aici, pe pagină (fundal #0E0C0B, suprafețe #1B1714, text #F4EAD9, accent #FF6A2B),
  * ca pagina să arate la fel și înainte, și după ce intră PR #10 în main.
@@ -78,8 +78,10 @@ const Head: React.FC<{ eyebrow: string; title: React.ReactNode; sub?: React.Reac
     </div>
 );
 
-/* Listă de detalii încă necompletate: etichetă + marcaj. */
-const OpenList: React.FC<{ title: string; rows: { label: string; todo: string }[]; tint?: boolean }> = ({ title, rows, tint }) => (
+/* Un rând de detalii: etichetă, apoi răspunsul, marcajul sau amândouă. */
+type DetailRow = { label: string; value?: React.ReactNode; todo?: string };
+
+const DetailList: React.FC<{ title: string; rows: DetailRow[]; tint?: boolean }> = ({ title, rows, tint }) => (
     <div className={`rounded-[18px] border border-[var(--border-subtle)] p-7 ${tint ? 'bg-[var(--bg-secondary)]' : 'bg-[var(--bg-primary)]'}`}>
         <p className="font-mono text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">{title}</p>
         <dl className="mt-4">
@@ -87,7 +89,8 @@ const OpenList: React.FC<{ title: string; rows: { label: string; todo: string }[
                 <div key={row.label} className="border-t border-[var(--border-subtle)] py-4">
                     <dt className="text-sm font-semibold text-[var(--text-primary)]">{row.label}</dt>
                     <dd className="mt-1">
-                        <Todo>{row.todo}</Todo>
+                        {row.value && <span className="block text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">{row.value}</span>}
+                        {row.todo && <Todo>{row.todo}</Todo>}
                     </dd>
                 </div>
             ))}
@@ -120,20 +123,13 @@ const FUNCTIONAL_INCLUDES: { title: string; text: React.ReactNode }[] = [
             <>
                 Plan de antrenament și de nutriție, făcut de kinetoterapeut pe ce a ieșit la evaluare.
                 <br />
-                <Todo label="De confirmat de Rareș">formularea „făcut de kinetoterapeut” (decizia 2 din strategie)</Todo>
+                <Todo label="De confirmat de Rareș">formularea „făcut de kinetoterapeut” rămâne doar dacă fiecare plan trece prin tine</Todo>
             </>
         ),
     },
     {
-        title: 'Urmărirea în aplicație',
-        text: (
-            <>
-                Planul ajunge la tine în aplicație. După fiecare ședință antrenorul notează ce ați lucrat, iar tu vezi harta
-                mușchilor lucrați și progresul.
-                <br />
-                <Todo label="De confirmat de Rareș">ce merge azi în aplicație pentru client</Todo>
-            </>
-        ),
+        title: 'Urmărirea',
+        text: 'După fiecare ședință antrenorul notează ce ați lucrat. Progresul îl vezi la reevaluare.',
     },
     {
         title: 'Reevaluarea la 30 de zile',
@@ -141,11 +137,24 @@ const FUNCTIONAL_INCLUDES: { title: string; text: React.ReactNode }[] = [
     },
 ];
 
-const KINETO_OPEN = [
-    { label: 'Cu ce probleme lucrăm', todo: 'lista de probleme' },
-    { label: 'Cine ține ședințele', todo: 'numele kinetoterapeutului' },
-    { label: 'Cum decurge o ședință', todo: 'durata și ce se face' },
-    { label: 'Ce aduci', todo: 'trimitere sau acte medicale, dacă e nevoie' },
+const KINETO_DETAILS: DetailRow[] = [
+    {
+        label: 'Cu ce probleme lucrăm',
+        value: 'Dureri de spate și de ceafă de la statul la birou. Revenire după operație la genunchi.',
+    },
+    {
+        label: 'Cine ține ședințele',
+        value: 'Rareș Pantiș, balneofiziokinetoterapeut, cu master pe aparatul locomotor.',
+    },
+    {
+        label: 'Cum decurge o ședință',
+        value: 'Prima ședință e evaluare. De la a doua lucrezi exerciții, pe planul făcut după evaluare.',
+        todo: 'durata ședinței',
+    },
+    {
+        label: 'Ce aduci',
+        value: 'Actele medicale pe care le ai: scrisoare medicală, RMN, radiografii.',
+    },
 ];
 
 const FOR_FUNCTIONAL = [
@@ -155,16 +164,21 @@ const FOR_FUNCTIONAL = [
     'Ai o problemă medicală și medicul ți-a dat acordul pentru efort.',
 ];
 
+const FOR_KINETO = [
+    'Te doare ceva și vrei să revii la mișcare.',
+    'Ai avut o accidentare sau o operație și ai acordul medicului pentru mișcare.',
+];
+
 const NOT_PROMISED = [
     'Kilograme sau centimetri garantați.',
     'Că antrenamentul tratează ceva. Dacă ai o problemă medicală, vino cu acordul medicului.',
 ];
 
-const FIRST_SESSION_OPEN = [
-    { label: 'Cât durează', todo: 'durata primei ședințe' },
-    { label: 'Ce faci', todo: 'doar evaluarea sau evaluare plus antrenament' },
-    { label: 'Cât costă', todo: 'prețul primei ședințe (gratuită sau nu)' },
-    { label: 'Ce aduci', todo: 'echipament, prosop, apă' },
+const FIRST_SESSION_DETAILS: DetailRow[] = [
+    { label: 'Cât durează', value: '60 de minute.' },
+    { label: 'Ce faci', value: 'Evaluarea, apoi un antrenament scurt de probă.' },
+    { label: 'Cât costă', value: 'La antrenamentul funcțional, prima ședință e gratuită.' },
+    { label: 'Ce aduci', value: 'Echipament de sală, încălțăminte curată, apă și prosop.' },
 ];
 
 const STEPS: { title: string; text: React.ReactNode }[] = [
@@ -174,7 +188,7 @@ const STEPS: { title: string; text: React.ReactNode }[] = [
     },
     {
         title: 'Vii la prima ședință',
-        text: 'La Ramada. Facem evaluarea: formularul, măsurătorile și discuția despre obiectiv.',
+        text: 'La Ramada. Facem evaluarea (formularul, măsurătorile și discuția despre obiectiv), apoi un antrenament scurt de probă.',
     },
     {
         title: 'Primești planul',
@@ -182,13 +196,7 @@ const STEPS: { title: string; text: React.ReactNode }[] = [
     },
     {
         title: 'Te antrenezi',
-        text: (
-            <>
-                Ședințe de 60 de minute cu antrenorul. El notează ce ați lucrat.
-                <br />
-                <Todo>câte ședințe pe săptămână recomandăm</Todo>
-            </>
-        ),
+        text: 'Ședințe de 60 de minute cu antrenorul. Recomandăm două pe săptămână. El notează ce ați lucrat.',
     },
     {
         title: 'Reevaluarea la 30 de zile',
@@ -196,11 +204,11 @@ const STEPS: { title: string; text: React.ReactNode }[] = [
     },
 ];
 
-const PRICE_OPEN = [
+const PRICE_DETAILS: DetailRow[] = [
+    { label: 'Antrenament la aparate', value: 'Același preț: 120 de lei ședința, 100 de lei de la a cincea din lună.' },
+    { label: 'Prima ședință de antrenament funcțional', value: 'Gratuită.' },
+    { label: 'Abonamente sau pachete', value: 'Nu avem. Reducerea vine de la a cincea ședință din lună.' },
     { label: 'Kinetoterapie', todo: 'prețul ședinței' },
-    { label: 'Antrenament la aparate', todo: 'același preț sau altul' },
-    { label: 'Prima ședință', todo: 'gratuită sau la preț întreg' },
-    { label: 'Abonamente sau pachete', todo: 'dacă există, cu ce preț' },
     { label: 'Cum plătești', todo: 'numerar, card, transfer' },
 ];
 
@@ -345,7 +353,9 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                                 sub="Kinetoterapie și revenire la mișcare, cu kinetoterapeut cu drept de liberă practică."
                             />
                             <div className="-mt-6">
-                                <Todo label="De confirmat de Rareș">forma legală pentru kinetoterapie, înainte de publicare (decizia 2 din strategie)</Todo>
+                                <Todo label="De confirmat de Rareș">
+                                    forma legală, cu Colegiul din Bihor. Până atunci secțiunea asta nu se publică (decizia 2 din strategie)
+                                </Todo>
                             </div>
                             <div className="mt-8">
                                 <a href={waKineto} target="_blank" rel="noopener noreferrer" className={BTN_OUTLINE}>
@@ -354,7 +364,7 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                                 </a>
                             </div>
                         </div>
-                        <OpenList title="Detalii" rows={KINETO_OPEN} tint />
+                        <DetailList title="Detalii" rows={KINETO_DETAILS} tint />
                     </div>
                 </Block>
 
@@ -379,13 +389,12 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                         <div className="rounded-[18px] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7">
                             <h3 className="font-display text-lg font-bold uppercase text-[var(--text-primary)]">Kinetoterapie, dacă</h3>
                             <ul className="mt-5 space-y-3">
-                                <li className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
-                                    <span className="mt-[0.6em] h-px w-4 shrink-0 bg-[#FF6A2B]" />
-                                    Te doare ceva și vrei să revii la mișcare.
-                                </li>
-                                <li>
-                                    <Todo>celelalte situații în care recomandăm kinetoterapie</Todo>
-                                </li>
+                                {FOR_KINETO.map((item) => (
+                                    <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
+                                        <span className="mt-[0.6em] h-px w-4 shrink-0 bg-[#FF6A2B]" />
+                                        {item}
+                                    </li>
+                                ))}
                             </ul>
                         </div>
                     </div>
@@ -412,7 +421,7 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                                 sub="Începe cu evaluarea: completezi formularul, îți luăm măsurătorile și vorbim despre obiectivul tău și despre ce te limitează. De aici pleacă planul."
                             />
                         </div>
-                        <OpenList title="Detalii" rows={FIRST_SESSION_OPEN} tint />
+                        <DetailList title="Detalii" rows={FIRST_SESSION_DETAILS} tint />
                     </div>
                 </Block>
 
@@ -439,9 +448,9 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                             </li>
                         ))}
                     </ol>
-                    <div className="mt-10">
-                        <Todo>dacă la kinetoterapie pașii sunt alții</Todo>
-                    </div>
+                    <p className="mt-10 max-w-3xl border-t border-[var(--border-subtle)] pt-6 text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
+                        La kinetoterapie pașii sunt aceiași, fără planul de nutriție, iar ședințele le ții cu kinetoterapeutul.
+                    </p>
                 </Block>
 
                 {/* PREȚ */}
@@ -458,11 +467,8 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                                 <span className="font-display text-5xl font-bold leading-none text-[var(--accent-primary)]">100</span>
                                 <span className="text-base text-[var(--text-secondary)]">lei ședința, de la a cincea din lună</span>
                             </div>
-                            <div className="mt-5">
-                                <Todo label="De confirmat de Rareș">preț din strategie, nepublicat încă pe site (decizia 4)</Todo>
-                            </div>
                         </div>
-                        <OpenList title="Restul prețurilor" rows={PRICE_OPEN} tint />
+                        <DetailList title="Restul prețurilor" rows={PRICE_DETAILS} tint />
                     </div>
                 </Block>
 
@@ -485,8 +491,11 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                         </a>
                         <div className="rounded-[18px] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7">
                             <p className="font-mono text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">Program</p>
-                            <div className="mt-4">
-                                <Todo>zilele și orele pentru funcțional și pentru kinetoterapie</Todo>
+                            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
+                                Doar cu programare. Stabilim ora pe WhatsApp.
+                            </p>
+                            <div className="mt-3">
+                                <Todo>zilele și orele, după ce le confirmi</Todo>
                             </div>
                         </div>
                     </div>
