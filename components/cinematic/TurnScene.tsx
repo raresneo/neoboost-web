@@ -3,26 +3,38 @@ import React, { useEffect, useRef, useState } from 'react';
 /**
  * Rareș în costumul EMS, rotit 360 de grade pe măsură ce vizitatorul dă scroll.
  *
- * Nu e 3D și nu e video: sunt 8 fotografii la 45 de grade una de alta (față, trei sferturi, profil,
- * spate și înapoi), puse una peste alta. Scrollul alege cadrul. Peste cadrul activ pulsează, în
- * culoarea de accent, punctele de pe electrozii care se văd din unghiul acela.
+ * Nu e 3D și nu e video: sunt 16 cadre la 22,5 grade unul de altul, puse unul peste altul.
+ * Scrollul alege cadrul. Peste cadrul activ pulsează, în culoarea de accent, punctele de pe
+ * electrozii care se văd din unghiul acela.
  *
- * Cadrele stau în /public/turn (01.webp ... 08.webp la 900x1200 și 01-540.webp ... la 540x720).
+ * Cadrele impare (01, 03, ... 15) sunt fotografiile primite de la Rareș, la 45 de grade una de alta.
+ * Cadrele pare (02, 04, ... 16) sunt GENERATE din cele două fotografii vecine, ca rotirea să aibă
+ * pași mai mici. Sigla de pe piept nu e redată corect în ele.
+ *
+ * Cadrele stau în /public/turn (01.webp ... 16.webp la 900x1200 și 01-540.webp ... la 540x720).
  * Dacă primul cadru nu se încarcă, scena nu se afișează deloc.
  *
- * Pozițiile electrozilor sunt procente din cadru (x, y), citite de mână de pe fiecare fotografie.
+ * Pozițiile electrozilor sunt procente din cadru (x, y), citite de mână de pe fiecare cadru.
  */
-const FRAMES = 8;
+const FRAMES = 16;
 
 const ELECTRODES: Array<Array<[number, number]>> = [
     [[43.5, 28.6], [57.7, 28.6], [35.8, 33.4], [65.4, 33.4], [45.3, 38.1], [55.3, 38.1]],
+    [[41.5, 28.3], [51.0, 27.9], [61.0, 33.3], [41.5, 42.9], [48.2, 42.9]],
     [[42.9, 28.6], [53.6, 29.2], [61.3, 33.4], [44.1, 38.7], [52.4, 38.7]],
+    [[45.0, 27.9], [53.9, 33.3], [38.9, 42.5], [42.8, 42.9]],
     [[42.3, 29.2], [57.5, 32.8], [42.3, 39.3]],
+    [[51.2, 27.9], [59.5, 28.3], [41.7, 32.9], [51.2, 35.4], [58.4, 35.4], [50.6, 43.3]],
     [[45.8, 28.0], [56.5, 28.0], [37.0, 32.8], [65.5, 33.4], [45.8, 34.0], [55.9, 34.0], [47.0, 41.1], [54.7, 41.1]],
+    [[48.4, 27.9], [59.6, 27.9], [38.4, 33.3], [65.1, 33.3], [49.5, 35.4], [58.5, 35.4], [49.0, 43.3], [57.3, 43.3]],
     [[43.5, 28.0], [55.9, 28.0], [34.6, 33.4], [66.0, 33.4], [44.1, 34.0], [55.3, 34.0], [45.3, 41.1], [54.7, 41.1]],
+    [[39.6, 27.9], [51.4, 27.9], [33.5, 33.8], [62.0, 33.3], [40.8, 34.2], [50.8, 34.2], [41.9, 43.3], [50.2, 43.3]],
     [[41.7, 28.0], [53.0, 28.0], [35.2, 33.4], [63.7, 33.4], [42.9, 34.0], [53.0, 34.0], [44.1, 41.1], [52.4, 41.1]],
+    [[36.8, 28.3], [42.9, 27.9], [51.3, 32.1], [36.8, 35.0], [42.9, 35.0], [39.6, 43.3], [44.6, 43.3]],
     [[39.3, 32.8], [53.6, 29.2], [53.6, 38.7]],
+    [[50.6, 27.9], [41.1, 33.3], [52.8, 42.5], [56.7, 41.7]],
     [[45.3, 29.2], [57.7, 28.6], [35.8, 33.4], [64.0, 32.8], [47.6, 38.7], [56.5, 38.7]],
+    [[46.1, 27.9], [56.2, 27.9], [36.1, 32.1], [60.1, 34.2], [48.9, 42.5], [55.1, 42.1]],
 ];
 
 const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
