@@ -1,7 +1,7 @@
 import React from 'react';
 import { Loader2 } from 'lucide-react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'pill' | 'energy' | 'vibrant' | 'holo';
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'pill' | 'energy' | 'vibrant' | 'holo';
 type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
