@@ -11,8 +11,6 @@ import { ScrollToTop } from './ui/ScrollToTop';
 import { StickyCTA } from './ui/StickyCTA';
 import { CookieBanner } from './CookieBanner';
 import { SEO } from './SEO';
-import { CustomCursor } from './ui/CustomCursor';
-import { SocialProofToast } from './ui/SocialProofToast';
 
 // --- Modals ---
 import { PaymentSuccessModal } from './modals/PaymentSuccessModal';
@@ -27,11 +25,12 @@ import { LOCATIONS } from '../constants';
 // Rezervarea, autentificarea și confirmarea plății rămân în bundle-ul inițial: drumul spre bani nu așteaptă rețeaua.
 const QuizModal = lazy(() => import('./ui/QuizModal').then(module => ({ default: module.QuizModal })));
 const LocationModal = lazy(() => import('./modals/LocationModal').then(module => ({ default: module.LocationModal })));
-// Particulele 2D nu rulează pe home (acolo e lumea 3D): le descărcăm doar pe paginile care le afișează.
+// Particulele 2D nu rulează pe home: le descărcăm doar pe paginile care le afișează.
 const ParticleBackground = lazy(() => import('./ParticleBackground').then(module => ({ default: module.ParticleBackground })));
 
-// Scoase din Layout, pentru că nu mai afișau nimic: Preloader (ecranul de încărcare, oprit),
-// FilmGrain (ascuns din styles/cinematic.css) și AmbientAudio (componentă goală).
+// Scoase din Layout: Preloader (ecranul de încărcare, oprit), FilmGrain (ascuns din styles/cinematic.css),
+// AmbientAudio (componentă goală), CustomCursor (cursorul personalizat), cercurile blurate din fundal
+// și SocialProofToast: notificările „X tocmai a rezervat” erau generate din nume inventate în cod.
 
 const trackEvent = (action: string, params: any) => {
     // Placeholder for analytics
@@ -59,7 +58,7 @@ export const Layout: React.FC = () => {
         document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
         localStorage.setItem('theme-preference', isLight ? 'light' : 'dark');
         // Bara browserului pe telefon ia culoarea fundalului temei (valoarea din index.html e doar cea de pornire).
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#FAFAF9' : '#0E0C0B');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#FAFAF9' : '#0A0A0A');
     }, [isLight]);
 
     // Auth State
@@ -131,13 +130,11 @@ export const Layout: React.FC = () => {
     };
 
     const isSpecialPage = location.pathname.startsWith('/science') || location.pathname.startsWith('/legal') || location.pathname.startsWith('/articol');
-    // Pe home particulele 2D sunt ascunse din CSS (acolo e lumea 3D), dar bucla lor rAF tot rula.
+    // Pe home particulele 2D sunt ascunse din CSS, dar bucla lor rAF tot rula.
     const isHome = location.pathname === '/';
 
     return (
-        <div className="relative min-h-screen selection:bg-[#FF6A2B] selection:text-black pb-[80px] xl:pb-0">
-            <CustomCursor />
-            <SocialProofToast />
+        <div className="relative min-h-screen selection:bg-[var(--accent-primary)] selection:text-black pb-[80px] xl:pb-0">
             {/* Default Global SEO - Pages can override */}
             <SEO
                 title="NeoBoost — Transformare Corporală EMS Fitness Oradea"
@@ -150,11 +147,6 @@ export const Layout: React.FC = () => {
                     <ParticleBackground />
                 </Suspense>
             )}
-
-            <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-                <div className={`absolute -top-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full blur-[80px] opacity-40 ${isLight ? 'bg-[#FF6A2B]/10 mix-blend-multiply' : 'bg-[#FF6A2B]/15 mix-blend-screen'}`} />
-                <div className={`absolute -bottom-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full blur-[80px] opacity-40 ${isLight ? 'bg-orange-500/10 mix-blend-multiply' : 'bg-[#FF9633]/15 mix-blend-screen'}`} />
-            </div>
 
             {!isSpecialPage && (
                 <>
