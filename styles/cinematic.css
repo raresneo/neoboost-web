@@ -3,8 +3,9 @@
  * Fișier separat (nu în index.css), importat din App.tsx, ca să nu intre în conflict cu PR #6.
  * Regulile sunt în afara oricărui @layer, deci bat utilitarele Tailwind fără !important.
  *
- * Paletă (negru neutru + alb + portocaliu): Fundal #0A0A0A · Suprafață #161616 · Text #FAFAFA · Accent #FF6A2B
- * Albul pe accent are doar 2,9:1, de aceea textul de pe butoanele accent e închis (--on-accent).
+ * Paletă (negru neutru + alb + lime): Fundal #0A0A0A · Suprafață #161616 · Text #FAFAFA · Accent #C6FF3D
+ * Textul de pe umpluturile lime e mereu închis (--on-accent): albul pe lime nu se citește.
+ * Pe fundal alb limeul nu se citește ca text, de aceea tema deschisă și panourile albe folosesc verde închis #3F5A00.
  * Fără glow-uri, fără gradiente decorative, fără animații de intrare: suprafețe pline și o bordură.
  * Font: Space Grotesk peste tot (și pentru etichetele care aveau font mono).
  */
@@ -19,9 +20,9 @@ html:root:not([data-theme="light"]) {
   --text-muted: #9A9A9A;
   --text-disabled: #8A8A8A;
 
-  --accent-primary: #FF6A2B;
-  --accent-secondary: #FF8A52;
-  --accent-glow: rgba(255, 106, 43, 0);
+  --accent-primary: #C6FF3D;
+  --accent-secondary: #D4FF66;
+  --accent-glow: rgba(198, 255, 61, 0);
   --on-accent: #0A0A0A;
 
   --success: #39F5A0;
@@ -35,65 +36,74 @@ html:root:not([data-theme="light"]) {
   --shadow-glow: none;
 }
 
+/* Tema deschisă: limeul nu se citește pe alb, deci accentul devine verde închis, cu text alb pe el. */
+html:root[data-theme="light"] {
+  --accent-primary: #3F5A00;
+  --accent-secondary: #2E4200;
+  --on-accent: #FFFFFF;
+}
+
 /*
  * Culorile Tailwind din familiile albastre (blue, indigo, sky, cyan) și griurile albăstrui (slate, gray)
  * sunt redefinite aici, o singură dată. Clasele vechi din componente (bg-blue-600, text-blue-400,
- * border-slate-700 etc.) rămân cu același nume, dar se văd în portocaliu și în griuri neutre.
+ * border-slate-700 etc.) rămân cu același nume, dar se văd în lime și în griuri neutre.
+ * Treptele 400 și 500 sunt lime deschis (text închis pe ele), treptele 600+ sunt verde închis (text alb pe ele).
  * Tokenii --nb-* sunt pentru panourile albe (calendar, modalul de locații), aceleași în ambele teme.
+ * Numele lor conține încă „amber” din runda trecută; valorile sunt cele noi.
  */
 :root {
-  --nb-amber: #FF6A2B;
-  --nb-amber-hover: #FF8A52;
-  --nb-amber-ink: #B53C0B;
+  --nb-amber: #C6FF3D;
+  --nb-amber-hover: #D4FF66;
+  --nb-amber-ink: #3F5A00;
   --nb-on-amber: #0A0A0A;
 
-  --color-blue-50: #FFF4EC;
-  --color-blue-100: #FFE5D3;
-  --color-blue-200: #FFCBA8;
-  --color-blue-300: #FFAA7A;
-  --color-blue-400: #FF8A52;
-  --color-blue-500: #FF6A2B;
-  --color-blue-600: #C8430D;
-  --color-blue-700: #A83709;
-  --color-blue-800: #8A2F0B;
-  --color-blue-900: #6E270C;
-  --color-blue-950: #3D1506;
+  --color-blue-50: #F7FFE0;
+  --color-blue-100: #EEFFC2;
+  --color-blue-200: #E0FF94;
+  --color-blue-300: #D9FF7A;
+  --color-blue-400: #D4FF66;
+  --color-blue-500: #C6FF3D;
+  --color-blue-600: #4F6C06;
+  --color-blue-700: #3F5A00;
+  --color-blue-800: #344A04;
+  --color-blue-900: #293A06;
+  --color-blue-950: #172104;
 
-  --color-indigo-50: #FFF4EC;
-  --color-indigo-100: #FFE5D3;
-  --color-indigo-200: #FFCBA8;
-  --color-indigo-300: #FFAA7A;
-  --color-indigo-400: #FF8A52;
-  --color-indigo-500: #FF6A2B;
-  --color-indigo-600: #C8430D;
-  --color-indigo-700: #A83709;
-  --color-indigo-800: #8A2F0B;
-  --color-indigo-900: #6E270C;
-  --color-indigo-950: #3D1506;
+  --color-indigo-50: #F7FFE0;
+  --color-indigo-100: #EEFFC2;
+  --color-indigo-200: #E0FF94;
+  --color-indigo-300: #D9FF7A;
+  --color-indigo-400: #D4FF66;
+  --color-indigo-500: #C6FF3D;
+  --color-indigo-600: #4F6C06;
+  --color-indigo-700: #3F5A00;
+  --color-indigo-800: #344A04;
+  --color-indigo-900: #293A06;
+  --color-indigo-950: #172104;
 
-  --color-sky-50: #FFF6EA;
-  --color-sky-100: #FFEBD1;
-  --color-sky-200: #FFD9A8;
-  --color-sky-300: #FFC47A;
-  --color-sky-400: #FFAE52;
-  --color-sky-500: #FF9633;
-  --color-sky-600: #C8430D;
-  --color-sky-700: #A8560C;
-  --color-sky-800: #86450D;
-  --color-sky-900: #6B380E;
-  --color-sky-950: #3B1D05;
+  --color-sky-50: #F7FFE0;
+  --color-sky-100: #EEFFC2;
+  --color-sky-200: #E0FF94;
+  --color-sky-300: #D9FF7A;
+  --color-sky-400: #D4FF66;
+  --color-sky-500: #C6FF3D;
+  --color-sky-600: #4F6C06;
+  --color-sky-700: #3F5A00;
+  --color-sky-800: #344A04;
+  --color-sky-900: #293A06;
+  --color-sky-950: #172104;
 
-  --color-cyan-50: #FFF6EA;
-  --color-cyan-100: #FFEBD1;
-  --color-cyan-200: #FFD9A8;
-  --color-cyan-300: #FFC47A;
-  --color-cyan-400: #FFAE52;
-  --color-cyan-500: #FF9633;
-  --color-cyan-600: #C8430D;
-  --color-cyan-700: #A8560C;
-  --color-cyan-800: #86450D;
-  --color-cyan-900: #6B380E;
-  --color-cyan-950: #3B1D05;
+  --color-cyan-50: #F7FFE0;
+  --color-cyan-100: #EEFFC2;
+  --color-cyan-200: #E0FF94;
+  --color-cyan-300: #D9FF7A;
+  --color-cyan-400: #D4FF66;
+  --color-cyan-500: #C6FF3D;
+  --color-cyan-600: #4F6C06;
+  --color-cyan-700: #3F5A00;
+  --color-cyan-800: #344A04;
+  --color-cyan-900: #293A06;
+  --color-cyan-950: #172104;
 
   --color-slate-50: #FAFAFA;
   --color-slate-100: #F5F5F5;
@@ -121,9 +131,8 @@ html:root:not([data-theme="light"]) {
 }
 
 /*
- * Text pe umplutură accent. Albul pe #FF6A2B are 2,9:1 (pică), negrul are aproape 7:1.
+ * Text pe umplutură accent: mereu --on-accent (închis pe lime, alb pe verdele temei deschise).
  * Regula prinde orice element umplut cu accentul, chiar dacă are text-white în clasă.
- * Pe tema deschisă accentul e mai închis (#B53C0B), iar --on-accent devine alb (5,8:1).
  */
 [class~="bg-[var(--accent-primary)]"],
 [class~="bg-[var(--accent-secondary)]"],
@@ -135,8 +144,7 @@ html:root:not([data-theme="light"]) {
   color: var(--on-accent);
 }
 
-/* La fel pentru umpluturile Tailwind care acum sunt portocaliu deschis (treptele 400 și 500).
- * Treptele 600+ sunt destul de închise ca albul să treacă (4,9:1 pe 600), deci rămân cu text alb. */
+/* La fel pentru umpluturile Tailwind care acum sunt lime deschis (treptele 400 și 500). */
 [class~="bg-blue-400"],
 [class~="bg-blue-500"],
 [class~="bg-indigo-400"],
@@ -211,7 +219,7 @@ h2.font-display {
 }
 
 ::selection {
-  background: #FF6A2B;
+  background: #C6FF3D;
   color: #0A0A0A;
 }
 
@@ -432,7 +440,7 @@ html {
 }
 
 .nb-scene-mask--bottom .nb-scene-word {
-  color: #FF6A2B;
+  color: #C6FF3D;
   transform: translate3d(0, calc((1 - var(--nb-word)) * -118%), 0);
 }
 
