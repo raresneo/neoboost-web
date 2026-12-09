@@ -4,6 +4,7 @@ import { Session } from '@supabase/supabase-js';
 
 import { CinematicHero } from '../components/cinematic/CinematicHero';
 import { PhotoScene } from '../components/cinematic/PhotoScene';
+import { TurnScene } from '../components/cinematic/TurnScene';
 import { Benefits, Comparison, HowItWorks, Locations, Faq, FinalCta, StatsMarquee } from '../components/home';
 import { PricingSection } from '../components/home/PricingSection';
 import { Footer } from '../components/Footer';
@@ -74,6 +75,9 @@ export const HomePage = () => {
             <CinematicHero onOpenBooking={onOpenBooking} photo={HERO_PHOTO} />
             <div className="relative z-10">
                 <StatsMarquee />
+                {/* Rareș în costum, rotit 360 la scroll, cu electrozii pulsând. Cadrele: /public/turn.
+                    Fără ele scena nu se afișează (vezi TurnScene). */}
+                <TurnScene />
                 <Benefits />
                 {/* Cuvintele sunt cele din scena 4 a hero-ului, decorative. Pozele: reale, din /public.
                     Scena 1: clientă în costum EMS și antrenor, 1 la 1 (1920x2880). Poza e din sala
