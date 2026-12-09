@@ -1,9 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { StaggeredText } from '../ui/StaggeredText';
-import { Marquee } from '../ui/Marquee';
 import { Session } from '@supabase/supabase-js';
 import {
-    Check, X, MessageCircle, Zap, ArrowRight, ChevronDown, MapPin, Star, Phone,
+    Check, X, MessageCircle, ArrowRight, ChevronDown, MapPin, Star, Phone,
 } from 'lucide-react';
 import {
     BRAND, UNIFIED_BENEFITS, GYM_VS_EMS, EMS_STEPS, MONTHLY_PACKAGES, LOCATIONS, FAQS,
@@ -128,7 +127,7 @@ export const Heading: React.FC<{ eyebrow: string; title: React.ReactNode; sub?: 
         <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.35em] text-[var(--accent-primary)]">
             {eyebrow}
         </p>
-        <h2 className="font-display text-3xl font-black uppercase italic leading-[1.05] tracking-tight text-[var(--text-primary)] md:text-5xl">
+        <h2 className="font-display text-3xl font-black uppercase leading-[1.05] tracking-tight text-[var(--text-primary)] md:text-5xl">
             {typeof title === 'string' ? <StaggeredText text={title} /> : title}
         </h2>
         {sub && <p className="mt-5 text-base leading-relaxed text-[var(--text-secondary)] md:text-lg">{sub}</p>}
@@ -139,10 +138,9 @@ export const PrimaryCta: React.FC<{ onClick?: () => void; href?: string; childre
     onClick, href, children, className = '',
 }) => {
     const cls =
-        `group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-7 py-4 text-sm font-bold uppercase tracking-wide text-white transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[var(--accent-secondary)] active:translate-y-0 ${className}`;
+        `group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-7 py-4 text-sm font-bold uppercase tracking-wide text-[var(--on-accent)] transition-colors duration-150 hover:bg-[var(--accent-secondary)] ${className}`;
     const inner = (
         <>
-            <Zap size={17} className="fill-current" />
             {children}
             <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-1" />
         </>
@@ -169,7 +167,7 @@ export const WhatsappCta: React.FC<{ text: string; children: React.ReactNode; cl
 );
 
 /* ------------------------------------------------------------------ */
-/*  Stats Marquee Strip                                                */
+/*  Stats strip                                                        */
 /* ------------------------------------------------------------------ */
 
 // Aceleași texte ca înainte, fără emoticonul din fața fiecăruia.
@@ -184,22 +182,16 @@ const MARQUEE_ITEMS = [
     '500+ clienți transformați',
 ];
 
+/** Banda de cifre stă pe loc (înainte curgea continuu). Numele componentei a rămas, ca importurile să nu se schimbe. */
 export const StatsMarquee: React.FC = () => (
-    <div
-        className="relative overflow-hidden border-y border-[var(--border-subtle)] py-3"
-        style={{ background: 'rgba(255,255,255,0.02)' }}
-    >
-        <Marquee pauseOnHover repeat={3} className="[--duration:35s]">
+    <div className="relative border-y border-[var(--border-subtle)] px-6 py-5">
+        <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2">
             {MARQUEE_ITEMS.map((text, i) => (
-                <span
-                    key={i}
-                    className="mx-8 inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)] whitespace-nowrap"
-                >
+                <li key={i} className="text-sm font-semibold text-[var(--text-secondary)] whitespace-nowrap">
                     {text}
-                    <span className="ml-6 text-[var(--border-subtle)]">·</span>
-                </span>
+                </li>
             ))}
-        </Marquee>
+        </ul>
     </div>
 );
 
@@ -325,35 +317,10 @@ export const HowItWorks: React.FC = () => {
 /*  Pricing                                                            */
 /* ------------------------------------------------------------------ */
 
-const TiltCard: React.FC<{ children: React.ReactNode; className: string }> = ({ children, className }) => {
-    const cardRef = useRef<HTMLDivElement>(null);
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        const card = cardRef.current;
-        if (!card) return;
-        const { left, top, width, height } = card.getBoundingClientRect();
-        const x = (e.clientX - left) / width - 0.5;
-        const y = (e.clientY - top) / height - 0.5;
-        card.style.transform = `perspective(800px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg) translateZ(4px)`;
-    };
-
-    const handleMouseLeave = () => {
-        const card = cardRef.current;
-        if (card) card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
-    };
-
-    return (
-        <div
-            ref={cardRef}
-            className={className}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{ transition: 'transform 0.15s ease', willChange: 'transform' }}
-        >
-            {children}
-        </div>
-    );
-};
+/** Cardul de preț. Înainte se rotea în 3D după mouse; acum e un card simplu. Numele a rămas. */
+const TiltCard: React.FC<{ children: React.ReactNode; className: string }> = ({ children, className }) => (
+    <div className={className}>{children}</div>
+);
 
 export const PackageGrid: React.FC<{
     packages: typeof MONTHLY_PACKAGES;
@@ -559,13 +526,6 @@ export const FinalCta: React.FC<{ onOpenBooking: () => void }> = ({ onOpenBookin
     <section className="bg-[var(--bg-primary)] py-20 md:py-28">
         <div className="mx-auto max-w-5xl px-6 lg:px-10">
             <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--text-primary)] px-8 py-14 text-center md:px-16 md:py-20">
-                <div
-                    className="pointer-events-none absolute inset-0 opacity-[0.06]"
-                    style={{
-                        backgroundImage: 'radial-gradient(circle at 1px 1px, var(--bg-primary) 1px, transparent 0)',
-                        backgroundSize: '24px 24px',
-                    }}
-                />
                 <div className="relative">
                     <div className="mb-5 inline-flex items-center gap-1.5">
                         {[0, 1, 2, 3, 4].map((i) => (
@@ -573,7 +533,7 @@ export const FinalCta: React.FC<{ onOpenBooking: () => void }> = ({ onOpenBookin
                         ))}
                         <span className="ml-2 text-sm text-[var(--bg-tertiary)]">5.0 · 127 recenzii</span>
                     </div>
-                    <h2 className="font-display text-3xl font-black uppercase italic leading-[1.05] tracking-tight text-[var(--bg-primary)] md:text-5xl">
+                    <h2 className="font-display text-3xl font-black uppercase leading-[1.05] tracking-tight text-[var(--bg-primary)] md:text-5xl">
                         Prima ședință<br />e din partea casei
                     </h2>
                     <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[var(--text-disabled)] md:text-lg">
