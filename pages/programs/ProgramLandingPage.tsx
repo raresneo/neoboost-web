@@ -95,7 +95,7 @@ export const ProgramLandingPage: React.FC = () => {
                     </h1>
                     <button
                         onClick={() => setShowForm(true)}
-                        className="inline-flex items-center gap-2 rounded-full bg-[#FF6A2B] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[#0E0C0B] transition-colors hover:bg-[#FF8A52]"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#C6FF3D] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[#0A0A0A] transition-colors hover:bg-[#D4FF66]"
                     >
                         Aplică <ArrowRight size={15} />
                     </button>
@@ -108,13 +108,13 @@ export const ProgramLandingPage: React.FC = () => {
                     className="absolute inset-0 h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent" />
                 <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-14 md:px-10">
-                    <span className="mb-5 inline-block w-fit rounded-full bg-[#FF6A2B] px-4 py-1.5 text-xs font-black uppercase tracking-widest text-[#0E0C0B]">
+                    <span className="mb-5 inline-block w-fit rounded-full bg-[#C6FF3D] px-4 py-1.5 text-xs font-black uppercase tracking-widest text-[#0A0A0A]">
                         {program.tag}
                     </span>
                     <h1 className="font-display text-5xl font-black uppercase italic leading-none tracking-tight text-gray-900 md:text-7xl">
                         {program.title}
                     </h1>
-                    <p className="mt-3 text-2xl font-bold text-[#B53C0B] md:text-3xl">{program.subtitle}</p>
+                    <p className="mt-3 text-2xl font-bold text-[#3F5A00] md:text-3xl">{program.subtitle}</p>
                     <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-600">{program.description}</p>
                 </div>
             </section>
@@ -128,7 +128,7 @@ export const ProgramLandingPage: React.FC = () => {
                         { icon: <Zap size={22} />, label: 'Beneficiu', value: program.benefit },
                     ].map((c) => (
                         <div key={c.label} className="flex flex-col items-center gap-1 px-4 py-7 text-center md:flex-row md:items-start md:gap-4 md:text-left">
-                            <span className="shrink-0 text-[#B53C0B]">{c.icon}</span>
+                            <span className="shrink-0 text-[#3F5A00]">{c.icon}</span>
                             <div>
                                 <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{c.label}</p>
                                 <p className="text-sm font-bold text-gray-900 md:text-base">{c.value}</p>
@@ -197,7 +197,7 @@ export const ProgramLandingPage: React.FC = () => {
                             { icon: <Zap size={20} />, label: 'Format', value: program.workoutDetails.format },
                         ].map((c) => (
                             <div key={c.label} className="rounded-[var(--radius-lg)] border border-gray-100 bg-gray-50 p-6">
-                                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[#FF6A2B]/10 text-[#B53C0B]">{c.icon}</div>
+                                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[#3F5A00]/10 text-[#3F5A00]">{c.icon}</div>
                                 <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{c.label}</p>
                                 <p className="mt-1 font-bold text-gray-900">{c.value}</p>
                             </div>
@@ -208,7 +208,7 @@ export const ProgramLandingPage: React.FC = () => {
                         <ul className="space-y-3">
                             {program.workoutDetails.structure.map((s, i) => (
                                 <li key={i} className="flex items-start gap-3 text-sm leading-relaxed text-gray-700">
-                                    <CheckCheck size={16} className="mt-0.5 shrink-0 text-[#B53C0B]" /> {s}
+                                    <CheckCheck size={16} className="mt-0.5 shrink-0 text-[#3F5A00]" /> {s}
                                 </li>
                             ))}
                         </ul>
@@ -221,7 +221,7 @@ export const ProgramLandingPage: React.FC = () => {
                     <div className="grid gap-3 sm:grid-cols-2">
                         {program.includes.map((item, i) => (
                             <div key={i} className="flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50 p-5 text-sm leading-relaxed text-gray-700">
-                                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#B53C0B]" /> {item}
+                                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#3F5A00]" /> {item}
                             </div>
                         ))}
                     </div>
@@ -260,13 +260,13 @@ export const ProgramLandingPage: React.FC = () => {
                 {/* ── PRICING ── */}
                 <section className="border-t border-gray-100 py-16 md:py-20">
                     <SectionHead eyebrow="Investiție" title="Prețuri" />
-                    <div className="rounded-[var(--radius-xl)] border border-[#FF6A2B]/20 bg-blue-50/40 p-8 text-center md:p-12">
-                        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#B53C0B]">Preț special program</p>
+                    <div className="rounded-[var(--radius-xl)] border border-[#3F5A00]/20 bg-blue-50/40 p-8 text-center md:p-12">
+                        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#3F5A00]">Preț special program</p>
                         <p className="mt-3 font-display text-4xl font-black italic text-gray-900 md:text-5xl">
                             {program.pricing.specialPrice}
                         </p>
                         <button onClick={() => setShowForm(true)}
-                            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#FF6A2B] px-8 py-4 font-bold uppercase tracking-wide text-[#0E0C0B] transition-colors hover:bg-[#FF8A52]">
+                            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#C6FF3D] px-8 py-4 font-bold uppercase tracking-wide text-[#0A0A0A] transition-colors hover:bg-[#D4FF66]">
                             <Star size={17} className="fill-current" /> Aplică pentru program
                         </button>
                         <p className="mt-3 text-sm text-gray-500">sau scrie-ne pe <a href={WA(`Salut! Vreau detalii despre programul ${program.title}.`)} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-600 hover:underline">WhatsApp</a></p>
@@ -292,13 +292,13 @@ export const ProgramLandingPage: React.FC = () => {
                 {program.reward3Plus1?.enabled && (
                     <section className="border-t border-gray-100 py-16 md:py-20">
                         <SectionHead eyebrow="Recompensă" title="Oferta 3 + 1 Gratuit" />
-                        <div className="rounded-[var(--radius-xl)] border border-[#FF6A2B]/20 bg-blue-50/40 p-7 md:p-9">
+                        <div className="rounded-[var(--radius-xl)] border border-[#3F5A00]/20 bg-blue-50/40 p-7 md:p-9">
                             <p className="mb-6 text-base leading-relaxed text-gray-700">{program.reward3Plus1.description}</p>
                             <h4 className="mb-4 font-display text-lg font-black uppercase text-gray-900">Condiții:</h4>
                             <ul className="space-y-2.5">
                                 {program.reward3Plus1.conditions.map((c, i) => (
                                     <li key={i} className="flex items-start gap-3 text-sm text-gray-700">
-                                        <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#B53C0B]" /> {c}
+                                        <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#3F5A00]" /> {c}
                                     </li>
                                 ))}
                             </ul>
@@ -312,7 +312,7 @@ export const ProgramLandingPage: React.FC = () => {
                     <ul className="space-y-3">
                         {program.participationConditions.map((c, i) => (
                             <li key={i} className="flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm text-gray-700">
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF6A2B]/10 text-xs font-black text-[#B53C0B]">{i + 1}</span>
+                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#3F5A00]/10 text-xs font-black text-[#3F5A00]">{i + 1}</span>
                                 {c}
                             </li>
                         ))}
@@ -326,7 +326,7 @@ export const ProgramLandingPage: React.FC = () => {
                         <p className="text-lg leading-relaxed text-gray-600">{program.freeConsultation.description}</p>
                         <div className="flex flex-col gap-3">
                             <button onClick={() => setShowForm(true)}
-                                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF6A2B] px-7 py-4 font-bold text-[#0E0C0B] transition-colors hover:bg-[#FF8A52]">
+                                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C6FF3D] px-7 py-4 font-bold text-[#0A0A0A] transition-colors hover:bg-[#D4FF66]">
                                 <CalendarCheck size={18} /> Aplică acum — e gratuit
                             </button>
                             <a href={WA(`Salut! Vreau consultația gratuită pentru ${program.title}.`)} target="_blank" rel="noopener noreferrer"
@@ -349,8 +349,8 @@ export const ProgramLandingPage: React.FC = () => {
                             { name: 'Sala GetFit', address: 'Lotus Center, Nufărului, Oradea', maps: 'https://maps.google.com/?q=GetFit+Lotus+Center+Oradea' },
                         ].map((loc) => (
                             <a key={loc.name} href={loc.maps} target="_blank" rel="noopener noreferrer"
-                                className="flex items-start gap-4 rounded-[var(--radius-lg)] border border-gray-100 bg-gray-50 p-6 transition-colors hover:border-[#FF6A2B]">
-                                <MapPin size={22} className="mt-0.5 shrink-0 text-[#B53C0B]" />
+                                className="flex items-start gap-4 rounded-[var(--radius-lg)] border border-gray-100 bg-gray-50 p-6 transition-colors hover:border-[#3F5A00]">
+                                <MapPin size={22} className="mt-0.5 shrink-0 text-[#3F5A00]" />
                                 <div>
                                     <h4 className="font-display text-lg font-black uppercase text-gray-900">{loc.name}</h4>
                                     <p className="text-sm text-gray-500">{loc.address}</p>
@@ -364,12 +364,12 @@ export const ProgramLandingPage: React.FC = () => {
                 <section className="border-t border-gray-100 py-16 md:py-20">
                     <div className="rounded-[var(--radius-xl)] bg-gray-900 px-8 py-14 text-center md:py-20">
                         <h2 className="font-display text-3xl font-black uppercase italic text-white md:text-5xl">
-                            Aplică pentru<br /><span className="text-[#FF6A2B]">{program.title}</span>
+                            Aplică pentru<br /><span className="text-[#C6FF3D]">{program.title}</span>
                         </h2>
                         <p className="mx-auto mt-5 max-w-md text-base text-gray-400">Prima consultație e gratuită. Fără obligații, fără presiune.</p>
                         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                             <button onClick={() => setShowForm(true)}
-                                className="inline-flex items-center gap-2 rounded-full bg-[#FF6A2B] px-8 py-4 font-bold uppercase tracking-wide text-[#0E0C0B] transition-colors hover:bg-[#FF8A52]">
+                                className="inline-flex items-center gap-2 rounded-full bg-[#C6FF3D] px-8 py-4 font-bold uppercase tracking-wide text-[#0A0A0A] transition-colors hover:bg-[#D4FF66]">
                                 <Star size={17} className="fill-current" /> Aplică acum
                             </button>
                             <a href={WA(`Salut! Sunt interesat de programul ${program.title}. Vreau detalii.`)} target="_blank" rel="noopener noreferrer"
