@@ -104,10 +104,10 @@ export const EMSTimeline = () => {
                     {neoMilestone && (
                         <div className={`flex-shrink-0 ${isMobile ? 'w-full' : 'w-[80vw] h-[80vh]'} relative`}>
                             <ScrollReveal className="h-full">
-                                <div className="h-full bg-gradient-to-br from-[#0a0a0a] to-black border border-[#FF6A2B]/30 rounded-[3rem] overflow-hidden flex flex-col md:flex-row relative shadow-[0_0_100px_rgba(255,106,43,0.15)] group">
+                                <div className="h-full bg-gradient-to-br from-[#0a0a0a] to-black border border-[#C6FF3D]/30 rounded-[3rem] overflow-hidden flex flex-col md:flex-row relative shadow-[0_0_100px_rgba(198,255,61,0.15)] group">
 
                                     {/* Left: Image Showcase */}
-                                    <div className="w-full md:w-1/2 relative h-[300px] md:h-full bg-[#FF6A2B]/5">
+                                    <div className="w-full md:w-1/2 relative h-[300px] md:h-full bg-[#C6FF3D]/5">
                                         <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0a0a0a] z-10 hidden md:block"></div>
                                         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent z-10 md:hidden"></div>
                                         <img
@@ -116,7 +116,7 @@ export const EMSTimeline = () => {
                                             className="w-full h-full object-cover object-center"
                                         />
                                         <div className="absolute top-10 left-10 z-20">
-                                            <span className="text-7xl md:text-9xl font-display font-bold text-[#FF6A2B]">2024+</span>
+                                            <span className="text-7xl md:text-9xl font-display font-bold text-[#C6FF3D]">2024+</span>
                                             <div className="text-white font-bold tracking-[0.5em] uppercase text-sm ml-2">Revoluția Wireless</div>
                                         </div>
                                     </div>
@@ -125,7 +125,7 @@ export const EMSTimeline = () => {
                                     <div className="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center relative z-20">
                                         <div className="mb-10">
                                             <h3 className="text-4xl md:text-6xl font-display font-bold text-white uppercase mb-4 leading-none">
-                                                ECHIPAMENTUL <span className="text-[#FF6A2B]">NOSTRU</span>
+                                                ECHIPAMENTUL <span className="text-[#C6FF3D]">NOSTRU</span>
                                             </h3>
                                             <p className="text-white/70 text-lg font-light leading-relaxed">
                                                 {neoMilestone.description}
@@ -137,7 +137,7 @@ export const EMSTimeline = () => {
                                             {neoMilestone.details?.map((detail, idx) => (
                                                 <div key={idx} className="flex gap-6 group/item">
                                                     <div className="flex-shrink-0 mt-1">
-                                                        <div className="w-12 h-12 rounded-xl bg-[#FF6A2B]/10 border border-[#FF6A2B]/30 flex items-center justify-center text-[#FF6A2B] group-hover/item:bg-[#FF6A2B] group-hover/item:text-[#0E0C0B] transition-all duration-300 shadow-[0_0_15px_rgba(255,106,43,0.2)]">
+                                                        <div className="w-12 h-12 rounded-xl bg-[#C6FF3D]/10 border border-[#C6FF3D]/30 flex items-center justify-center text-[#C6FF3D] group-hover/item:bg-[#C6FF3D] group-hover/item:text-[#0A0A0A] transition-all duration-300 shadow-[0_0_15px_rgba(198,255,61,0.2)]">
                                                             {idx === 0 && <Box size={24} />}
                                                             {idx === 1 && <Layers size={24} />}
                                                             {idx === 2 && <Tablet size={24} />}
@@ -154,7 +154,7 @@ export const EMSTimeline = () => {
                                         </div>
 
                                         <div className="mt-12 pt-8 border-t border-white/10 flex items-center gap-4">
-                                            <div className="px-4 py-2 rounded-lg bg-[#FF6A2B]/10 border border-[#FF6A2B]/20 text-[#FF6A2B] text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                                            <div className="px-4 py-2 rounded-lg bg-[#C6FF3D]/10 border border-[#C6FF3D]/20 text-[#C6FF3D] text-xs font-bold uppercase tracking-wider flex items-center gap-2">
                                                 <Zap size={14} />
                                                 Tehnologie Symbiont 360
                                             </div>
