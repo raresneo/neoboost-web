@@ -170,13 +170,13 @@ export const WhatsappCta: React.FC<{ text: string; children: React.ReactNode; cl
 /*  Stats strip                                                        */
 /* ------------------------------------------------------------------ */
 
-// Aceleași texte ca înainte, fără emoticonul din fața fiecăruia.
+// Aceleași texte ca înainte, fără emoticonul din fața fiecăruia. Locația: doar Hotel Ramada (GetFit e închisă).
 const MARQUEE_ITEMS = [
     '90% mușchi activați',
     '5.0 · 127 recenzii Google',
     '30 minute = 4h sală',
     'Antrenor dedicat 1:1',
-    'Oradea · Ramada & GetFit',
+    'Oradea · Hotel Ramada',
     'Prima ședință GRATUITĂ',
     'EMS Wireless Drysuit',
     '500+ clienți transformați',
@@ -409,8 +409,9 @@ export const Pricing: React.FC<{ session: Session | null; onOpenBooking: () => v
 /*  Locations                                                         */
 /* ------------------------------------------------------------------ */
 
-// Aceleași locații, cu numele, descrierea și avantajele fără emoticoane. Varianta curată ajunge și în fereastra locației.
-const CLEAN_LOCATIONS = LOCATIONS.map((loc) => ({
+// Locațiile cu numele, descrierea și avantajele fără emoticoane. Varianta curată ajunge și în fereastra locației.
+// Sala GetFit e închisă: pe home rămâne doar Hotel Ramada. În constants.tsx lista e neatinsă.
+const CLEAN_LOCATIONS = LOCATIONS.filter((loc) => !/get\s*fit/i.test(loc.name)).map((loc) => ({
     ...loc,
     name: noEmoji(loc.name),
     description: noEmoji(loc.description),
@@ -419,8 +420,8 @@ const CLEAN_LOCATIONS = LOCATIONS.map((loc) => ({
 
 export const Locations: React.FC<{ onOpenLocation?: (loc: any) => void }> = ({ onOpenLocation }) => (
     <Section id="locatii">
-        <Heading eyebrow="Unde ne găsești" title={<>Două locații în Oradea</>} />
-        <div className="grid gap-5 md:grid-cols-2">
+        <Heading eyebrow="Unde ne găsești" title={<>La Ramada, în Oradea</>} />
+        <div className="mx-auto grid max-w-2xl gap-5">
             {CLEAN_LOCATIONS.map((loc) => (
                 <div
                     key={loc.id}
