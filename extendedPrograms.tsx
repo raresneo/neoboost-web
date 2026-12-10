@@ -63,7 +63,7 @@ export const EXTENDED_PROGRAMS: ExtendedProgram[] = [
         ],
         freeConsultation: {
             title: "PRIMUL PAS? CONSULTAȚIE GRATUITĂ",
-            description: "Nu cumperi nimic \"orb\". Ne vedem la studio (Ramada sau Lotus): Facem o analiză corporală detaliată, Discutăm obiectivele tale specifice, Vedem dacă Kickstart este potrivit pentru tine.",
+            description: "Nu cumperi nimic \"orb\". Ne vedem la studio (Hotel Ramada): Facem o analiză corporală detaliată, Discutăm obiectivele tale specifice, Vedem dacă Kickstart este potrivit pentru tine.",
             calendlyLink: "https://calendly.com/neoboost-oradea/30min"
         },
         afterConsultation: "Dacă ne potrivim, stabilim orarul și începem prima ședință. Dacă nu, pleci oricum cu sfaturi valoroase despre corpul tău.",
