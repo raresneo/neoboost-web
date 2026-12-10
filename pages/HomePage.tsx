@@ -7,6 +7,7 @@ import { PhotoScene } from '../components/cinematic/PhotoScene';
 import { TurnScene } from '../components/cinematic/TurnScene';
 import { Benefits, Comparison, Locations, Faq, FinalCta, StatsMarquee } from '../components/home';
 import { SessionJourney, Results, FunctionalKineto } from '../components/home/Journey';
+import { EmsHistory } from '../components/home/EmsHistory';
 import { PricingSection } from '../components/home/PricingSection';
 import { Footer } from '../components/Footer';
 
@@ -60,8 +61,8 @@ function useSectionReveal() {
 /**
  * Home: hero, apoi secțiunile, cu Rareș în costum rotindu-se în fundal la scroll (TurnScene).
  * Între secțiuni, două scene foto cu poze reale (PhotoScene).
- * Traseul ședinței, rezultatele și blocul de funcțional + kinetoterapie sunt readuse din varianta
- * din mai 2026 a paginii (components/home/Journey.tsx).
+ * Traseul ședinței, rezultatele, istoria EMS și blocul de funcțional + kinetoterapie sunt readuse din
+ * varianta din mai 2026 a paginii (components/home/Journey.tsx și EmsHistory.tsx).
  */
 export const HomePage = () => {
     const { onOpenBooking, onOpenLocation } = useOutletContext<{
@@ -95,6 +96,7 @@ export const HomePage = () => {
                 {/* Înlocuiește cele 4 carduri „Prima ta ședință, pas cu pas” cu traseul complet, în 5 pași. */}
                 <SessionJourney onOpenBooking={onOpenBooking} />
                 <Results />
+                <EmsHistory />
                 <FunctionalKineto />
                 <PricingSection onOpenBooking={onOpenBooking} />
                 {/* Scena 2: antrenament EMS în sala Ramada (1400x1750). */}
