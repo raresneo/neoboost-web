@@ -5,7 +5,8 @@ import { Session } from '@supabase/supabase-js';
 import { CinematicHero } from '../components/cinematic/CinematicHero';
 import { PhotoScene } from '../components/cinematic/PhotoScene';
 import { TurnScene } from '../components/cinematic/TurnScene';
-import { Benefits, Comparison, HowItWorks, Locations, Faq, FinalCta, StatsMarquee } from '../components/home';
+import { Benefits, Comparison, Locations, Faq, FinalCta, StatsMarquee } from '../components/home';
+import { SessionJourney, Results, FunctionalKineto } from '../components/home/Journey';
 import { PricingSection } from '../components/home/PricingSection';
 import { Footer } from '../components/Footer';
 
@@ -57,10 +58,10 @@ function useSectionReveal() {
 }
 
 /**
- * Home cinematic: hero de 15 secunde peste o lume 3D care rămâne în spatele
- * întregii pagini. La scroll camera zboară înainte prin porți, iar secțiunile
- * (transparente pe home, vezi styles/cinematic.css) se înclină spre vizitator.
+ * Home: hero, apoi secțiunile, cu Rareș în costum rotindu-se în fundal la scroll (TurnScene).
  * Între secțiuni, două scene foto cu poze reale (PhotoScene).
+ * Traseul ședinței, rezultatele și blocul de funcțional + kinetoterapie sunt readuse din varianta
+ * din mai 2026 a paginii (components/home/Journey.tsx).
  */
 export const HomePage = () => {
     const { onOpenBooking, onOpenLocation } = useOutletContext<{
@@ -75,8 +76,8 @@ export const HomePage = () => {
             <CinematicHero onOpenBooking={onOpenBooking} photo={HERO_PHOTO} />
             <div className="relative z-10">
                 <StatsMarquee />
-                {/* Rareș în costum, rotit 360 la scroll, cu electrozii pulsând. Cadrele: /public/turn.
-                    Fără ele scena nu se afișează (vezi TurnScene). */}
+                {/* Rareș în costum, rotit 360 la scroll, în spatele secțiunilor. Cadrele: /public/turnbg.
+                    Fără ele fundalul nu se afișează (vezi TurnScene). */}
                 <TurnScene />
                 <Benefits />
                 {/* Cuvintele sunt cele din scena 4 a hero-ului, decorative. Pozele: reale, din /public.
@@ -91,7 +92,10 @@ export const HomePage = () => {
                     focus="50% 60%"
                 />
                 <Comparison />
-                <HowItWorks />
+                {/* Înlocuiește cele 4 carduri „Prima ta ședință, pas cu pas” cu traseul complet, în 5 pași. */}
+                <SessionJourney onOpenBooking={onOpenBooking} />
+                <Results />
+                <FunctionalKineto />
                 <PricingSection onOpenBooking={onOpenBooking} />
                 {/* Scena 2: antrenament EMS în sala Ramada (1400x1750). */}
                 <PhotoScene src="/DSC08856.webp" srcSet={SCENE_TWO_SET} sizes={SCENE_SIZES} top="În Oradea." focus="50% 46%" />
