@@ -1,0 +1,42 @@
+# De unică folosință: descarcă arhiva cu cadrele rotirii și le pune în public/turn.
+# Se șterge după ce a rulat.
+name: import-turn-frames
+
+on:
+  push:
+    branches:
+      - feat/neo-rapid
+    paths:
+      - .github/workflows/import-turn-frames.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/neo-rapid
+
+      - name: Descarcă arhiva
+        run: |
+          curl -fL --retry 3 -o /tmp/turn.zip "https://search.clickup-eu.com/workspaces/90151068705/files/UaGKnO6d8F1urRChbt3dOak24IFWLKkaUZ2HQlqvlCE"
+          ls -la /tmp/turn.zip
+
+      - name: Dezarhivează în public/turn
+        run: |
+          mkdir -p /tmp/x public/turn
+          unzip -o -q /tmp/turn.zip -d /tmp/x
+          cp /tmp/x/turn/*.webp public/turn/
+          ls public/turn | wc -l
+          test "$(ls public/turn/*.webp | wc -l)" -eq 32
+
+      - name: Commit și push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/turn
+          git commit -m "Cadrele rotirii 360 (32 de fișiere webp) în public/turn"
+          git push origin HEAD:feat/neo-rapid
