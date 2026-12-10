@@ -73,7 +73,7 @@ export const Preloader = ({ onFinish }: { onFinish: () => void }) => {
         >
             {/* Background Glow */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF6A2B] opacity-10 blur-[120px] rounded-full animate-pulse-slow"></div>
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#C6FF3D] opacity-10 blur-[120px] rounded-full animate-pulse-slow"></div>
             </div>
 
             <div className="relative z-10 flex flex-col items-center">
@@ -101,7 +101,7 @@ export const Preloader = ({ onFinish }: { onFinish: () => void }) => {
 
                 {/* Minimal Text Status */}
                 <div className="flex flex-col items-center gap-2">
-                    <span className="font-mono text-[10px] text-[#FF6A2B] tracking-[0.3em] uppercase animate-pulse">
+                    <span className="font-mono text-[10px] text-[#C6FF3D] tracking-[0.3em] uppercase animate-pulse">
                         Loading Experience
                     </span>
                 </div>

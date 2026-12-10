@@ -34,7 +34,7 @@ export const SpeedScrollEffect = () => {
                 {[...Array(5)].map((_, i) => (
                     <motion.div
                         key={i}
-                        className="w-[1px] h-full bg-gradient-to-b from-transparent via-[#FF6A2B] to-transparent"
+                        className="w-[1px] h-full bg-gradient-to-b from-transparent via-[#C6FF3D] to-transparent"
                         style={{
                             opacity: useTransform(smoothVelocity, (latest) => Math.min(Math.abs(latest) / 5000, 0.5)),
                             scaleY: useTransform(smoothVelocity, (latest) => 1 + Math.abs(latest) / 1000),

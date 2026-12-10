@@ -77,13 +77,13 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ beforeImag
                 style={afterStyle}
             />
 
-            <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full border border-[#FF6A2B] text-white text-xs font-bold z-10">
+            <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full border border-[#C6FF3D] text-white text-xs font-bold z-10">
                 AFTER
             </div>
 
             {/* Before Image (Foreground - Clipped) - The "Past" */}
             <div
-                className="absolute inset-0 h-full overflow-hidden border-r-2 border-[#FF6A2B] shadow-[0_0_20px_rgba(255,106,43,0.5)] z-10"
+                className="absolute inset-0 h-full overflow-hidden border-r-2 border-[#C6FF3D] shadow-[0_0_20px_rgba(198,255,61,0.5)] z-10"
                 style={{ width: `${sliderPos}%` }}
             >
                 <div
@@ -113,8 +113,8 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ beforeImag
                 onMouseDown={handleMouseDown}
                 onTouchStart={handleMouseDown}
             >
-                <div className="w-8 h-8 rounded-full bg-[#FF6A2B] flex items-center justify-center shadow-[0_0_15px_rgba(255,106,43,0.8)] border-2 border-white">
-                    <MoveHorizontal size={16} className="text-[#0E0C0B]" />
+                <div className="w-8 h-8 rounded-full bg-[#C6FF3D] flex items-center justify-center shadow-[0_0_15px_rgba(198,255,61,0.8)] border-2 border-white">
+                    <MoveHorizontal size={16} className="text-[#0A0A0A]" />
                 </div>
             </div>
         </div>
