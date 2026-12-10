@@ -1,25 +1,31 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * Rareș în costumul EMS, rotit 360 de grade pe măsură ce vizitatorul dă scroll.
+ * Rareș în costumul EMS, în FUNDALUL paginii de home: stă fix pe ecran, în spatele secțiunilor,
+ * și se rotește pe măsură ce vizitatorul dă scroll (două rotiri complete de la capătul hero-ului
+ * până la footer). Nu ocupă loc în pagină și nu are fundal propriu.
  *
  * Nu e 3D: sunt 48 de cadre (unul la 7,5 grade) scoase dintr-un clip GENERAT pornind de la patru
- * fotografii reale (față, cele două profiluri, spate). Clipul e deci o reconstituire, nu o filmare.
+ * fotografii reale (față, cele două profiluri, spate). Silueta a fost decupată de pe fundal, deci
+ * cadrele sunt transparente în jurul ei.
  *
  * Cum iese fluid:
  * - cadrele se desenează pe un canvas, iar între două cadre vecine se face amestec după fracțiunea
  *   de scroll, deci nu există salt de la un cadru la altul;
  * - poziția de scroll e netezită (se apropie treptat de țintă), deci rotirea nu smucește.
  *
- * Electrozii nu sunt așezați pe fiecare cadru. Fiecare are o poziție fixă pe corp (stânga/dreapta,
- * față/spate, înălțime) și e proiectat pe ecran după unghiul curent; se stinge când trece pe partea
- * care nu se vede.
+ * Electrozii au o poziție fixă pe corp (stânga/dreapta, față/spate, înălțime) și sunt proiectați
+ * pe ecran după unghiul curent; se sting când trec pe partea care nu se vede.
  *
- * Cadrele stau în /public/turn48 (01.webp ... 48.webp la 600x1200 și 01-360.webp ... la 360x720).
- * Dacă primul cadru nu se încarcă, scena nu se afișează deloc.
+ * Componenta trebuie să fie copil direct al containerului cu secțiunile (cel cu z-index propriu):
+ * își măsoară părintele și se așază în spatele fraților ei cu z-index -1.
+ *
+ * Cadrele stau în /public/turnbg (01.webp ... 48.webp la 600x1200 și 01-360.webp ... la 360x720).
+ * Dacă primul cadru nu se încarcă, fundalul nu se afișează deloc.
  */
 const FRAMES = 48;
-const DIR = '/turn48';
+const TURNS = 2;
+const DIR = '/turnbg';
 const TAU = Math.PI * 2;
 
 /** Centrul corpului pe orizontală, în procente din lățimea cadrului, pentru fiecare cadru. */
@@ -54,37 +60,34 @@ const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 const CSS_TEXT = `
-.nb-turn-track { position: relative; height: 320vh; }
-.nb-turn-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.nb-turn-frame { position: relative; height: 92%; aspect-ratio: 1 / 2; max-width: 100%;
-  -webkit-mask-image: radial-gradient(ellipse 70% 56% at 50% 48%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 56% at 50% 48%, #000 58%, transparent 100%); }
+.nb-turn-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; overflow: hidden; }
+.nb-turn-frame { position: absolute; left: 50%; top: 50%; height: 94vh; height: 94svh; aspect-ratio: 1 / 2; transform: translate(-50%, -50%); }
 .nb-turn-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.nb-turn-dot { position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--accent-primary); opacity: 0; pointer-events: none; will-change: left, opacity; }
+.nb-turn-dot { position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--accent-primary); opacity: 0; will-change: left, opacity; }
 .nb-turn-dot::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--accent-primary); animation: nbTurnPulse 1.6s ease-out infinite; animation-delay: inherit; }
-.nb-turn-bar { position: absolute; left: 50%; bottom: 28px; width: 160px; height: 2px; margin-left: -80px; background: rgba(250, 250, 250, 0.16); }
-.nb-turn-bar > i { display: block; height: 100%; width: 100%; background: var(--accent-primary); transform-origin: 0 50%; }
 @keyframes nbTurnPulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(3.4); opacity: 0; } }
-@media (max-width: 767px) { .nb-turn-track { height: 260vh; } .nb-turn-frame { height: 86%; } .nb-turn-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; } }
+@media (max-width: 767px) { .nb-turn-frame { height: 88vh; height: 88svh; } .nb-turn-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; } }
 @media (prefers-reduced-motion: reduce) { .nb-turn-dot::after { animation: none; opacity: 0; } }
 `;
 
 export const TurnScene: React.FC = () => {
-    const trackRef = useRef<HTMLDivElement>(null);
+    const rootRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const barRef = useRef<HTMLElement>(null);
     const dotRefs = useRef<Array<HTMLSpanElement | null>>([]);
     const [failed, setFailed] = useState(false);
 
     useEffect(() => {
-        const track = trackRef.current;
+        const root = rootRef.current;
         const canvas = canvasRef.current;
-        if (!track || !canvas) return;
+        const host = root ? root.parentElement : null;
+        if (!root || !canvas || !host) return;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
         const small = window.innerWidth < 768;
         const suffix = small ? '-360' : '';
+        // Cât de tare se vede silueta în spatele conținutului.
+        const peak = small ? 0.38 : 0.55;
         canvas.width = small ? 360 : 600;
         canvas.height = small ? 720 : 1200;
 
@@ -96,6 +99,7 @@ export const TurnScene: React.FC = () => {
         let raf = 0;
         let target = 0;
         let current = 0;
+        let shown = 0;
         let lastKey = '';
 
         const nearestReady = (i: number): number => {
@@ -109,7 +113,10 @@ export const TurnScene: React.FC = () => {
         };
 
         const draw = () => {
-            const f = current * FRAMES;
+            root.style.opacity = shown.toFixed(3);
+            if (shown <= 0) return;
+
+            const f = current * TURNS * FRAMES;
             const base = Math.floor(f);
             const frac = f - base;
             const a = base % FRAMES;
@@ -121,18 +128,26 @@ export const TurnScene: React.FC = () => {
                 const key = `${ia}:${b}:${mix}`;
                 if (key !== lastKey) {
                     lastKey = key;
+                    ctx.globalCompositeOperation = 'source-over';
                     ctx.globalAlpha = 1;
-                    ctx.drawImage(images[ia] as HTMLImageElement, 0, 0, canvas.width, canvas.height);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
                     if (mix > 0) {
+                        // Amestec corect între două cadre transparente: ponderile se adună la 1.
+                        ctx.globalAlpha = 1 - mix / 24;
+                        ctx.drawImage(images[ia] as HTMLImageElement, 0, 0, canvas.width, canvas.height);
+                        ctx.globalCompositeOperation = 'lighter';
                         ctx.globalAlpha = mix / 24;
                         ctx.drawImage(images[b] as HTMLImageElement, 0, 0, canvas.width, canvas.height);
+                        ctx.globalCompositeOperation = 'source-over';
                         ctx.globalAlpha = 1;
+                    } else {
+                        ctx.drawImage(images[ia] as HTMLImageElement, 0, 0, canvas.width, canvas.height);
                     }
                 }
             }
 
             // Electrozii: proiecție după unghiul curent.
-            const theta = current * TAU;
+            const theta = current * TURNS * TAU;
             const cos = Math.cos(theta);
             const sin = Math.sin(theta);
             const cx = CX[a] + (CX[b] - CX[a]) * frac;
@@ -149,14 +164,12 @@ export const TurnScene: React.FC = () => {
                     el.style.top = `${y}%`;
                 }
             }
-
-            if (barRef.current) barRef.current.style.transform = `scaleX(${current.toFixed(4)})`;
         };
 
         const tick = () => {
             raf = 0;
             const diff = target - current;
-            if (reduce || Math.abs(diff) < 0.0004) {
+            if (reduce || Math.abs(diff) < 0.0003) {
                 current = target;
             } else {
                 current += diff * 0.16;
@@ -166,14 +179,6 @@ export const TurnScene: React.FC = () => {
         };
         const kick = () => {
             if (!raf) raf = requestAnimationFrame(tick);
-        };
-
-        const measure = () => {
-            const rect = track.getBoundingClientRect();
-            const vh = window.innerHeight || 1;
-            const span = rect.height - vh;
-            target = span > 0 ? clamp01(-rect.top / span) : 0;
-            kick();
         };
 
         const load = (i: number) => {
@@ -199,28 +204,25 @@ export const TurnScene: React.FC = () => {
             for (let i = 0; i < FRAMES; i++) load(i);
         };
 
-        let io: IntersectionObserver | null = null;
-        if (typeof IntersectionObserver !== 'undefined') {
-            io = new IntersectionObserver(
-                (entries) => {
-                    if (entries[0].isIntersecting) {
-                        start();
-                        measure();
-                    }
-                },
-                { rootMargin: '150% 0px' }
-            );
-            io.observe(track);
-        } else {
-            start();
-        }
+        const measure = () => {
+            const rect = host.getBoundingClientRect();
+            const vh = window.innerHeight || 1;
+            // Apare pe măsură ce secțiunile urcă peste hero și dispare în ultimul ecran (footer).
+            const fadeIn = clamp01((vh - rect.top) / (vh * 0.6));
+            const fadeOut = clamp01((rect.bottom - vh) / (vh * 0.8));
+            shown = peak * Math.min(fadeIn, fadeOut);
+            const span = rect.height - vh;
+            target = span > 0 ? clamp01(-rect.top / span) : 0;
+            // Cadrele se cer abia când vizitatorul se apropie de capătul hero-ului.
+            if (rect.top < vh * 2.5) start();
+            kick();
+        };
 
         window.addEventListener('scroll', measure, { passive: true });
         window.addEventListener('resize', measure, { passive: true });
         measure();
         return () => {
             disposed = true;
-            if (io) io.disconnect();
             if (raf) cancelAnimationFrame(raf);
             window.removeEventListener('scroll', measure);
             window.removeEventListener('resize', measure);
@@ -230,23 +232,18 @@ export const TurnScene: React.FC = () => {
     if (failed) return null;
 
     return (
-        <div ref={trackRef} className="nb-turn-track" aria-hidden="true">
+        <div ref={rootRef} className="nb-turn-bg" aria-hidden="true">
             <style>{CSS_TEXT}</style>
-            <div className="nb-turn-stage">
-                <div className="nb-turn-frame">
-                    <canvas ref={canvasRef} className="nb-turn-canvas" />
-                    {ELECTRODES.map((_, k) => (
-                        <span
-                            key={k}
-                            ref={(el) => { dotRefs.current[k] = el; }}
-                            className="nb-turn-dot"
-                            style={{ animationDelay: `${(k % 4) * 0.22}s` }}
-                        />
-                    ))}
-                </div>
-                <div className="nb-turn-bar">
-                    <i ref={barRef} style={{ transform: 'scaleX(0)' }} />
-                </div>
+            <div className="nb-turn-frame">
+                <canvas ref={canvasRef} className="nb-turn-canvas" />
+                {ELECTRODES.map((_, k) => (
+                    <span
+                        key={k}
+                        ref={(el) => { dotRefs.current[k] = el; }}
+                        className="nb-turn-dot"
+                        style={{ animationDelay: `${(k % 4) * 0.22}s` }}
+                    />
+                ))}
             </div>
         </div>
     );
