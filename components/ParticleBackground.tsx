@@ -105,7 +105,7 @@ export const ParticleBackground = () => {
                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
                 ctx.fillStyle = isDark()
                     ? `rgba(255, 255, 255, ${p.alpha})`
-                    : `rgba(58, 134, 255, ${p.alpha * 0.5})`;
+                    : `rgba(181, 60, 11, ${p.alpha * 0.5})`;
                 ctx.fill();
             });
 

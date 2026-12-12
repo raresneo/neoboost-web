@@ -17,6 +17,10 @@ const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 type PhotoSceneProps = {
     /** poză reală din /public */
     src: string;
+    /** variante mai înguste ale aceleiași poze (făcute la build), ca telefonul să nu descarce originalul */
+    srcSet?: string;
+    /** cât ocupă poza pe ecran, pentru alegerea variantei din srcSet */
+    sizes?: string;
     /** cuvântul care iese din marginea de sus (contur) */
     top?: string;
     /** cuvântul care iese din marginea de jos (plin, albastru) */
@@ -25,7 +29,7 @@ type PhotoSceneProps = {
     focus?: string;
 };
 
-export const PhotoScene: React.FC<PhotoSceneProps> = ({ src, top, bottom, focus = '50% 35%' }) => {
+export const PhotoScene: React.FC<PhotoSceneProps> = ({ src, srcSet, sizes, top, bottom, focus = '50% 35%' }) => {
     const rootRef = useRef<HTMLDivElement>(null);
     const trackRef = useRef<HTMLDivElement>(null);
 
@@ -95,6 +99,8 @@ export const PhotoScene: React.FC<PhotoSceneProps> = ({ src, top, bottom, focus 
                         <img
                             className="nb-scene-img"
                             src={src}
+                            srcSet={srcSet}
+                            sizes={srcSet ? sizes : undefined}
                             alt=""
                             loading="lazy"
                             decoding="async"

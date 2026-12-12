@@ -149,7 +149,7 @@ export const SeoLandingPage: React.FC = () => {
                         <div className="my-12 p-8 bg-[var(--bg-secondary)] border border-[var(--accent-primary)]/30 rounded-[var(--radius-xl)] text-center">
                             <h4 className="text-2xl font-bold font-display uppercase mb-4 text-[var(--text-primary)]">Pregătit să încerci?</h4>
                             <p className="mb-6 text-[var(--text-secondary)]">Te invităm la o sesiune de probă gratuită în Oradea.</p>
-                            <a href="https://wa.me/40769124019" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-[var(--accent-primary)] text-white px-6 py-3 rounded-full font-bold uppercase hover:bg-[var(--accent-secondary)] transition-colors shadow-[0_0_30px_rgba(58,134,255,0.35)]">
+                            <a href="https://wa.me/40769124019" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-[var(--accent-primary)] text-white px-6 py-3 rounded-full font-bold uppercase hover:bg-[var(--accent-secondary)] transition-colors shadow-[0_0_30px_rgba(255,106,43,0.35)]">
                                 <MessageCircle size={20} />
                                 Programare Rapidă
                             </a>

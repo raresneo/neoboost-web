@@ -4,9 +4,26 @@ import { Session } from '@supabase/supabase-js';
 
 import { CinematicHero } from '../components/cinematic/CinematicHero';
 import { PhotoScene } from '../components/cinematic/PhotoScene';
-import { Benefits, Comparison, HowItWorks, Locations, Faq, FinalCta, StatsMarquee } from '../components/home';
+import { TurnScene } from '../components/cinematic/TurnScene';
+import { Benefits, Comparison, Locations, Faq, FinalCta, StatsMarquee } from '../components/home';
+import { SessionJourney, Results, FunctionalKineto } from '../components/home/Journey';
+import { EmsHistory } from '../components/home/EmsHistory';
 import { PricingSection } from '../components/home/PricingSection';
 import { Footer } from '../components/Footer';
+
+/**
+ * Pozele de pe home în variante mai înguste, făcute la build din fișierele din /public
+ * (vite.config.ts, RESPONSIVE_IMAGES: lățimile de acolo și de aici trebuie să rămână aceleași).
+ *
+ * Cadrul scenei are 86vw pe telefon și cel mult 1040 px pe desktop, iar poza e mărită în el de 1,14 până la 1,32 ori.
+ * Pe telefon cerem cam 70vw: un iPhone (3x) primește varianta de 960 px, adică cel puțin 2 pixeli de poză
+ * pe fiecare punct de ecran și la zoomul maxim. Desktopul primește originalul.
+ */
+const SCENE_SIZES = '(max-width: 767px) 70vw, (max-width: 1210px) 114vw, 1373px';
+const SCENE_ONE_SET = '/opt/DSC00870-720.webp 720w, /opt/DSC00870-960.webp 960w, /opt/DSC00870-1280.webp 1280w, /DSC00870.webp 1920w';
+const SCENE_TWO_SET = '/opt/DSC08856-720.webp 720w, /opt/DSC08856-960.webp 960w, /DSC08856.webp 1400w';
+/** Poza din scena 4 a hero-ului stă într-un cadru de cel mult 380 px lățime: 760 px ajung (originalul are 1100). */
+const HERO_PHOTO = '/opt/hero-ems-760.webp';
 
 /**
  * Intrarea secțiunilor (înclinare spre vizitator) e făcută în CSS cu animation-timeline: view(),
@@ -42,10 +59,10 @@ function useSectionReveal() {
 }
 
 /**
- * Home cinematic: hero de 15 secunde peste o lume 3D care rămâne în spatele
- * întregii pagini. La scroll camera zboară înainte prin porți, iar secțiunile
- * (transparente pe home, vezi styles/cinematic.css) se înclină spre vizitator.
+ * Home: hero, apoi secțiunile, cu Rareș în costum rotindu-se în fundal la scroll (TurnScene).
  * Între secțiuni, două scene foto cu poze reale (PhotoScene).
+ * Traseul ședinței, rezultatele, istoria EMS și blocul de funcțional + kinetoterapie sunt readuse din
+ * varianta din mai 2026 a paginii (components/home/Journey.tsx și EmsHistory.tsx).
  */
 export const HomePage = () => {
     const { onOpenBooking, onOpenLocation } = useOutletContext<{
@@ -57,19 +74,33 @@ export const HomePage = () => {
 
     return (
         <main id="home" className="nb-cinematic-home relative min-h-screen">
-            <CinematicHero onOpenBooking={onOpenBooking} />
+            <CinematicHero onOpenBooking={onOpenBooking} photo={HERO_PHOTO} />
             <div className="relative z-10">
                 <StatsMarquee />
+                {/* Rareș în costum, rotit 360 la scroll, în spatele secțiunilor. Cadrele: /public/turnbg.
+                    Fără ele fundalul nu se afișează (vezi TurnScene). */}
+                <TurnScene />
                 <Benefits />
                 {/* Cuvintele sunt cele din scena 4 a hero-ului, decorative. Pozele: reale, din /public.
                     Scena 1: clientă în costum EMS și antrenor, 1 la 1 (1920x2880). Poza e din sala
                     luminoasă cu geamuri, nu de la Ramada: acolo nu există una luminoasă la rezoluție bună. */}
-                <PhotoScene src="/DSC00870.webp" top="Wireless." bottom="1 la 1." focus="50% 60%" />
+                <PhotoScene
+                    src="/DSC00870.webp"
+                    srcSet={SCENE_ONE_SET}
+                    sizes={SCENE_SIZES}
+                    top="Wireless."
+                    bottom="1 la 1."
+                    focus="50% 60%"
+                />
                 <Comparison />
-                <HowItWorks />
+                {/* Înlocuiește cele 4 carduri „Prima ta ședință, pas cu pas” cu traseul complet, în 5 pași. */}
+                <SessionJourney onOpenBooking={onOpenBooking} />
+                <Results />
+                <EmsHistory />
+                <FunctionalKineto />
                 <PricingSection onOpenBooking={onOpenBooking} />
                 {/* Scena 2: antrenament EMS în sala Ramada (1400x1750). */}
-                <PhotoScene src="/DSC08856.webp" top="În Oradea." focus="50% 46%" />
+                <PhotoScene src="/DSC08856.webp" srcSet={SCENE_TWO_SET} sizes={SCENE_SIZES} top="În Oradea." focus="50% 46%" />
                 <Locations onOpenLocation={onOpenLocation} />
                 <Faq />
                 <FinalCta onOpenBooking={onOpenBooking} />

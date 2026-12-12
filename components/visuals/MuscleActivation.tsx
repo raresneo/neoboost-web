@@ -148,7 +148,7 @@ const MUSCLES_BACK: Muscle[] = [
 ];
 
 const BodyOutline: React.FC = () => (
-  <g stroke="#3F3F46" strokeWidth={2} fill="none">
+  <g stroke="currentColor" strokeOpacity={0.28} strokeWidth={2} fill="none">
     {/* Head */}
     <circle cx={100} cy={38} r={28} />
     {/* Torso */}
@@ -168,125 +168,76 @@ const BodyOutline: React.FC = () => (
   </g>
 );
 
+/**
+ * Harta activării: silueta în stânga, lista mușchilor în dreapta.
+ * Selecția merge la hover, la click și la atingere (înainte mergea doar cu mouse-ul).
+ * Cifrele sunt cele existente, neschimbate.
+ */
 export const MuscleActivation: React.FC = () => {
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [view, setView] = useState<"front" | "back">("front");
 
   const muscles = view === "front" ? MUSCLES_FRONT : MUSCLES_BACK;
-  const hoveredMuscle = muscles.find((m) => m.id === hoveredId) ?? null;
 
   return (
-    <div
-      style={{
-        background: "#09090B",
-        borderRadius: 20,
-        padding: 32,
-        maxWidth: 480,
-        margin: "0 auto",
-        position: "relative",
-        fontFamily: "inherit",
-      }}
-    >
-      {/* Title section */}
-      <div style={{ marginBottom: 24 }}>
-        <p
-          style={{
-            fontFamily: "monospace",
-            fontSize: 10,
-            letterSpacing: "0.25em",
-            color: "#3B82F6",
-            textTransform: "uppercase",
-            marginBottom: 6,
-          }}
-        >
-          EMS · Activare Musculara
-        </p>
-        <h3
-          style={{
-            fontSize: 22,
-            fontWeight: 700,
-            color: "#F4F4F5",
-            margin: 0,
-          }}
-        >
-          Harta Activarii
-        </h3>
+    <div className="mx-auto w-full max-w-4xl rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 text-[var(--text-primary)] md:p-10">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-primary)]">
+            EMS · Activare Musculara
+          </p>
+          <h3 className="font-display text-2xl font-bold md:text-3xl">Harta Activarii</h3>
+        </div>
+
+        <div className="flex gap-2">
+          {(["front", "back"] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={view === v}
+              onClick={() => {
+                setView(v);
+                setActiveId(null);
+              }}
+              className={`rounded-[var(--radius-sm)] border px-4 py-2 text-xs font-semibold tracking-[0.06em] transition-colors ${
+                view === v
+                  ? "border-[var(--accent-primary)] text-[var(--accent-primary)]"
+                  : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {v === "front" ? "Frontal" : "Posterior"}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* View toggle */}
-      <div
-        style={{
-          display: "flex",
-          gap: 8,
-          marginBottom: 20,
-        }}
-      >
-        {(["front", "back"] as const).map((v) => (
-          <button
-            key={v}
-            onClick={() => {
-              setView(v);
-              setHoveredId(null);
-            }}
-            style={{
-              padding: "6px 18px",
-              borderRadius: 8,
-              border: view === v ? "1px solid rgba(59,130,246,0.6)" : "1px solid rgba(63,63,70,0.6)",
-              background: view === v ? "rgba(59,130,246,0.15)" : "transparent",
-              color: view === v ? "#93C5FD" : "#71717A",
-              fontSize: 12,
-              fontWeight: 600,
-              cursor: "pointer",
-              letterSpacing: "0.08em",
-              transition: "all 0.2s",
-            }}
-          >
-            {v === "front" ? "Frontal" : "Posterior"}
-          </button>
-        ))}
-      </div>
-
-      {/* SVG body */}
-      <div style={{ position: "relative", display: "inline-block", width: "100%" }}>
+      <div className="grid gap-8 md:grid-cols-[minmax(0,240px)_1fr] md:items-start">
         <svg
           viewBox="0 0 200 400"
-          width="100%"
-          style={{ display: "block" }}
+          className="mx-auto block w-full max-w-[220px] text-[var(--text-primary)]"
           xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Harta Activarii"
         >
-          <defs>
-            <radialGradient id="muscleGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#3B82F6" />
-              <stop offset="100%" stopColor="#818CF8" />
-            </radialGradient>
-            <filter id="glowFilter" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation={4} result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
           <BodyOutline />
-
           {muscles.map((muscle) => {
-            const isHovered = hoveredId === muscle.id;
-            const someHovered = hoveredId !== null;
-            const opacity = someHovered && !isHovered ? 0.3 : 1;
-            const fill = isHovered ? "url(#muscleGlow)" : "rgba(59,130,246,0.25)";
-            const filter = isHovered ? "url(#glowFilter)" : undefined;
-
+            const isActive = activeId === muscle.id;
+            const dimmed = activeId !== null && !isActive;
             return (
               <g
                 key={muscle.id}
-                style={{ cursor: "pointer", opacity, transition: "opacity 0.2s" }}
-                fill={fill}
-                filter={filter}
-                stroke={isHovered ? "#818CF8" : "rgba(59,130,246,0.5)"}
-                strokeWidth={isHovered ? 1.5 : 1}
-                onMouseEnter={() => setHoveredId(muscle.id)}
-                onMouseLeave={() => setHoveredId(null)}
+                style={{
+                  cursor: "pointer",
+                  opacity: dimmed ? 0.35 : 1,
+                  transition: "opacity 0.2s, fill-opacity 0.2s",
+                  fill: "var(--accent-primary)",
+                  stroke: "var(--accent-primary)",
+                }}
+                fillOpacity={isActive ? 0.9 : 0.22}
+                strokeOpacity={isActive ? 1 : 0.55}
+                strokeWidth={1}
+                onMouseEnter={() => setActiveId(muscle.id)}
+                onClick={() => setActiveId(muscle.id)}
               >
                 {muscle.shape}
               </g>
@@ -294,63 +245,51 @@ export const MuscleActivation: React.FC = () => {
           })}
         </svg>
 
-        {/* Tooltip */}
-        {hoveredMuscle && (
-          <div
-            style={{
-              position: "absolute",
-              left: `${(hoveredMuscle.tooltipX / 200) * 100}%`,
-              top: `${(hoveredMuscle.tooltipY / 400) * 100}%`,
-              transform: "translate(-50%, -110%)",
-              background: "rgba(17,17,23,0.95)",
-              border: "1px solid rgba(59,130,246,0.3)",
-              borderRadius: 10,
-              padding: "10px 14px",
-              minWidth: 160,
-              boxShadow: "0 0 20px rgba(59,130,246,0.25), 0 4px 24px rgba(0,0,0,0.6)",
-              pointerEvents: "none",
-              zIndex: 10,
-            }}
-          >
-            <p
-              style={{
-                color: "#93C5FD",
-                fontSize: 11,
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                margin: "0 0 6px 0",
-              }}
-            >
-              {hoveredMuscle.name}
-            </p>
-            <p style={{ color: "#E4E4E7", fontSize: 12, margin: "0 0 3px 0" }}>
-              Activare EMS:{" "}
-              <span style={{ color: "#60A5FA", fontWeight: 700 }}>
-                {hoveredMuscle.activation}%
-              </span>
-            </p>
-            <p style={{ color: "#A1A1AA", fontSize: 11, margin: 0 }}>
-              vs. sala:{" "}
-              <span style={{ color: "#34D399", fontWeight: 700 }}>
-                +{hoveredMuscle.vsGym - 100}% mai mult
-              </span>
-            </p>
-          </div>
-        )}
+        <ul className="grid gap-2">
+          {muscles.map((muscle) => {
+            const isActive = activeId === muscle.id;
+            return (
+              <li key={muscle.id}>
+                <button
+                  type="button"
+                  aria-pressed={isActive}
+                  onMouseEnter={() => setActiveId(muscle.id)}
+                  onFocus={() => setActiveId(muscle.id)}
+                  onClick={() => setActiveId(isActive ? null : muscle.id)}
+                  className={`w-full rounded-[var(--radius-md)] border px-4 py-3 text-left transition-colors ${
+                    isActive
+                      ? "border-[var(--accent-primary)] bg-[var(--bg-tertiary)]"
+                      : "border-[var(--border-subtle)] hover:border-[var(--text-muted)]"
+                  }`}
+                >
+                  <span className="flex items-baseline justify-between gap-4">
+                    <span className="text-sm font-semibold">{muscle.name}</span>
+                    <span className="text-sm text-[var(--text-secondary)]">
+                      Activare EMS:{" "}
+                      <span className="font-bold text-[var(--accent-primary)]">{muscle.activation}%</span>
+                    </span>
+                  </span>
+                  <span className="mt-2 block h-1 overflow-hidden rounded-full bg-[var(--bg-tertiary)]">
+                    <span
+                      className="block h-full rounded-full bg-[var(--accent-primary)]"
+                      style={{ width: `${muscle.activation}%`, opacity: isActive ? 1 : 0.55 }}
+                    />
+                  </span>
+                  {isActive && (
+                    <span className="mt-2 block text-xs text-[var(--text-muted)]">
+                      vs. sala:{" "}
+                      <span className="font-bold text-[var(--text-primary)]">+{muscle.vsGym - 100}% mai mult</span>
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
-      {/* Legend hint */}
-      <p
-        style={{
-          color: "#52525B",
-          fontSize: 11,
-          textAlign: "center",
-          marginTop: 16,
-          fontStyle: "italic",
-        }}
-      >
-        Trece cu mouse-ul peste muschi pentru detalii
+      <p className="mt-6 text-center text-xs text-[var(--text-muted)]">
+        Apasă pe un mușchi pentru detalii
       </p>
     </div>
   );

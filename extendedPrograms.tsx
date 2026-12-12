@@ -63,7 +63,7 @@ export const EXTENDED_PROGRAMS: ExtendedProgram[] = [
         ],
         freeConsultation: {
             title: "PRIMUL PAS? CONSULTAȚIE GRATUITĂ",
-            description: "Nu cumperi nimic \"orb\". Ne vedem la studio (Ramada sau Lotus): Facem o analiză corporală detaliată, Discutăm obiectivele tale specifice, Vedem dacă Kickstart este potrivit pentru tine.",
+            description: "Nu cumperi nimic \"orb\". Ne vedem la studio (Hotel Ramada): Facem o analiză corporală detaliată, Discutăm obiectivele tale specifice, Vedem dacă Kickstart este potrivit pentru tine.",
             calendlyLink: "https://calendly.com/neoboost-oradea/30min"
         },
         afterConsultation: "Dacă ne potrivim, stabilim orarul și începem prima ședință. Dacă nu, pleci oricum cu sfaturi valoroase despre corpul tău.",
@@ -432,7 +432,7 @@ export const EXTENDED_PROGRAMS: ExtendedProgram[] = [
         includes: [
             "Acces Exclusiv: Sloturi blocate doar pentru tine",
             "Concierge Fitness: Ne ocupăm de programări, prosoape, echipament, apă, suplimente",
-            "Discreție Totală: Spațiu privat în locațiile noastre",
+            "Discreție Totală: Spațiu privat în studioul nostru de la Hotel Ramada",
             "Monitorizare Avansată: Analiză corporală, postură, stres"
         ],
         pricing: {

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { MoveUpRight } from 'lucide-react';
 import { BenefitArticlesSection } from '../components/sections/BenefitArticlesSection';
 import { MuscleActivation } from "../components/visuals/MuscleActivation";
+import { EquipmentShowcase } from "../components/visuals/EquipmentShowcase";
 
 // --- Science Page Component ---
 export const SciencePage: React.FC = () => {
@@ -43,7 +44,8 @@ export const SciencePage: React.FC = () => {
 
             <div className="pt-20">
                 <BenefitArticlesSection className="!bg-transparent" />
-                <div className="mx-auto max-w-lg py-12 px-4">
+                <EquipmentShowcase />
+                <div className="mx-auto max-w-4xl py-12 px-4">
                     <MuscleActivation />
                 </div>
             </div>

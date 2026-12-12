@@ -37,7 +37,7 @@ export const GamifiedDashboard = () => {
             <div className="container mx-auto px-6 relative z-10">
                 <ScrollReveal>
                     <div className="flex flex-col md:flex-row gap-4 items-center mb-12">
-                        <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 p-1 shadow-[0_0_20px_rgba(59,130,246,0.6)]">
+                        <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 p-1 shadow-[0_0_20px_rgba(255,106,43,0.6)]">
                             <div className="w-full h-full rounded-full bg-zinc-900 border-2 border-transparent overflow-hidden flex items-center justify-center relative group cursor-pointer">
                                 <span className="text-2xl font-bold text-white relative z-10">{userInitial}</span>
                                 <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>

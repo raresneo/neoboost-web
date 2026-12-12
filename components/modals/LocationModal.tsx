@@ -65,7 +65,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ location, isOpen, 
                     />
                     <button
                         onClick={() => setIsZoomed(false)}
-                        className="absolute top-6 right-6 p-4 bg-black/50 hover:bg-[#3A86FF] text-white rounded-full transition-colors"
+                        className="absolute top-6 right-6 p-4 bg-black/50 hover:bg-[#FF6A2B] text-white hover:text-[#0E0C0B] rounded-full transition-colors"
                     >
                         <X size={32} />
                     </button>
@@ -80,7 +80,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ location, isOpen, 
                 {/* Close Button */}
                 <button
                     onClick={onClose}
-                    className="absolute top-6 right-6 z-50 p-3 bg-white/80 backdrop-blur-sm border border-gray-200 rounded-full text-gray-400 hover:text-white hover:bg-[#3A86FF] hover:border-[#3A86FF] transition-all duration-300 group"
+                    className="absolute top-6 right-6 z-50 p-3 bg-white/80 backdrop-blur-sm border border-gray-200 rounded-full text-gray-400 hover:text-[#0E0C0B] hover:bg-[#FF6A2B] hover:border-[#FF6A2B] transition-all duration-300 group"
                 >
                     <X size={24} className="group-hover:rotate-90 transition-transform duration-300" />
                 </button>
@@ -92,7 +92,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ location, isOpen, 
                             {location.name}
                         </h2>
                         <div className="flex items-center gap-3 text-gray-500 mb-4">
-                            <MapPin size={20} className="text-[#3A86FF]" />
+                            <MapPin size={20} className="text-[#B53C0B]" />
                             <p className="text-lg">{location.address}</p>
                         </div>
                         <p className="text-gray-600 text-lg leading-relaxed max-w-2xl">
@@ -127,7 +127,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ location, isOpen, 
                                         key={idx}
                                         onClick={() => setActiveImage(idx)}
                                         className={`relative aspect-square overflow-hidden rounded-lg border-2 transition-all duration-300 ${activeImage === idx
-                                            ? 'border-[#3A86FF] scale-105 shadow-lg shadow-[#3A86FF]/30'
+                                            ? 'border-[#FF6A2B] scale-105 shadow-lg shadow-[#FF6A2B]/30'
                                             : 'border-gray-200 hover:border-gray-400 opacity-60 hover:opacity-100'
                                             }`}
                                     >
@@ -149,7 +149,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ location, isOpen, 
                                             key={idx}
                                             className="flex items-center gap-3 p-3 bg-gray-50 border border-gray-200 rounded-lg"
                                         >
-                                            <CheckCircle2 size={16} className="text-[#3A86FF] flex-shrink-0" />
+                                            <CheckCircle2 size={16} className="text-[#B53C0B] flex-shrink-0" />
                                             <span className="text-sm text-gray-700">{perk}</span>
                                         </div>
                                     ))}

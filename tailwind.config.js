@@ -11,9 +11,9 @@ export default {
     theme: {
         extend: {
             colors: {
-                'brand': '#3A86FF', // Primary Brand Blue
-                'brand-dark': '#2563EB', // Secondary/Hover Blue
-                'brand-light': '#60A5FA', // Accents
+                'brand': '#FF6A2B', // Primary Brand Amber
+                'brand-dark': '#E85A1E', // Secondary/Pressed Amber
+                'brand-light': '#FF8A52', // Accents/Hover
                 'bg-primary': 'var(--bg-primary)',
                 'bg-secondary': 'var(--bg-secondary)',
                 'bg-tertiary': 'var(--bg-tertiary)', // For cards/inputs
@@ -34,8 +34,8 @@ export default {
             boxShadow: {
                 'premium': '0 10px 40px -10px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.02)',
                 'premium-hover': '0 20px 60px -10px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.02)',
-                'glow': '0 0 20px rgba(58, 134, 255, 0.4)',
-                'glow-strong': '0 0 30px rgba(58, 134, 255, 0.6)',
+                'glow': '0 0 20px rgba(255, 106, 43, 0.4)',
+                'glow-strong': '0 0 30px rgba(255, 106, 43, 0.6)',
                 'glass': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.5)',
             },
             backgroundImage: {

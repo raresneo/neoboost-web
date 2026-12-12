@@ -92,7 +92,7 @@ export const TrialRoadmap = () => {
     return (
         <section className="py-24 md:py-32 bg-[var(--bg-primary)] relative overflow-hidden">
             {/* Background Decor */}
-            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_center,rgba(59,130,246,0.03),transparent_70%)] pointer-events-none"></div>
+            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_center,rgba(255,106,43,0.03),transparent_70%)] pointer-events-none"></div>
 
             <div className="container mx-auto px-6 md:px-24 relative z-10">
                 <ScrollReveal>

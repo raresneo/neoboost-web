@@ -18,7 +18,7 @@ export const CookieBanner: React.FC = () => {
     if (!isVisible) return null;
 
     return (
-        <div className="fixed bottom-0 left-0 w-full z-[200] bg-[var(--bg-primary)]/90 backdrop-blur-md border-t border-[#3A86FF]/20 p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.8)] animate-slideUp">
+        <div className="fixed bottom-0 left-0 w-full z-[200] bg-[#0A0A0A] border-t border-white/10 p-6 animate-slideUp">
             <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="text-white/80 text-sm font-light max-w-2xl text-center md:text-left">
                     <p>
@@ -28,7 +28,7 @@ export const CookieBanner: React.FC = () => {
                 <div className="flex gap-4">
                     <button
                         onClick={handleAccept}
-                        className="bg-[#3A86FF] text-black px-8 py-3 rounded-lg font-display font-bold uppercase tracking-wider hover:brightness-110 shadow-[0_0_20px_rgba(58,134,255,0.3)] transition-all transform hover:-translate-y-0.5"
+                        className="bg-[#C6FF3D] text-black px-8 py-3 rounded-lg font-display font-bold uppercase tracking-wider hover:brightness-110 transition-all"
                     >
                         ACCEPTĂ
                     </button>

@@ -126,8 +126,8 @@ export const SEO_PAGES: SeoPageConfig[] = [
         keyword: 'Studio NeoBoost Oradea',
         intent: 'local',
         cluster: 'studio',
-        title: 'Studio EMS Premium în Oradea — Locații și Facilități',
-        description: 'NeoBoost te așteaptă în locații premium din Oradea (Ramada, GetFit). Studiouri moderne, tehnologie wireless și condiții de 5 stele.',
+        title: 'Studio EMS Premium în Oradea — Locație și Facilități',
+        description: 'NeoBoost te așteaptă la Hotel Ramada, în Oradea. Studio modern, tehnologie wireless și condiții de 5 stele.',
         priority: 'H',
         secondaryKeywords: [
             'studio EMS Oradea',
@@ -285,7 +285,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
         intent: 'local', // Using local layout as it's cleaner for contact info
         cluster: 'contact',
         title: 'Contact NeoBoost EMS Oradea — Telefon și Locație',
-        description: 'Intră în legătură cu noi. Telefon, WhatsApp, locații fizice în Oradea. Suntem aici să îți răspundem la orice întrebare.',
+        description: 'Intră în legătură cu noi. Telefon, WhatsApp, studioul de la Hotel Ramada, în Oradea. Suntem aici să îți răspundem la orice întrebare.',
         priority: 'M',
         secondaryKeywords: [
             'EMS Oradea contact',

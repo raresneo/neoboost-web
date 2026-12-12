@@ -58,7 +58,7 @@ export const BenefitModal: React.FC<BenefitModalProps> = ({ isOpen, onClose, ben
         >
             <div
                 ref={modalRef}
-                className="bg-zinc-900 text-white border border-[#3A86FF]/30 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl relative shadow-[0_0_50px_rgba(58,134,255,0.15)] flex flex-col md:flex-row"
+                className="bg-zinc-900 text-white border border-[#C6FF3D]/30 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl relative shadow-[0_0_50px_rgba(198,255,61,0.15)] flex flex-col md:flex-row"
                 style={{ backgroundColor: '#18181b', color: '#ffffff' }}
                 onClick={e => e.stopPropagation()}
             >
@@ -79,7 +79,7 @@ export const BenefitModal: React.FC<BenefitModalProps> = ({ isOpen, onClose, ben
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent md:bg-gradient-to-r" />
                     <div className="absolute bottom-6 left-6 md:hidden">
-                        <div className="w-12 h-12 rounded-xl bg-[#3A86FF]/20 backdrop-blur-sm flex items-center justify-center text-[#3A86FF] border border-[#3A86FF]/20">
+                        <div className="w-12 h-12 rounded-xl bg-[#C6FF3D]/20 backdrop-blur-sm flex items-center justify-center text-[#C6FF3D] border border-[#C6FF3D]/20">
                             {React.cloneElement(benefit.icon as React.ReactElement, { size: 24 })}
                         </div>
                     </div>
@@ -94,7 +94,7 @@ export const BenefitModal: React.FC<BenefitModalProps> = ({ isOpen, onClose, ben
                         <X size={24} />
                     </button>
 
-                    <div className="hidden md:flex w-14 h-14 rounded-2xl bg-[#3A86FF]/10 items-center justify-center text-[#3A86FF] mb-6 border border-[#3A86FF]/20">
+                    <div className="hidden md:flex w-14 h-14 rounded-2xl bg-[#C6FF3D]/10 items-center justify-center text-[#C6FF3D] mb-6 border border-[#C6FF3D]/20">
                         {React.cloneElement(benefit.icon as React.ReactElement, { size: 28 })}
                     </div>
 
@@ -127,7 +127,7 @@ export const BenefitModal: React.FC<BenefitModalProps> = ({ isOpen, onClose, ben
                                 <ul className="space-y-3">
                                     {benefit.content.mechanisms.map((mech, i) => (
                                         <li key={i} className="flex gap-3 text-zinc-300 text-sm items-start" style={{ color: '#d4d4d8' }}>
-                                            <CheckCircle2 size={16} className="text-[#3A86FF] shrink-0 mt-0.5" />
+                                            <CheckCircle2 size={16} className="text-[#C6FF3D] shrink-0 mt-0.5" />
                                             <span>{mech}</span>
                                         </li>
                                     ))}
@@ -151,7 +151,7 @@ export const BenefitModal: React.FC<BenefitModalProps> = ({ isOpen, onClose, ben
 
                     <button
                         onClick={handleCTA}
-                        className="w-full bg-[#3A86FF] hover:bg-[#2563EB] text-white font-black uppercase py-4 rounded-xl tracking-widest transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2"
+                        className="w-full bg-[#C6FF3D] hover:bg-[#D4FF66] text-[#0A0A0A] font-black uppercase py-4 rounded-xl tracking-widest transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2"
                     >
                         {benefit.cta} <ArrowRight size={18} />
                     </button>
