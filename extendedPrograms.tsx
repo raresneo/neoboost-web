@@ -432,7 +432,7 @@ export const EXTENDED_PROGRAMS: ExtendedProgram[] = [
         includes: [
             "Acces Exclusiv: Sloturi blocate doar pentru tine",
             "Concierge Fitness: Ne ocupăm de programări, prosoape, echipament, apă, suplimente",
-            "Discreție Totală: Spațiu privat în locațiile noastre",
+            "Discreție Totală: Spațiu privat în studioul nostru de la Hotel Ramada",
             "Monitorizare Avansată: Analiză corporală, postură, stres"
         ],
         pricing: {

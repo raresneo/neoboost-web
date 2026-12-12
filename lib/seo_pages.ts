@@ -285,7 +285,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
         intent: 'local', // Using local layout as it's cleaner for contact info
         cluster: 'contact',
         title: 'Contact NeoBoost EMS Oradea — Telefon și Locație',
-        description: 'Intră în legătură cu noi. Telefon, WhatsApp, locații fizice în Oradea. Suntem aici să îți răspundem la orice întrebare.',
+        description: 'Intră în legătură cu noi. Telefon, WhatsApp, studioul de la Hotel Ramada, în Oradea. Suntem aici să îți răspundem la orice întrebare.',
         priority: 'M',
         secondaryKeywords: [
             'EMS Oradea contact',
