@@ -35,7 +35,7 @@ function useStaggerReveal(selector: string, opts: { y: number; stagger: number; 
     useEffect(() => {
         const root = ref.current;
         if (!root || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return;
-        const items = Array.from(root.querySelectorAll<HTMLElement>(selector));
+        const items = Array.from(root.querySelectorAll<HTMLElement>(selector)) as HTMLElement[];
         if (!items.length || typeof items[0].animate !== 'function') return;
         const holds = items.map((el) => el.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, fill: 'forwards' }));
         const io = new IntersectionObserver(
