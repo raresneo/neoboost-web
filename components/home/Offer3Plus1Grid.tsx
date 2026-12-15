@@ -14,11 +14,11 @@ const OfferCard: React.FC<{ o: Offer3Plus1; loading: boolean; onBuy: (o: Offer3P
     return (
         <div
             className={`relative flex flex-col rounded-[var(--radius-lg)] border bg-[var(--bg-secondary)]/90 p-7 backdrop-blur-xl transition-colors ${
-                o.isPremium ? 'border-[var(--accent-primary)] shadow-[0_0_40px_rgba(58,134,255,0.18)]' : 'border-[var(--border-subtle)] hover:border-[var(--accent-primary)]/60'
+                o.isPremium ? 'border-[var(--accent-primary)] shadow-[0_0_40px_rgba(198,255,61,0.18)]' : 'border-[var(--border-subtle)] hover:border-[var(--accent-primary)]/60'
             }`}
         >
             {o.isPremium && (
-                <span className="nb-mono absolute -top-3 left-7 rounded-full bg-[var(--accent-primary)] px-3 py-1 text-[12px] font-medium uppercase tracking-[0.14em] text-white">
+                <span className="nb-mono absolute -top-3 left-7 rounded-full bg-[var(--accent-primary)] px-3 py-1 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--on-accent)]">
                     Recomandat
                 </span>
             )}
@@ -39,7 +39,7 @@ const OfferCard: React.FC<{ o: Offer3Plus1; loading: boolean; onBuy: (o: Offer3P
                         className="h-6 rounded-[4px]"
                         style={
                             m < 3
-                                ? { background: '#3A86FF', boxShadow: '0 0 10px rgba(58,134,255,.45)' }
+                                ? { background: 'var(--accent-primary)', boxShadow: '0 0 10px rgba(198,255,61,.45)' }
                                 : { background: 'transparent', border: '1.5px dashed #39F5A0' }
                         }
                     />
@@ -76,7 +76,7 @@ const OfferCard: React.FC<{ o: Offer3Plus1; loading: boolean; onBuy: (o: Offer3P
                 <a
                     href={o.paymentLink}
                     rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-[var(--accent-secondary)]"
+                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-[var(--on-accent)] transition-colors hover:bg-[var(--accent-secondary)]"
                 >
                     <CreditCard size={16} /> Cumpără acum · {fmt(o.price)} {o.currency}
                 </a>
@@ -85,7 +85,7 @@ const OfferCard: React.FC<{ o: Offer3Plus1; loading: boolean; onBuy: (o: Offer3P
                     type="button"
                     onClick={() => onBuy(o)}
                     disabled={loading}
-                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-[var(--accent-secondary)] disabled:opacity-60"
+                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-[var(--on-accent)] transition-colors hover:bg-[var(--accent-secondary)] disabled:opacity-60"
                 >
                     {loading ? 'Se procesează…' : (<><CreditCard size={16} /> Cumpără acum</>)}
                 </button>
@@ -94,7 +94,7 @@ const OfferCard: React.FC<{ o: Offer3Plus1; loading: boolean; onBuy: (o: Offer3P
                     href={waLink(waText)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-[var(--accent-secondary)]"
+                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-[var(--on-accent)] transition-colors hover:bg-[var(--accent-secondary)]"
                 >
                     <MessageCircle size={16} /> Vreau pachetul
                 </a>
