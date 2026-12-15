@@ -18,7 +18,7 @@ export const BRAND = {
   email: "contact@neoboost.ro",
   trial: "Primă Sesiune Gratuită",
   googleMapsLink: "https://www.google.com/search?q=neoboost+oradea+recenzii",
-  color: "#3A86FF",
+  color: "#C6FF3D",
   socials: {
     instagram: "https://instagram.com/neoboost.oradea",
     facebook: "https://facebook.com/neoboost.oradea"
@@ -127,11 +127,11 @@ export const EMS_STEPS = [
 
 
 export const EMS_OBJECTIVES = [
-  { title: "Slăbire & Metabolism 🔥", level: 95, color: "#3A86FF", icon: <Flame size={16} /> },
-  { title: "Tonifiere Musculară 💪", level: 90, color: "#3A86FF", icon: <Target size={16} /> },
-  { title: "Sănătatea Coloanei 🦴", level: 85, color: "#3A86FF", icon: <Accessibility size={16} /> },
-  { title: "Performanță Atletică 🏃", level: 80, color: "#3A86FF", icon: <Zap size={16} /> },
-  { title: "Recuperare Medicală 🏥", level: 75, color: "#3A86FF", icon: <ShieldCheck size={16} /> }
+  { title: "Slăbire & Metabolism 🔥", level: 95, color: "#C6FF3D", icon: <Flame size={16} /> },
+  { title: "Tonifiere Musculară 💪", level: 90, color: "#C6FF3D", icon: <Target size={16} /> },
+  { title: "Sănătatea Coloanei 🦴", level: 85, color: "#C6FF3D", icon: <Accessibility size={16} /> },
+  { title: "Performanță Atletică 🏃", level: 80, color: "#C6FF3D", icon: <Zap size={16} /> },
+  { title: "Recuperare Medicală 🏥", level: 75, color: "#C6FF3D", icon: <ShieldCheck size={16} /> }
 ];
 
 export const EMS_PROTOCOL = {
@@ -549,28 +549,28 @@ export const EMS_SOLUTIONS = [
     title: "Slăbire & Metabolism",
     description: "Arde calorii la intensitate maximă și elimină țesutul adipos.",
     science: "Efectul Afterburn (EPOC) menține metabolismul ridicat până la 3 zile după antrenament, arzând grăsimile chiar și în repaus.",
-    icon: <Flame size={32} className="text-[#00F5FF]" />
+    icon: <Flame size={32} className="text-[#C6FF3D]" />
   },
   {
     id: "back-pain",
     title: "Adio Dureri de Spate",
     description: "Rezolvă problema de la rădăcină prin întărirea corsetului muscular.",
     science: "Impulsurile ajung la mușchii paravertebrali profunzi, imposibil de activat prin exerciții clasice, stabilizând coloana vertebrală.",
-    icon: <Accessibility size={32} className="text-[#00F5FF]" />
+    icon: <Accessibility size={32} className="text-[#C6FF3D]" />
   },
   {
     id: "toning",
     title: "Tonifiere & Celulită",
     description: "Redă fermitatea pielii și sculptează formele corpului.",
     science: "Stimularea electrică îmbunătățește circulația limfatică și fluxul sanguin, reducând aspectul de coajă de portocală.",
-    icon: <Target size={32} className="text-[#00F5FF]" />
+    icon: <Target size={32} className="text-[#C6FF3D]" />
   },
   {
     id: "performance",
     title: "Forță & Explozivitate",
     description: "Atinge-ți potențialul genetic maxim în timp record.",
     science: "EMS recrutează fibrele musculare rapide (Type II) de la prima contracție, crescând forța pură fără a uza articulațiile.",
-    icon: <Zap size={32} className="text-[#00F5FF]" />
+    icon: <Zap size={32} className="text-[#C6FF3D]" />
   }
 ];
 
@@ -580,7 +580,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: "Slăbire Localizată",
     quote: "A fost foarte fain, am slăbit din zona abdomenului. Antrenamentele scurte și eficiente. Antrenorii foarte implicați și atenți.",
     rating: 5,
-    imageUrl: "https://ui-avatars.com/api/?name=Patricia+Lata&background=3A86FF&color=fff&size=128",
+    imageUrl: "https://ui-avatars.com/api/?name=Patricia+Lata&background=C6FF3D&color=0A0A0A&size=128",
     link: "https://www.google.com/search?q=neoboost+oradea+recenzii",
     level: "Level 12",
     achievement: "Waistline Warrior"
@@ -590,7 +590,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: "Transformare (-18kg)",
     quote: "Echipa super serioasă și punctuală, locația super curată. În 3 luni am ajuns de la 139 kg la 120.5! Recomand cu încredere, odată încercat provoacă dependență.",
     rating: 5,
-    imageUrl: "https://ui-avatars.com/api/?name=Mustafa+Dalkilic&background=3A86FF&color=fff&size=128",
+    imageUrl: "https://ui-avatars.com/api/?name=Mustafa+Dalkilic&background=C6FF3D&color=0A0A0A&size=128",
     link: "https://www.google.com/search?q=neoboost+oradea+recenzii",
     level: "Elite Member",
     achievement: "Transformare Totală (-18kg)"
@@ -600,7 +600,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: "Rezultate (-15kg)",
     quote: "Recomand cu încredere acest centru. Pe mine m-a ajutat să slăbesc 15 kg în 7 luni. Personalul este dedicat și implicat în atingerea obiectivelor tale.",
     rating: 5,
-    imageUrl: "https://ui-avatars.com/api/?name=Maria+Marc&background=3A86FF&color=fff&size=128",
+    imageUrl: "https://ui-avatars.com/api/?name=Maria+Marc&background=C6FF3D&color=0A0A0A&size=128",
     link: "https://www.google.com/search?q=neoboost+oradea+recenzii",
     level: "Level 20",
     achievement: "Fat Loss Champion (-15kg)"
@@ -610,7 +610,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: "Profesionalism",
     quote: "Personal profesionist, cu atitudine de mentor. Antrenorii nu sunt simple prezențe care doar „asistă”, ci se implică activ în corectarea posturii.",
     rating: 5,
-    imageUrl: "https://ui-avatars.com/api/?name=Denisa+Bara&background=3A86FF&color=fff&size=128",
+    imageUrl: "https://ui-avatars.com/api/?name=Denisa+Bara&background=C6FF3D&color=0A0A0A&size=128",
     link: "https://www.google.com/search?q=neoboost+oradea+recenzii",
     level: "Level 8",
     achievement: "Posture Perfect"
@@ -620,7 +620,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: "Client Fidel",
     quote: "Vin la acest studio de 4 luni și nu am regretat o zi. Pe lângă antrenorii foarte prietenoși și serioși, programul este exact ce aveam nevoie.",
     rating: 5,
-    imageUrl: "https://ui-avatars.com/api/?name=Chirodea+Mihai&background=3A86FF&color=fff&size=128",
+    imageUrl: "https://ui-avatars.com/api/?name=Chirodea+Mihai&background=C6FF3D&color=0A0A0A&size=128",
     link: "https://www.google.com/search?q=neoboost+oradea+recenzii",
     level: "Level 15",
     achievement: "Consistent Player (4 Months)"
@@ -630,7 +630,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: "Experiență Premium",
     quote: "Îmi place să vin la Neo, sunt mulțumită de condițiile pe care le oferă. Îmi plac echipamentele, antrenamentele EMS, echipa și tot centrul în sine.",
     rating: 5,
-    imageUrl: "https://ui-avatars.com/api/?name=Boglarka+Kiraly&background=3A86FF&color=fff&size=128",
+    imageUrl: "https://ui-avatars.com/api/?name=Boglarka+Kiraly&background=C6FF3D&color=0A0A0A&size=128",
     link: "https://www.google.com/search?q=neoboost+oradea+recenzii",
     level: "Level 5",
     achievement: "Premium Explorer"
@@ -668,7 +668,7 @@ export const MIXED_REVIEWS: Testimonial[] = [
     role: "Transformare (-18kg)",
     quote: "Echipa super serioasă și punctuală. În 3 luni am ajuns de la 139 kg la 120.5! Recomand cu încredere.",
     rating: 5,
-    imageUrl: "https://ui-avatars.com/api/?name=Mustafa+Dalkilic&background=3A86FF&color=fff&size=128",
+    imageUrl: "https://ui-avatars.com/api/?name=Mustafa+Dalkilic&background=C6FF3D&color=0A0A0A&size=128",
     link: "https://www.google.com/search?q=neoboost+oradea+recenzii",
     level: "Elite Member",
     achievement: "Transformare Totală (-18kg)",
@@ -681,7 +681,7 @@ export const MIXED_REVIEWS: Testimonial[] = [
     role: "Rezultate (-15kg)",
     quote: "Recomand cu încredere. M-a ajutat să slăbesc 15 kg în 7 luni. Personal dedicat.",
     rating: 5,
-    imageUrl: "https://ui-avatars.com/api/?name=Maria+Marc&background=3A86FF&color=fff&size=128",
+    imageUrl: "https://ui-avatars.com/api/?name=Maria+Marc&background=C6FF3D&color=0A0A0A&size=128",
     link: "https://www.google.com/search?q=neoboost+oradea+recenzii",
     level: "Level 20",
     achievement: "Fat Loss Champion (-15kg)",
@@ -728,7 +728,7 @@ export const MIXED_REVIEWS: Testimonial[] = [
     role: "Slăbire Localizată",
     quote: "A fost foarte fain, am slăbit din zona abdomenului. Antrenamentele scurte și eficiente.",
     rating: 5,
-    imageUrl: "https://ui-avatars.com/api/?name=Patricia+Lata&background=3A86FF&color=fff&size=128",
+    imageUrl: "https://ui-avatars.com/api/?name=Patricia+Lata&background=C6FF3D&color=0A0A0A&size=128",
     link: "https://www.google.com/search?q=neoboost+oradea+recenzii",
     type: 'text'
   }
@@ -1608,5 +1608,5 @@ export const TEAM = [
     { id: 'rares-silvasan', name: 'Rareș Silvășan', role: 'EMS Trainer', signatureSkill: 'Precision Mechanics', image: '/rares_silvasan_new.webp', quote: "Succesul vine din implicare, răbdare și motivație constantă. Împreună transformăm obiectivele în realitate.", description: "Sunt un antrenor dedicat, pasionat de sport și de progresul fiecărui client. Deși am început recent pregătirea specifică pentru culturism, am o experiență solidă în fitness și EMS, fiind activ implicat în tot ce înseamnă viața acestui studio. Mă remarc prin răbdare – îți voi explica fiecare exercițiu până îl stăpânești perfect – și prin adaptabilitate. Indiferent de nivelul tău, sunt aici să te motivez, să îți ofer un exemplu personal și să te inspir să îți depășești limitele. Îmi place să văd evoluția clienților mei și mă implic activ în susținerea lor, pas cu pas.", socials: { instagram: 'https://www.instagram.com/silvasan_rares?igsh=MWU0YjFicTA0ajBhcg==' }, type: 'trainer' },
     { id: 'alex-cret', name: 'Alex Creț', role: 'Level 4 PT', signatureSkill: 'Calisthenics Specialist', image: '/alex_cret.webp', quote: "Corpul tău este cel mai bun echipament. Pentru mine, NeoBoost este o familie unde ne ridicăm unii pe alții.", description: "Cred cu tărie că propriul corp este cel mai bun 'aparat' pe care îl deținem. Ca specialist în Calisthenics, am învățat că forța adevărată vine din control și echilibru. La NeoBoost, combin această filozofie cu tehnologia EMS pentru a te ajuta să te miști mai bine și fără dureri. Fie vorba de recuperare sau de performanță, sunt aici să mă asigur că fiecare antrenament este sigur și eficient. Pentru mine, nu ești doar un client, ești un coechipier.", socials: { instagram: 'https://www.instagram.com/alexcretr?igsh=MXgxZ3QzbDFzeGp0NA==' }, type: 'trainer' },
     { id: 'ionut-maris', name: 'Ionuț Mariș Hinsu', role: 'Level 4 PT', signatureSkill: 'Transformation Expert', image: '/ionut_maris.webp', storyImage: '/ionut_story_client.webp', quote: "Am slăbit 12kg la NeoBoost și mi-am schimbat viața. Sunt antrenorul care a fost în locul tău știe exact cum să te susțină.", description: "Povestea mea aici a început simplu: ca client. Eram lipsit de energie și nemulțumit de forma mea. Am reușit să slăbesc 12 kg și acea transformare mi-a schimbat complet perspectiva, motivându-mă să devin antrenor. Știu exact cum e să îți fie greu la început, știu cum e să vrei să renunți. De aceea, sunt aici să te susțin nu doar cu exerciții, ci și cu înțelegere. Dacă eu am reușit, te asigur că și tu poți.", socials: { instagram: 'https://www.instagram.com/maris_hinsu_ionut?igsh=MWxjd3EwODV2dXptMw==' }, type: 'trainer' },
-    { id: 'raluca-zaro', name: 'Raluca Zaro', role: 'Marketing Director', signatureSkill: 'Community Architect', image: '/raluca_zaro.webp', quote: "Branding autentic, bazat pe realitate, nu pe idealizări. Aici construim o cultură, nu doar o imagine.", description: "Misiunea mea la NeoBoost este să traduc tehnologia într-o limbă pe care o înțelegem cu toții: emoția. Cu un background în Psihologie, încerc să construiesc o comunitate reală, nu doar o imagine frumoasă pe Instagram. Vreau ca fiecare persoană care ne trece pragul sau ne vede online să simtă valorile noastre: căldura, onestitatea și dorința de a ajuta. Aici nu e vorba despre aparate, ci despre oamenii care le folosesc și poveștile lor.", socials: { instagram: 'https://www.instagram.com/raluca_zaro?igsh=MXVqM2p3ZnY0ajN1YQ==' }, type: 'marketing' },
+    { id: 'raluca-zaro', name: 'Raluca Zaro', role: 'Marketing Director', signatureSkill: 'Community Architect', image: '/raluca_zaro.webp', quote: "Branding autentic, bazat pe realitate, nu pe idealizări. Aici construim o cultură, nu doar o imagine.", description: "Misiunea mea la NeoBoost este să traduc tehnologia într-o limbă pe care o înțelegem cu toții: emoția. Cu un background în Psihologie, încerc să construiesc o comunitate reală, nu doar o imagine frumoasă pe Instagram. Vreau ca fiecare persoană care ne trece pragul sau ne vede online să simtă valorile noastre: căldura, onestitatea și dorința de a ajuta. Aici nu e vorba despre aparate, ci despre oamenii care le folosesc și poveștile lor.", socials: { instagram: 'https://www.instagram.com/raluca_zaro?igsh=MXVqM2p3ZnY0ajN1YQ==' }, type: 'trainer' },
 ];
