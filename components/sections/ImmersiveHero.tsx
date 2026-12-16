@@ -72,7 +72,7 @@ const ElectricCanvas3D = () => {
                 const screenY = centerY + p.y * scale;
                 const size = Math.max(0.5, scale * 1.8);
                 const alpha = Math.max(0, 1 - p.z / DEPTH);
-                const color = p.isBlue ? '#FF6A2B' : '#FFAE52';
+                const color = p.isBlue ? '#C6FF3D' : '#D4FF66';
                 const fillColor = color + toHex2(alpha);
 
                 ctx.beginPath();
