@@ -5,27 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '../../lib/supabase';
 import { Button } from './Button';
 
-// Lightning spark that bursts on click
-const NavSpark: React.FC<{ x: number; y: number; onDone: () => void }> = ({ x, y, onDone }) => {
-    useEffect(() => { const t = setTimeout(onDone, 600); return () => clearTimeout(t); }, [onDone]);
-    return (
-        <div className="fixed pointer-events-none z-[200]" style={{ left: x - 20, top: y - 20 }}>
-            {Array.from({ length: 5 }).map((_, i) => {
-                const angle = (i * 72) * (Math.PI / 180);
-                return (
-                    <motion.div key={i}
-                        className="absolute w-1 h-1 rounded-full"
-                        style={{ left: 20, top: 20, background: i % 2 ? '#3B82F6' : '#FBBF24', boxShadow: i % 2 ? '0 0 4px #3B82F6' : '0 0 4px #FBBF24' }}
-                        initial={{ x: 0, y: 0, opacity: 1 }}
-                        animate={{ x: Math.cos(angle) * 16, y: Math.sin(angle) * 16, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: 'easeOut' }}
-                    />
-                );
-            })}
-        </div>
-    );
-};
-
 // --- Navbar Component ---
 export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, isLight, setIsLight }: { isMuted: boolean; setIsMuted: (m: boolean) => void; user: any; onOpenAuth: () => void; onOpenBooking: () => void; isLight: boolean; setIsLight: (l: boolean) => void }) => {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -61,9 +40,9 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
 
     return (
         <>
-            <div className={`fixed top-0 left-0 w-full h-32 bg-gradient-to-b pointer-events-none z-[99] transition-all duration-700 ${isLight ? 'from-white via-white/95' : 'from-[#0B0F1A] via-[#0B0F1A]/95'} to-transparent ${isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`} />
+            <div className={`fixed top-0 left-0 w-full h-32 bg-gradient-to-b pointer-events-none z-[99] transition-all duration-700 ${isLight ? 'from-white via-white/95' : 'from-[#0A0A0A] via-[#0A0A0A]/95'} to-transparent ${isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`} />
 
-            {/* FLOATING GLASS NAVBAR CONTAINER - Centered & Detached */}
+            {/* Bara de navigare: fundal plin, fără sticlă, fără umbră de glow */}
             <div className={`fixed top-0 left-0 w-full z-[100] flex justify-center transition-all duration-700 ease-out pointer-events-none 
                 ${isScrolled ? 'py-4 md:py-6' : 'py-6 md:py-10'}`}>
 
@@ -71,8 +50,8 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                     pointer-events-auto flex items-center justify-between
                     transition-all duration-700 ease-out
                     ${isScrolled
-                        ? `w-[90%] md:w-[75%] max-w-5xl h-[60px] md:h-16 rounded-full backdrop-blur-2xl shadow-premium ${isLight ? 'bg-white/70 border border-white/60' : 'bg-slate-900/70 border border-white/10'}`
-                        : `w-[92%] md:w-[85%] max-w-6xl h-20 rounded-2xl backdrop-blur-xl shadow-sm ${isLight ? 'bg-white/40 border border-white/30' : 'bg-slate-900/40 border border-white/10'}`
+                        ? `w-[90%] md:w-[75%] max-w-5xl h-[60px] md:h-16 rounded-xl ${isLight ? 'bg-white border border-gray-200' : 'bg-[#161616] border border-white/10'}`
+                        : `w-[92%] md:w-[85%] max-w-6xl h-20 rounded-xl ${isLight ? 'bg-white border border-gray-200' : 'bg-[#161616] border border-white/10'}`
                     }
                     px-5 md:px-8
                 `}>
@@ -80,12 +59,10 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                     {/* Logo */}
                     <Link to="/" className="flex items-center gap-2 group shrink-0" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         <div className={`relative transition-all duration-500 ${isScrolled ? 'w-8 h-8 md:w-9 md:h-9' : 'w-10 h-10 md:w-11 md:h-11'}`}>
-                            {/* Logo Glow */}
-                            <div className="absolute inset-0 bg-blue-500 rounded-full blur-lg opacity-20 group-hover:opacity-40 transition-opacity"></div>
                             <img src="/logo_white.webp" alt="NeoBoost Logo" className={`w-full h-full object-contain relative z-10 drop-shadow-sm transition-transform duration-500 group-hover:rotate-6 scale-95 ${isLight ? 'invert' : ''}`} />
                         </div>
                         <span className={`font-display font-black tracking-widest transition-all duration-500 origin-left ${isLight ? 'text-gray-900' : 'text-white'} ${isScrolled ? 'text-sm md:text-lg scale-95' : 'text-base md:text-xl scale-100'}`}>
-                            NEO<span className="text-blue-500">BOOST</span>
+                            NEO<span className="text-[var(--accent-primary)]">BOOST</span>
                         </span>
                     </Link>
 
@@ -145,12 +122,12 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                         {user ? (
                             <div className="flex items-center gap-2 p-1 pr-2 rounded-full bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all">
                                 <Link to="/profile" className="flex items-center gap-2 group">
-                                    <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-purple-600 p-[2px]">
+                                    <div className="w-8 h-8 rounded-full bg-[#3F5A00] p-[2px]">
                                         <div className="w-full h-full rounded-full bg-white flex items-center justify-center text-[10px] font-black text-gray-900 group-hover:bg-gray-50 transition-colors">
                                             RP
                                         </div>
                                     </div>
-                                    <span className="text-xs font-bold text-gray-700 group-hover:text-blue-600 transition-colors pr-1">Rareș</span>
+                                    <span className="text-xs font-bold text-gray-700 group-hover:text-[#3F5A00] transition-colors pr-1">Rareș</span>
                                 </Link>
                                 <div className="w-px h-4 bg-gray-200"></div>
                                 <button
@@ -162,7 +139,7 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                                 </button>
                             </div>
                         ) : (
-                            <Button variant="ghost" size="sm" onClick={onOpenAuth} className="rounded-full !px-5 text-gray-600 hover:text-blue-600 hover:bg-blue-50">
+                            <Button variant="ghost" size="sm" onClick={onOpenAuth} className="rounded-full !px-5 text-gray-600 hover:text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/10">
                                 <UserCheck size={16} className="mr-2" /> Cont
                             </Button>
                         )}
@@ -170,7 +147,7 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                         <motion.div className="relative" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                             <a
                                 href="tel:+40769124019"
-                                className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-50 text-blue-600 border border-blue-100 shadow-sm hover:bg-blue-100 hover:shadow-md transition-all"
+                                className="w-10 h-10 flex items-center justify-center rounded-full bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] border border-[var(--accent-primary)]/25 hover:bg-[var(--accent-primary)]/20 transition-all"
                                 title="Sună-ne Acum"
                             >
                                 <Phone size={20} className="fill-current" />
@@ -178,19 +155,13 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                         </motion.div>
 
                         <motion.div className="relative" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-                            {/* CTA glow ring */}
-                            <motion.div
-                                className="absolute -inset-1 rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-600 opacity-0 blur-sm"
-                                whileHover={{ opacity: 0.4 }}
-                                transition={{ duration: 0.3 }}
-                            />
                             <Button
                                 variant="primary"
                                 size="sm"
                                 onClick={onOpenBooking}
-                                className={`relative rounded-full shadow-lg shadow-blue-500/20 transition-all whitespace-nowrap ${isScrolled ? '!px-6 !py-2.5' : '!px-8 !py-3'}`}
+                                className={`relative rounded-full transition-all whitespace-nowrap ${isScrolled ? '!px-6 !py-2.5' : '!px-8 !py-3'}`}
                             >
-                                <span className="mr-1.5">⚡</span> Programează-te
+                                Programează-te
                             </Button>
                         </motion.div>
                     </div>
@@ -206,13 +177,13 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                         <button
                             onClick={() => setIsMuted(!isMuted)}
                             aria-label={isMuted ? "Activează sunetul ambient" : "Dezactivează sunetul ambient"}
-                            className={`w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-full transition-all duration-300 ${!isMuted ? 'text-blue-500 bg-blue-50' : isLight ? 'text-gray-600 bg-white/50 hover:bg-gray-100' : 'text-gray-300 bg-white/10 hover:bg-white/20'}`}
+                            className={`w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-full transition-all duration-300 ${!isMuted ? 'text-[var(--accent-primary)] bg-[var(--accent-primary)]/10' : isLight ? 'text-gray-600 bg-white/50 hover:bg-gray-100' : 'text-gray-300 bg-white/10 hover:bg-white/20'}`}
                         >
                             {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
                         </button>
                         <button
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
-                            className={`w-10 h-10 md:w-11 md:h-11 flex items-center justify-center rounded-full shadow-md active:scale-95 transition-all ${isLight ? 'bg-white text-gray-900 border border-gray-100' : 'bg-slate-800 text-white border border-white/10'}`}
+                            className={`w-10 h-10 md:w-11 md:h-11 flex items-center justify-center rounded-full active:scale-95 transition-all ${isLight ? 'bg-white text-gray-900 border border-gray-200' : 'bg-[#1F1F1F] text-white border border-white/10'}`}
                         >
                             {isMenuOpen ? <CloseIcon size={20} /> : <Menu size={20} />}
                         </button>
@@ -220,12 +191,9 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                 </nav>
             </div>
 
-            <div className={`fixed inset-0 z-[90] backdrop-blur-2xl transition-all duration-300 ease-in-out flex flex-col pt-32 px-6 pb-12
-                ${isLight ? 'bg-white/80' : 'bg-[#0B0F1A]/90'}
+            <div className={`fixed inset-0 z-[90] transition-all duration-300 ease-in-out flex flex-col pt-32 px-6 pb-12
+                ${isLight ? 'bg-white' : 'bg-[#0A0A0A]'}
                 ${isMenuOpen ? 'opacity-100 pointer-events-auto scale-100' : 'opacity-0 pointer-events-none scale-95'}`}>
-
-                <div className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-[60px] pointer-events-none ${isLight ? 'bg-blue-400/20' : 'bg-blue-500/10'}`} />
-                <div className={`absolute bottom-0 left-0 w-64 h-64 rounded-full blur-[60px] pointer-events-none ${isLight ? 'bg-purple-400/20' : 'bg-indigo-500/10'}`} />
 
                 <div className="flex flex-col gap-2 relative z-10 w-full max-w-lg mx-auto">
                     {navItems.map((item, idx) => (
@@ -249,32 +217,33 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                                             }
                                         }, 300);
                                     }}
-                                    className={`w-full group flex items-center justify-between p-4 rounded-2xl border border-transparent transition-all duration-300 ${isLight ? 'hover:bg-white hover:shadow-lg hover:shadow-blue-500/5 hover:border-blue-100' : 'hover:bg-white/5 hover:border-white/10'}`}
+                                    className={`w-full group flex items-center justify-between p-4 rounded-xl border border-transparent transition-all duration-300 ${isLight ? 'hover:bg-gray-50 hover:border-gray-200' : 'hover:bg-white/5 hover:border-white/10'}`}
                                 >
                                     <span className="flex items-center gap-4">
-                                        <span className={`w-8 h-8 rounded-full font-mono text-xs flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors ${isLight ? 'bg-gray-100 text-gray-400' : 'bg-white/10 text-gray-400'}`}>
-                                            ⚡
+                                        {/* numărul de ordine în loc de fulger */}
+                                        <span className={`w-8 h-8 rounded-full text-xs flex items-center justify-center group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--on-accent)] transition-colors ${isLight ? 'bg-gray-100 text-gray-400' : 'bg-white/10 text-gray-400'}`}>
+                                            {String(idx + 1).padStart(2, '0')}
                                         </span>
                                         <span className={`text-xl font-bold group-hover:translate-x-1 transition-all ${isLight ? 'text-gray-800 group-hover:text-gray-900' : 'text-gray-100 group-hover:text-white'}`}>{item.label}</span>
                                     </span>
-                                    <span className="w-8 h-8 rounded-full flex items-center justify-center text-gray-300 group-hover:text-yellow-500 group-hover:bg-yellow-50 transition-all opacity-0 group-hover:opacity-100 transform translate-x-[-10px] group-hover:translate-x-0">
-                                        ⚡
+                                    <span aria-hidden="true" className="w-8 h-8 rounded-full flex items-center justify-center text-gray-300 group-hover:text-[var(--accent-primary)] transition-all opacity-0 group-hover:opacity-100 transform translate-x-[-10px] group-hover:translate-x-0">
+                                        →
                                     </span>
                                 </button>
                             ) : (
                                 <Link
                                     to={item.path!}
                                     onClick={() => setIsMenuOpen(false)}
-                                    className={`group flex items-center justify-between p-4 rounded-2xl border border-transparent transition-all duration-300 ${isLight ? 'hover:bg-white hover:shadow-lg hover:shadow-blue-500/5 hover:border-blue-100' : 'hover:bg-white/5 hover:border-white/10'}`}
+                                    className={`group flex items-center justify-between p-4 rounded-xl border border-transparent transition-all duration-300 ${isLight ? 'hover:bg-gray-50 hover:border-gray-200' : 'hover:bg-white/5 hover:border-white/10'}`}
                                 >
                                     <span className="flex items-center gap-4">
-                                        <span className={`w-8 h-8 rounded-full font-mono text-xs flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors ${isLight ? 'bg-gray-100 text-gray-400' : 'bg-white/10 text-gray-400'}`}>
-                                            ⚡
+                                        <span className={`w-8 h-8 rounded-full text-xs flex items-center justify-center group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--on-accent)] transition-colors ${isLight ? 'bg-gray-100 text-gray-400' : 'bg-white/10 text-gray-400'}`}>
+                                            {String(idx + 1).padStart(2, '0')}
                                         </span>
                                         <span className={`text-xl font-bold group-hover:translate-x-1 transition-all ${isLight ? 'text-gray-800 group-hover:text-gray-900' : 'text-gray-100 group-hover:text-white'}`}>{item.label}</span>
                                     </span>
-                                    <span className="w-8 h-8 rounded-full flex items-center justify-center text-gray-300 group-hover:text-yellow-500 group-hover:bg-yellow-50 transition-all opacity-0 group-hover:opacity-100 transform translate-x-[-10px] group-hover:translate-x-0">
-                                        ⚡
+                                    <span aria-hidden="true" className="w-8 h-8 rounded-full flex items-center justify-center text-gray-300 group-hover:text-[var(--accent-primary)] transition-all opacity-0 group-hover:opacity-100 transform translate-x-[-10px] group-hover:translate-x-0">
+                                        →
                                     </span>
                                 </Link>
                             )}
@@ -283,11 +252,11 @@ export const Navbar = ({ isMuted, setIsMuted, user, onOpenAuth, onOpenBooking, i
                 </div>
 
                 <div className="mt-auto w-full max-w-lg mx-auto flex flex-col gap-4 relative z-10">
-                    <Button variant="primary" size="lg" className="w-full !rounded-2xl !py-5 text-lg shadow-xl shadow-blue-600/20" onClick={() => { setIsMenuOpen(false); onOpenBooking(); }}>
+                    <Button variant="primary" size="lg" className="w-full !rounded-xl !py-5 text-lg" onClick={() => { setIsMenuOpen(false); onOpenBooking(); }}>
                         Rezervă Acum
                     </Button>
                     <div className="flex gap-4">
-                        <Button variant="outline" className="w-full !rounded-2xl border-gray-200 bg-white/50" onClick={onOpenAuth}>
+                        <Button variant="outline" className="w-full !rounded-xl border-gray-200 bg-white/50" onClick={onOpenAuth}>
                             <UserCheck size={18} className="mr-2" /> Cont
                         </Button>
                     </div>

@@ -1,11 +1,10 @@
 /**
- * Hero cinematic de 15 secunde: tipografie kinetică, forme care se transformă,
- * lume 3D în spate. Rulează singură în buclă, ca design viu al paginii, nu ca video:
+ * Hero cinematic de 15 secunde: tipografie kinetică și forme care se transformă.
+ * Rulează singură în buclă, ca design viu al paginii, nu ca video:
  * fără player, fără timecode. Totul e calculat din același ceas.
  *
- * Lumea 3D (three.js) nu mai face parte din bundle-ul inițial: se importă dinamic după
- * primul paint, când browserul e liber, și doar dacă dispozitivul o duce (vezi capability.ts).
- * Până atunci, și pe dispozitivele slabe, în spate stă un fundal static din CSS.
+ * Lumea 3D veche (three.js, CinematicWorld.tsx) nu se mai încarcă deloc: lui Rareș nu i-a plăcut.
+ * Fișierul ei a rămas în repo, nefolosit. În spate stă fundalul static din CSS (.nb-world-fallback).
  */
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -14,7 +13,7 @@ import {
     easeOutExpo, easeInOut, easeInCubic, easeOutBack,
 } from './timeline';
 import { morph, toPoints, toClip, type ShapeName } from './shapes';
-import { canRun3D, whenIdle } from './capability';
+import { whenIdle } from './capability';
 
 export function useClock() {
     const [, set] = useState(0);
@@ -90,10 +89,10 @@ const Mono: React.FC<{ text: string; t: number; start: number; end: number; clas
     // citire de aparat: cip cu LED verde, textul se „tastează”
     return (
         <div
-            className={`nb-mono inline-flex items-center gap-3 rounded-full border border-white/10 bg-[#0B0F1C]/70 px-4 py-2 text-[13px] uppercase tracking-[0.2em] text-[var(--text-secondary)] ${className}`}
+            className={`nb-mono inline-flex items-center gap-3 rounded-full border border-white/10 bg-[#161616]/70 px-4 py-2 text-[13px] uppercase tracking-[0.2em] text-[var(--text-secondary)] ${className}`}
             style={{ opacity: 1 - seg(t, end, end + 0.4) }}
         >
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#39F5A0] shadow-[0_0_10px_#39F5A0]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-primary)]" />
             <span>
                 {text.slice(0, n)}
                 <span className="text-[var(--accent-primary)]" style={{ opacity: n < text.length ? 1 : 0 }}>▌</span>
@@ -103,10 +102,8 @@ const Mono: React.FC<{ text: string; t: number; start: number; end: number; clas
 };
 
 const display = 'nb-display font-bold uppercase leading-[0.86] tracking-[-0.045em]';
-/** Cifrele mari primesc o „extrudare” 3D: straturi albastre în spate, ca un relief. */
-const extrude: React.CSSProperties = {
-    textShadow: '0 1px 0 #C9DAFF, 0 2px 0 #8FB4FF, 0 4px 0 #3A86FF, 0 6px 0 #2A6AD6, 0 8px 0 #1C4FA8, 0 10px 0 #12306B, 0 26px 50px rgba(58,134,255,0.38)',
-};
+/** Cifrele mari erau „extrudate” cu straturi de umbră colorată. Acum sunt pline, fără relief. */
+const extrude: React.CSSProperties = {};
 const perspective: React.CSSProperties = { perspective: '1100px' };
 
 const SceneOne: React.FC<{ t: number }> = ({ t }) => (
@@ -199,10 +196,10 @@ const SceneFour: React.FC<{ t: number; photo: string }> = ({ t, photo }) => {
             >
                 <div className="absolute inset-0 overflow-hidden" style={{ clipPath: toClip(pts) }}>
                     <img src={photo} alt="" decoding="async" className="h-full w-full object-cover" style={{ transform: `scale(${kb})` }} />
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#06070B]/50 via-transparent to-[#3A86FF]/15" />
+                    <div className="absolute inset-0 bg-gradient-to-tr from-[#0A0A0A]/50 via-transparent to-transparent" />
                 </div>
                 <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <polygon points={toPoints(pts, 50, 50, 50, 50)} fill="none" stroke="#3A86FF" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 2 }} />
+                    <polygon points={toPoints(pts, 50, 50, 50, 50)} fill="none" vectorEffect="non-scaling-stroke" style={{ stroke: 'var(--accent-primary)', strokeWidth: 2 }} />
                 </svg>
             </div>
         </div>
@@ -219,14 +216,14 @@ const SceneFive: React.FC<{ t: number; onCta: () => void }> = ({ t, onCta }) => 
                 <div className={`${display} text-[clamp(36px,5.2vw,80px)] tracking-[-0.02em] text-[var(--text-primary)]`}>
                     <Letters text="Prima ședință e" t={t} start={12.1} end={99} stagger={0.025} out="none" />
                 </div>
-                <div className={`${display} mt-1 text-[clamp(72px,15vw,230px)] text-[var(--accent-primary)]`} style={{ textShadow: '0 0 60px rgba(58,134,255,0.45)' }}>
+                <div className={`${display} mt-1 text-[clamp(72px,15vw,230px)] text-[var(--accent-primary)]`}>
                     <Letters text="gratuită" t={t} start={12.4} end={99} stagger={0.06} dur={0.85} inn="slam" out="none" />
                 </div>
                 <button
                     type="button"
                     onClick={onCta}
                     tabIndex={t > 13 ? 0 : -1}
-                    className="pointer-events-auto mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--accent-primary)] px-8 py-4 nb-display text-[16px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_0_40px_rgba(58,134,255,0.55)] transition-colors hover:bg-[var(--accent-secondary)]"
+                    className="pointer-events-auto mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--accent-primary)] px-8 py-4 nb-display text-[16px] font-bold uppercase tracking-[0.06em] text-[var(--on-accent)] transition-colors hover:bg-[var(--accent-secondary)]"
                     style={{ transform: `scale(${btn})`, opacity: clamp(btn) }}
                 >
                     Rezervă ședința gratuită <span aria-hidden="true">→</span>
@@ -252,8 +249,8 @@ const Cuts: React.FC<{ t: number }> = ({ t }) => {
     const rot = p * Math.PI * 0.6;
     return (
         <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice" style={{ opacity: Math.sin(Math.PI * p) }}>
-            <polygon points={toPoints(pts, 0, 0, s, s, rot)} fill="none" stroke="#3A86FF" strokeWidth={lerp(0.6, 3, p)} />
-            <polygon points={toPoints(pts, 0, 0, s * 0.82, s * 0.82, -rot)} fill="none" stroke="#BFD4FF" strokeWidth={lerp(0.3, 1.2, p)} opacity="0.6" />
+            <polygon points={toPoints(pts, 0, 0, s, s, rot)} fill="none" strokeWidth={lerp(0.6, 3, p)} style={{ stroke: 'var(--accent-primary)' }} />
+            <polygon points={toPoints(pts, 0, 0, s * 0.82, s * 0.82, -rot)} fill="none" stroke="#FAFAFA" strokeWidth={lerp(0.3, 1.2, p)} opacity="0.6" />
         </svg>
     );
 };
@@ -269,7 +266,7 @@ const ScrollCue: React.FC = () => {
         >
             <span className="nb-mono text-[12px] uppercase tracking-[0.3em] text-[var(--text-secondary)]">Scroll</span>
             <span className="relative h-12 w-px overflow-hidden bg-white/15">
-                <span className="nb-scroll-dot absolute left-0 top-0 h-4 w-px bg-[var(--accent-primary)] shadow-[0_0_8px_#3A86FF]" />
+                <span className="nb-scroll-dot absolute left-0 top-0 h-4 w-px bg-[var(--accent-primary)]" />
             </span>
         </div>
     );
@@ -300,49 +297,25 @@ const Overlay: React.FC<{ onCta: () => void; photo: string }> = ({ onCta, photo 
 };
 
 /**
- * Fundalul static al home-ului: gradient + grilă în perspectivă, doar CSS (.nb-world-fallback).
- * Se vede din prima clipă. Când lumea 3D e gata, canvasul ei intră cu fade deasupra.
- * Pe dispozitive slabe și la prefers-reduced-motion rămâne singurul fundal.
+ * Fundalul static al home-ului, doar CSS (.nb-world-fallback). E singurul fundal de când
+ * lumea 3D nu se mai încarcă.
  */
 const WorldBackdrop: React.FC = () => {
     if (typeof document === 'undefined') return null;
-    // Portal în body, ca la canvas: un părinte cu transform ar strica position: fixed.
+    // Portal în body: un părinte cu transform ar strica position: fixed.
     return createPortal(<div className="nb-world-fallback" aria-hidden="true" />, document.body);
 };
 
 export const CinematicHero: React.FC<{ onOpenBooking?: () => void; photo?: string }> = ({ onOpenBooking, photo = '/hero-ems.webp' }) => {
-    const [World, setWorld] = useState<React.ComponentType | null>(null);
     useEffect(() => startClock(), []);
     useEffect(() => {
-        let alive = true;
-        const cancels: (() => void)[] = [];
         // Poza din scena 4 apare abia în secunda 9: o cerem din timp, dar după primul paint.
-        cancels.push(
-            whenIdle(() => {
-                const img = new Image();
-                img.decoding = 'async';
-                img.src = photo;
-            }, 4000)
-        );
-        // Lumea 3D: după load, când browserul e liber, și doar dacă dispozitivul o duce.
-        if (canRun3D()) {
-            cancels.push(
-                whenIdle(() => {
-                    import('./CinematicWorld')
-                        .then((m) => {
-                            if (alive) setWorld(() => m.CinematicWorld);
-                        })
-                        .catch((err) => {
-                            // Fără 3D rămâne fundalul static, tipografia merge oricum.
-                            console.warn('NeoBoost 3D world disabled:', err);
-                        });
-                })
-            );
-        }
-        return () => {
-            alive = false;
-            cancels.forEach((cancel) => cancel());
-        };
+        const cancel = whenIdle(() => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = photo;
+        }, 4000);
+        return () => cancel();
     }, [photo]);
     const onCta = () => {
         if (onOpenBooking) onOpenBooking();
@@ -351,7 +324,6 @@ export const CinematicHero: React.FC<{ onOpenBooking?: () => void; photo?: strin
     return (
         <>
             <WorldBackdrop />
-            {World ? <World /> : null}
             <section className="nb-hero relative z-10 h-[100svh] min-h-[620px]" aria-label="NeoBoost EMS Oradea">
                 <h1 className="sr-only">NeoBoost: antrenament EMS de 30 de minute în Oradea. Prima ședință e gratuită.</h1>
                 <p className="sr-only">
@@ -363,7 +335,7 @@ export const CinematicHero: React.FC<{ onOpenBooking?: () => void; photo?: strin
                     className="pointer-events-none absolute inset-0"
                     style={{
                         background:
-                            'radial-gradient(ellipse 75% 65% at 50% 46%, rgba(6,7,11,0) 45%, rgba(6,7,11,0.7) 100%), linear-gradient(180deg, rgba(6,7,11,0) 78%, #06070B 100%)',
+                            'radial-gradient(ellipse 75% 65% at 50% 46%, rgba(10,10,10,0) 45%, rgba(10,10,10,0.7) 100%), linear-gradient(180deg, rgba(10,10,10,0) 78%, #0A0A0A 100%)',
                     }}
                 />
                 <Overlay onCta={onCta} photo={photo} />

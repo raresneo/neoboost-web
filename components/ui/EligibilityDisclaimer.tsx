@@ -3,7 +3,7 @@ import { TriangleAlert, Shield, X } from 'lucide-react';
 
 export const EligibilityDisclaimer: React.FC = () => {
     return (
-        <div className="w-full max-w-2xl mx-auto bg-[#F8F9FB] rounded-[2rem] p-6 md:p-10 border border-gray-100 shadow-sm">
+        <div className="w-full max-w-2xl mx-auto bg-[#FAFAF9] rounded-[2rem] p-6 md:p-10 border border-gray-100 shadow-sm">
             {/* Header */}
             <div className="flex items-start gap-4 mb-8">
                 <div className="w-14 h-14 shrink-0 rounded-2xl bg-red-50 flex items-center justify-center">

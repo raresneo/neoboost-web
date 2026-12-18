@@ -55,11 +55,11 @@ const DEFS: OfferDef[] = [
         stripeEnv: 'VITE_STRIPE_PRICE_3P1_SCULPT_PRO',
         paymentLink: 'https://buy.stripe.com/9B6dRa6Co1Hp2oQ0qV4Ni0b', // 2250 RON, 8 ședințe/lună
         isPremium: true,
+        // „Acces în ambele locații” a fost scos: a rămas o singură locație (Hotel Ramada).
         features: [
             'Protocol intensiv de sculptare',
             'Rezultate sustenabile',
             'Freeze abonament (3 săptămâni)',
-            'Acces în ambele locații',
             'Consiliere nutrițională VIP',
         ],
     },

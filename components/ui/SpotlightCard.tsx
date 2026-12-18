@@ -9,7 +9,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export const SpotlightCard = ({
     children,
     className = "",
-    spotlightColor = "rgba(0, 240, 255, 0.15)", // Default to Cyan glow for premium feel
+    spotlightColor = "rgba(198, 255, 61, 0.12)", // lime, discret
     ...props
 }: React.HTMLAttributes<HTMLDivElement> & { spotlightColor?: string }) => {
     const divRef = useRef<HTMLDivElement>(null);

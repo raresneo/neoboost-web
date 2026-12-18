@@ -13,14 +13,14 @@ export const TestimonialCard: React.FC<{ testimonial: Testimonial; i: number }> 
                 rel="noopener noreferrer"
                 className="group block relative p-10 glass transition-all duration-700 hover:glass-neon h-full flex flex-col justify-between overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-subtle)]"
             >
-                <div className="absolute top-0 right-0 p-8 text-[var(--text-disabled)]/[0.1] pointer-events-none group-hover:text-[#3A86FF]/[0.05] transition-colors duration-700">
+                <div className="absolute top-0 right-0 p-8 text-[var(--text-disabled)]/[0.1] pointer-events-none group-hover:text-[var(--accent-primary)]/[0.05] transition-colors duration-700">
                     <Quote size={80} />
                 </div>
 
                 <div className="relative z-10 flex items-center justify-between mb-8">
                     <div className="flex gap-1">
                         {[...Array(testimonial.rating)].map((_, idx) => (
-                            <Star key={idx} size={10} className="fill-[#3A86FF] text-[#3A86FF]" />
+                            <Star key={idx} size={10} className="fill-[var(--accent-primary)] text-[var(--accent-primary)]" />
                         ))}
                     </div>
                     <div className="flex items-center gap-2 text-[8px] mono-font text-[var(--text-muted)] uppercase tracking-widest font-bold">
@@ -36,11 +36,11 @@ export const TestimonialCard: React.FC<{ testimonial: Testimonial; i: number }> 
                 </div>
 
                 <div className="relative z-10 border-t border-[var(--border-subtle)] pt-8 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full overflow-hidden border border-[#3A86FF]/20 flex-shrink-0 grayscale group-hover:grayscale-0 transition-all duration-500">
+                    <div className="w-12 h-12 rounded-full overflow-hidden border border-[var(--accent-primary)]/20 flex-shrink-0 grayscale group-hover:grayscale-0 transition-all duration-500">
                         <img src={testimonial.imageUrl} alt={testimonial.name} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                     </div>
                     <div>
-                        <h4 className="text-[var(--text-primary)] font-bold font-display text-xl group-hover:text-[#3A86FF] transition-colors">{testimonial.name.toUpperCase()}</h4>
+                        <h4 className="text-[var(--text-primary)] font-bold font-display text-xl group-hover:text-[var(--accent-primary)] transition-colors">{testimonial.name.toUpperCase()}</h4>
                         <p className="mono-font text-[9px] text-[var(--text-muted)] uppercase tracking-widest mt-1">{testimonial.role}</p>
                     </div>
                 </div>

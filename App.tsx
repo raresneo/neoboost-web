@@ -22,6 +22,8 @@ const OfertaTreiPlusUnuPage = lazy(() => import('./pages/OfertaTreiPlusUnuPage')
 const BookingPage = lazy(() => import('./pages/BookingPage').then(module => ({ default: module.BookingPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(module => ({ default: module.ContactPage })));
 const DespreNoiPage = lazy(() => import('./pages/DespreNoiPage').then(module => ({ default: module.DespreNoiPage })));
+// Pagina de antrenament funcțional și kinetoterapie (pages/AntrenamentFunctionalKinetoterapiePage.tsx) e ascunsă:
+// ruta e scoasă până aprobă Rareș textele. Fișierul rămâne în repo.
 import { captureUTMParameters } from './lib/utm';
 import { SmoothScroll } from './components/ui/SmoothScroll';
 // Performance: Disabled heavy global overlays (CustomCursor, SpeedScrollEffect, FilmGrain)

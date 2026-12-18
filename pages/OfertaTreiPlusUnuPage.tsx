@@ -39,7 +39,7 @@ export const OfertaTreiPlusUnuPage: React.FC = () => {
                 <div
                     className="pointer-events-none absolute inset-0 opacity-[0.06]"
                     style={{
-                        backgroundImage: 'linear-gradient(#3A86FF 1px, transparent 1px), linear-gradient(90deg, #3A86FF 1px, transparent 1px)',
+                        backgroundImage: 'linear-gradient(var(--accent-primary) 1px, transparent 1px), linear-gradient(90deg, var(--accent-primary) 1px, transparent 1px)',
                         backgroundSize: '64px 64px',
                         maskImage: 'radial-gradient(ellipse 70% 50% at 50% 0%, black, transparent)',
                         WebkitMaskImage: 'radial-gradient(ellipse 70% 50% at 50% 0%, black, transparent)',

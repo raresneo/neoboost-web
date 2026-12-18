@@ -31,7 +31,7 @@ const GOALS = [
             { label: 'Masă musculară', value: '+12–15%', period: 'în 6 săptămâni' },
             { label: 'Cost per ședință', value: '75 RON', period: 'pachetul Elite' },
         ],
-        color: '#3B82F6',
+        color: '#C6FF3D',
         focus: 'Piept · Bicepși · Glute · Cvadricepși',
     },
     {
@@ -233,7 +233,7 @@ const ElectrodeOverlay: React.FC<{ gender: 'male' | 'female'; freqIdx: number; g
 
 const BodyVisualization: React.FC<{ goal: string; isAnimating: boolean; intensity?: number }> = ({ goal, isAnimating, intensity = 3 }) => {
     const goalData = GOALS.find(g => g.id === goal);
-    const color = goalData?.color ?? '#3B82F6';
+    const color = goalData?.color ?? '#C6FF3D';
 
     // intensity 0–3: controls muscle highlight size + opacity
     const LEVELS = [
@@ -414,7 +414,7 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                         exit={{ y: '100%' }}
                         transition={{ type: 'spring', damping: 28, stiffness: 280 }}
                         className="fixed bottom-0 left-0 right-0 z-[201] max-h-[92dvh] overflow-y-auto rounded-t-[32px] border-t border-white/10"
-                        style={{ background: 'linear-gradient(180deg, #0a0a0f 0%, #0d0d18 100%)', transformOrigin: 'bottom center' }}
+                        style={{ background: 'linear-gradient(180deg, #0A0A0A 0%, #111111 100%)', transformOrigin: 'bottom center' }}
                     >
                         {/* Ambient glow reacts to goal color */}
                         <motion.div
@@ -425,7 +425,7 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                                 animate={{
                                     background: activeGoalData
                                         ? `radial-gradient(ellipse 80% 40% at 50% 0%, ${activeGoalData.color}28 0%, transparent 70%)`
-                                        : 'radial-gradient(ellipse 80% 40% at 50% 0%, rgba(59,130,246,0.12) 0%, transparent 70%)',
+                                        : 'radial-gradient(ellipse 80% 40% at 50% 0%, rgba(198,255,61,0.12) 0%, transparent 70%)',
                                 }}
                                 transition={{ duration: 0.6 }}
                                 className="absolute inset-0"
@@ -440,7 +440,7 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                             <div className="flex-1 pr-4">
                                 {step < 4 && (
                                     <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.3em]"
-                                        style={{ color: activeGoalData?.color ?? '#3B82F6' }}>
+                                        style={{ color: activeGoalData?.color ?? '#C6FF3D' }}>
                                         Pasul {step + 1} / 4
                                     </p>
                                 )}
@@ -462,7 +462,7 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                             <div className="relative z-10 mx-5 mt-3 h-[2px] rounded-full bg-white/8">
                                 <motion.div
                                     className="h-full rounded-full"
-                                    style={{ background: activeGoalData?.color ?? '#3B82F6' }}
+                                    style={{ background: activeGoalData?.color ?? '#C6FF3D' }}
                                     animate={{ width: `${((step + 1) / 4) * 100}%` }}
                                     transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
                                 />
@@ -543,7 +543,7 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                                                 initial={{ opacity: 0, scale: 0.7, rotateX: 20 }}
                                                 animate={{ opacity: 1, scale: 1, rotateX: 0 }}
                                                 transition={{ duration: 0.5, type: 'spring', damping: 18 }}
-                                                style={{ filter: `drop-shadow(0 0 24px ${activeGoalData?.color ?? '#3B82F6'}60)` }}
+                                                style={{ filter: `drop-shadow(0 0 24px ${activeGoalData?.color ?? '#C6FF3D'}60)` }}
                                             >
                                                 <BodyVisualization
                                                     goal={goal || hoveredGoal}
@@ -573,9 +573,9 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                                                     whileTap={{ scale: 0.96 }}
                                                     className="flex flex-col items-center overflow-hidden rounded-2xl transition-all duration-200"
                                                     style={{
-                                                        border: `2px solid ${gender === g.id ? '#3B82F6' : 'rgba(255,255,255,0.08)'}`,
-                                                        background: gender === g.id ? 'rgba(59,130,246,0.12)' : 'rgba(255,255,255,0.03)',
-                                                        boxShadow: gender === g.id ? '0 0 32px rgba(59,130,246,0.25), inset 0 1px 0 rgba(59,130,246,0.2)' : 'none',
+                                                        border: `2px solid ${gender === g.id ? '#C6FF3D' : 'rgba(255,255,255,0.08)'}`,
+                                                        background: gender === g.id ? 'rgba(198,255,61,0.12)' : 'rgba(255,255,255,0.03)',
+                                                        boxShadow: gender === g.id ? '0 0 32px rgba(198,255,61,0.25), inset 0 1px 0 rgba(198,255,61,0.2)' : 'none',
                                                         transformStyle: 'preserve-3d',
                                                     }}
                                                 >
@@ -597,7 +597,7 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                                                         {gender === g.id && (
                                                             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                                                                 className="absolute inset-0"
-                                                                style={{ background: 'linear-gradient(to top, rgba(59,130,246,0.3) 0%, transparent 60%)' }} />
+                                                                style={{ background: 'linear-gradient(to top, rgba(198,255,61,0.3) 0%, transparent 60%)' }} />
                                                         )}
                                                     </div>
                                                     <span className="py-2.5 font-display text-sm font-black uppercase text-white">{g.label}</span>
@@ -614,10 +614,10 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                                                     whileTap={{ scale: 0.93 }}
                                                     className="rounded-xl border py-2.5 text-sm font-bold transition-all duration-150"
                                                     style={{
-                                                        background: ageGroup === age ? '#3B82F6' : 'rgba(255,255,255,0.05)',
-                                                        borderColor: ageGroup === age ? '#3B82F6' : 'rgba(255,255,255,0.08)',
-                                                        color: ageGroup === age ? 'white' : 'rgba(255,255,255,0.5)',
-                                                        boxShadow: ageGroup === age ? '0 0 16px rgba(59,130,246,0.3)' : 'none',
+                                                        background: ageGroup === age ? '#C6FF3D' : 'rgba(255,255,255,0.05)',
+                                                        borderColor: ageGroup === age ? '#C6FF3D' : 'rgba(255,255,255,0.08)',
+                                                        color: ageGroup === age ? '#0A0A0A' : 'rgba(255,255,255,0.5)',
+                                                        boxShadow: ageGroup === age ? '0 0 16px rgba(198,255,61,0.3)' : 'none',
                                                     }}
                                                 >
                                                     {age}
@@ -630,10 +630,11 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                                             onClick={() => { if (gender) goTo(2); }}
                                             className="w-full rounded-full py-4 font-display text-sm font-black uppercase tracking-wide text-white"
                                             style={{
-                                                background: gender ? 'linear-gradient(135deg, #3B82F6, #2563EB)' : 'rgba(255,255,255,0.08)',
+                                                background: gender ? '#C6FF3D' : 'rgba(255,255,255,0.08)',
+                                                color: gender ? '#0A0A0A' : '#FFFFFF',
                                                 opacity: gender ? 1 : 0.4,
                                                 cursor: gender ? 'pointer' : 'not-allowed',
-                                                boxShadow: gender ? '0 8px 24px rgba(59,130,246,0.35)' : 'none',
+                                                boxShadow: gender ? '0 8px 24px rgba(198,255,61,0.25)' : 'none',
                                             }}
                                         >
                                             Continuă
@@ -643,7 +644,7 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
                                 {/* ---- STEP 2: Frequency — Photo + Slider + Bullets ---- */}
                                 {step === 2 && (() => {
-                                    const goalColor = GOALS.find(g => g.id === goal)?.color ?? '#3B82F6';
+                                    const goalColor = GOALS.find(g => g.id === goal)?.color ?? '#C6FF3D';
                                     const projection = GOAL_PROGRESS[goal]?.[freqIdx];
                                     const pct = (freqIdx / 3) * 100;
                                     const isFemale = gender === 'female';
@@ -772,7 +773,7 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                                             <motion.button
                                                 whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
                                                 onClick={() => { setFreq(FREQUENCIES[freqIdx].id); goTo(3); }}
-                                                className="mt-2 w-full rounded-full py-4 font-display text-sm font-black uppercase tracking-wide text-white"
+                                                className="mt-2 w-full rounded-full py-4 font-display text-sm font-black uppercase tracking-wide text-[#0A0A0A]"
                                                 style={{
                                                     background: `linear-gradient(135deg, ${goalColor} 0%, ${goalColor}cc 100%)`,
                                                     boxShadow: `0 8px 24px ${goalColor}40`,
@@ -799,9 +800,9 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                                                     whileTap={{ scale: 0.98 }}
                                                     className="flex items-center justify-between rounded-2xl border px-4 py-3.5"
                                                     style={{
-                                                        background: budget === b.value ? 'rgba(59,130,246,0.15)' : 'rgba(255,255,255,0.03)',
-                                                        borderColor: budget === b.value ? 'rgba(59,130,246,0.6)' : 'rgba(255,255,255,0.07)',
-                                                        boxShadow: budget === b.value ? '0 0 16px rgba(59,130,246,0.2), inset 0 1px 0 rgba(59,130,246,0.15)' : 'none',
+                                                        background: budget === b.value ? 'rgba(198,255,61,0.15)' : 'rgba(255,255,255,0.03)',
+                                                        borderColor: budget === b.value ? 'rgba(198,255,61,0.6)' : 'rgba(255,255,255,0.07)',
+                                                        boxShadow: budget === b.value ? '0 0 16px rgba(198,255,61,0.2), inset 0 1px 0 rgba(198,255,61,0.15)' : 'none',
                                                     }}
                                                 >
                                                     <span className="font-display text-sm font-black uppercase text-white">{b.label}</span>
@@ -823,7 +824,7 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                                                 initial={{ scale: 0.7, opacity: 0, rotateX: 15 }}
                                                 animate={{ scale: 1, opacity: 1, rotateX: 0 }}
                                                 transition={{ delay: 0.05, duration: 0.6, type: 'spring', damping: 20 }}
-                                                style={{ filter: `drop-shadow(0 0 30px ${GOALS.find(g=>g.id===goal)?.color ?? '#3B82F6'}50)` }}
+                                                style={{ filter: `drop-shadow(0 0 30px ${GOALS.find(g=>g.id===goal)?.color ?? '#C6FF3D'}50)` }}
                                             >
                                                 <BodyVisualization goal={goal} isAnimating={true} intensity={3} />
                                             </motion.div>
@@ -835,12 +836,12 @@ export const QuizModal: React.FC<Props> = ({ isOpen, onClose }) => {
                                                 transition={{ delay: 0.2, duration: 0.45 }}
                                                 className="w-full rounded-2xl p-4"
                                                 style={{
-                                                    background: 'linear-gradient(135deg, rgba(59,130,246,0.15) 0%, rgba(59,130,246,0.06) 100%)',
-                                                    border: '1px solid rgba(59,130,246,0.35)',
-                                                    boxShadow: '0 0 0 1px rgba(59,130,246,0.1), 0 20px 40px rgba(59,130,246,0.12), inset 0 1px 0 rgba(59,130,246,0.2)',
+                                                    background: 'linear-gradient(135deg, rgba(198,255,61,0.15) 0%, rgba(198,255,61,0.06) 100%)',
+                                                    border: '1px solid rgba(198,255,61,0.35)',
+                                                    boxShadow: '0 0 0 1px rgba(198,255,61,0.1), 0 20px 40px rgba(198,255,61,0.12), inset 0 1px 0 rgba(198,255,61,0.2)',
                                                 }}
                                             >
-                                                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.3em] text-[#3B82F6]">
+                                                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.3em] text-[#C6FF3D]">
                                                     Recomandat pentru tine
                                                 </p>
                                                 <div className="flex items-start justify-between">

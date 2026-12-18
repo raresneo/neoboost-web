@@ -9,7 +9,7 @@ const MOCK_NAMES = [
 const ACTIONS = [
     "a rezervat o ședință gratuită",
     "s-a înscris la programul Elite",
-    "a finalizat prima lună 🎉",
+    "a finalizat prima lună",
     "a întrebat de pachetul Transform"
 ];
 

@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-gsap.registerPlugin(ScrollTrigger);
 
+// Fără gsap aici: Lenis era legat de ScrollTrigger, dar nicio pagină nu mai folosește ScrollTrigger
+// (intrările la scroll sunt făcute cu IntersectionObserver). gsap și ScrollTrigger ieșeau în bundle-ul de pornire
+// doar pentru legătura asta.
 export const SmoothScroll = ({ children }: { children: React.ReactNode }) => {
     const lenisRef = useRef<Lenis | null>(null);
 
@@ -27,16 +27,16 @@ export const SmoothScroll = ({ children }: { children: React.ReactNode }) => {
 
         lenisRef.current = lenis;
 
-        lenis.on('scroll', ScrollTrigger.update);
-
+        let frame = 0;
         function raf(time: number) {
             lenis.raf(time);
-            requestAnimationFrame(raf);
+            frame = requestAnimationFrame(raf);
         }
 
-        requestAnimationFrame(raf);
+        frame = requestAnimationFrame(raf);
 
         return () => {
+            cancelAnimationFrame(frame);
             lenis.destroy();
         };
     }, []);
