@@ -1,23 +1,25 @@
 /**
- * Pagina „Antrenament funcțional și kinetoterapie”. CIORNĂ: textele așteaptă aprobarea lui Rareș.
+ * Pagina „Antrenament funcțional” (ruta /antrenament-functional).
  *
  * Sursa textelor: docul „0 · Strategia NeoBoost pe 3 luni” (intrările „Vreau formă” și „Mă doare ceva”,
  * metoda în 4 pași, prețul funcționalului din playbook, ce spunem și ce nu spunem), ce e deja pe site
- * (adresa Ramada, telefonul) și propunerile aprobate de Rareș pe 9 decembrie 2026.
- * Ce a rămas fără răspuns e marcat vizibil cu <Todo>. Marcajele se scot pe măsură ce Rareș completează.
+ * (adresa Ramada, telefonul), propunerile aprobate de Rareș pe 9 decembrie 2026 și valorile stabilite
+ * pe 19 decembrie 2026 (plată, program, formularea planului, preț și durată la kinetoterapie).
+ *
+ * Kinetoterapia e scrisă, dar ascunsă: apare doar cu SHOW_KINETO pe true (lib/flags.ts), după forma legală.
+ * Programul vine din sloturile GymOS citite pe 19 decembrie 2026: luni, miercuri, vineri.
  *
  * Pagina folosește variabilele de culoare ale site-ului (negru neutru, alb, accent lime), fără paletă proprie.
- * Cât e ciornă, pagina are noindex și nu e legată din meniu (doar din blocul de pe home).
  */
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { ArrowRight, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BRAND } from '../constants';
 import { SEO } from '../components/SEO';
 import { waLink } from '../components/home';
 import { Footer } from '../components/Footer';
+import { SHOW_KINETO } from '../lib/flags';
 
-/* Mesajele de WhatsApp de pe butoane. Texte noi, de aprobat. */
+/* Mesajele de WhatsApp de pe butoane. */
 const WA_BOTH = 'Salut! Vreau detalii despre antrenamentul funcțional și kinetoterapie.';
 const WA_FUNCTIONAL = 'Salut! Vreau detalii despre antrenamentul funcțional.';
 const WA_KINETO = 'Salut! Vreau detalii despre kinetoterapie.';
@@ -29,14 +31,6 @@ const BTN_OUTLINE =
     'inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 py-4 text-sm font-bold text-[var(--text-primary)] transition-colors duration-150 hover:border-[var(--accent-primary)] min-[414px]:px-7';
 /* Săgeata din buton apare doar de la 414px în sus. */
 const BTN_ARROW = 'hidden shrink-0 transition-transform duration-200 group-hover:translate-x-1 min-[414px]:block';
-
-/* Marcaj vizibil pentru ce lipsește sau așteaptă confirmare. Chihlimbar, ca să nu se confunde cu accentul. */
-const Todo: React.FC<{ children: React.ReactNode; label?: string }> = ({ children, label = 'De completat de Rareș' }) => (
-    <span className="my-1 inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5 rounded-md border border-dashed border-[#FFAE52] bg-[#FFAE52]/10 px-2.5 py-1 align-middle text-[13px] leading-snug text-[#FFAE52]">
-        <span className="text-[12px] font-bold uppercase tracking-[0.08em]">{label}</span>
-        <span>{children}</span>
-    </span>
-);
 
 const Block: React.FC<{ id?: string; tint?: boolean; children: React.ReactNode }> = ({ id, tint, children }) => (
     <section
@@ -57,8 +51,8 @@ const Head: React.FC<{ eyebrow: string; title: React.ReactNode; sub?: React.Reac
     </div>
 );
 
-/* Un rând de detalii: etichetă, apoi răspunsul, marcajul sau amândouă. */
-type DetailRow = { label: string; value?: React.ReactNode; todo?: string };
+/* Un rând de detalii: etichetă, apoi răspunsul. */
+type DetailRow = { label: string; value: React.ReactNode };
 
 const DetailList: React.FC<{ title: string; rows: DetailRow[]; tint?: boolean }> = ({ title, rows, tint }) => (
     <div className={`rounded-[12px] border border-[var(--border-subtle)] p-7 ${tint ? 'bg-[var(--bg-secondary)]' : 'bg-[var(--bg-primary)]'}`}>
@@ -68,8 +62,7 @@ const DetailList: React.FC<{ title: string; rows: DetailRow[]; tint?: boolean }>
                 <div key={row.label} className="border-t border-[var(--border-subtle)] py-4">
                     <dt className="text-sm font-semibold text-[var(--text-primary)]">{row.label}</dt>
                     <dd className="mt-1">
-                        {row.value && <span className="block text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">{row.value}</span>}
-                        {row.todo && <Todo>{row.todo}</Todo>}
+                        <span className="block text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">{row.value}</span>
                     </dd>
                 </div>
             ))}
@@ -98,13 +91,7 @@ const FUNCTIONAL_INCLUDES: { title: string; text: React.ReactNode }[] = [
     },
     {
         title: 'Planul tău',
-        text: (
-            <>
-                Plan de antrenament și de nutriție, făcut de kinetoterapeut pe ce a ieșit la evaluare.
-                <br />
-                <Todo label="De confirmat de Rareș">formularea „făcut de kinetoterapeut” rămâne doar dacă fiecare plan trece prin tine</Todo>
-            </>
-        ),
+        text: 'Plan de antrenament și de nutriție, făcut de Rareș Pantiș, licențiat în balneofiziokinetoterapie, pe ce a ieșit la evaluare.',
     },
     {
         title: 'Urmărirea',
@@ -127,8 +114,7 @@ const KINETO_DETAILS: DetailRow[] = [
     },
     {
         label: 'Cum decurge o ședință',
-        value: 'Prima ședință e evaluare. De la a doua lucrezi exerciții, pe planul făcut după evaluare.',
-        todo: 'durata ședinței',
+        value: 'Prima ședință e evaluare. De la a doua lucrezi exerciții, pe planul făcut după evaluare. O ședință durează 50 de minute.',
     },
     {
         label: 'Ce aduci',
@@ -163,7 +149,9 @@ const FIRST_SESSION_DETAILS: DetailRow[] = [
 const STEPS: { title: string; text: React.ReactNode }[] = [
     {
         title: 'Ne scrii',
-        text: 'Pe WhatsApp, cu ce vrei să obții sau ce te doare și când poți veni. Stabilim împreună ziua și ora.',
+        text: SHOW_KINETO
+            ? 'Pe WhatsApp, cu ce vrei să obții sau ce te doare și când poți veni. Stabilim împreună ziua și ora.'
+            : 'Pe WhatsApp, cu ce vrei să obții și când poți veni. Stabilim împreună ziua și ora.',
     },
     {
         title: 'Vii la prima ședință',
@@ -187,43 +175,55 @@ const PRICE_DETAILS: DetailRow[] = [
     { label: 'Antrenament la aparate', value: 'Același preț: 120 de lei ședința, 100 de lei de la a cincea din lună.' },
     { label: 'Prima ședință de antrenament funcțional', value: 'Gratuită.' },
     { label: 'Abonamente sau pachete', value: 'Nu avem. Reducerea vine de la a cincea ședință din lună.' },
-    { label: 'Kinetoterapie', todo: 'prețul ședinței' },
-    { label: 'Cum plătești', todo: 'numerar, card, transfer' },
+    ...(SHOW_KINETO
+        ? [{ label: 'Kinetoterapie', value: '150 de lei ședința de 50 de minute. Evaluarea de la început costă la fel.' }]
+        : []),
+    { label: 'Cum plătești', value: 'Prin transfer bancar sau cu cardul, pe link de plată. Factură la cerere.' },
 ];
 
 export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
-    const waBoth = waLink(WA_BOTH);
+    const waBoth = waLink(SHOW_KINETO ? WA_BOTH : WA_FUNCTIONAL);
     const waFunctional = waLink(WA_FUNCTIONAL);
     const waKineto = waLink(WA_KINETO);
     const phoneHref = `tel:${BRAND.phone.replace(/\s/g, '')}`;
 
+    const notPromised = (
+        <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7">
+            <h3 className="font-display text-lg font-bold uppercase text-[var(--text-primary)]">Ce nu promitem</h3>
+            <ul className="mt-5 space-y-3">
+                {NOT_PROMISED.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
+                        <span className="mt-[0.6em] h-px w-4 shrink-0 bg-[var(--text-muted)]" />
+                        {item}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+
     return (
         <>
             <SEO
-                title="Antrenament funcțional și kinetoterapie în Oradea"
-                description="Antrenament funcțional de 60 de minute și kinetoterapie la Ramada Oradea. Evaluare la început, plan de antrenament și nutriție, reevaluare la 30 de zile."
-                canonical="/antrenament-functional-kinetoterapie"
-                keywords={['Antrenament funcțional Oradea', 'Kinetoterapie Oradea', 'Antrenor personal Oradea']}
+                title={SHOW_KINETO ? 'Antrenament funcțional și kinetoterapie în Oradea' : 'Antrenament funcțional în Oradea'}
+                description={
+                    SHOW_KINETO
+                        ? 'Antrenament funcțional de 60 de minute și kinetoterapie la Ramada Oradea. Evaluare la început, plan de antrenament și nutriție, reevaluare la 30 de zile.'
+                        : 'Antrenament funcțional de 60 de minute, cu antrenor, la Ramada Oradea. Evaluare la început, plan de antrenament și nutriție, reevaluare la 30 de zile.'
+                }
+                canonical="/antrenament-functional"
+                keywords={
+                    SHOW_KINETO
+                        ? ['Antrenament funcțional Oradea', 'Kinetoterapie Oradea', 'Antrenor personal Oradea']
+                        : ['Antrenament funcțional Oradea', 'Antrenor personal Oradea']
+                }
             />
-            {/* Ciornă: nu se indexează până nu aprobă Rareș textele. */}
-            <Helmet>
-                <meta name="robots" content="noindex, nofollow" />
-            </Helmet>
 
             <div className="nb-fk relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
                 {/* HERO */}
                 <section className="relative px-6 pb-16 pt-28 md:pb-24 md:pt-40 lg:px-10">
                     <div className="relative z-10 mx-auto max-w-6xl">
-                        <div className="mb-10 rounded-[12px] border border-dashed border-[#FFAE52] bg-[#FFAE52]/10 px-4 py-3 text-sm leading-relaxed text-[#FFAE52]">
-                            <span className="text-[12px] font-bold uppercase tracking-[0.08em]">Ciornă</span>
-                            <span className="ml-2">
-                                Textele de pe pagina asta așteaptă aprobarea lui Rareș. Eticheta „De completat de Rareș” stă peste tot unde
-                                informația lipsește din strategie și de pe site.
-                            </span>
-                        </div>
-
                         <p className="hero-rise text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">
-                            Antrenament funcțional · Kinetoterapie · Ramada Oradea
+                            {SHOW_KINETO ? 'Antrenament funcțional · Kinetoterapie · Ramada Oradea' : 'Antrenament funcțional · Ramada Oradea'}
                         </p>
                         <h1
                             className="hero-rise mt-5 break-words font-display text-[1.7rem] font-bold uppercase leading-[0.95] tracking-tight text-[var(--text-primary)] min-[360px]:text-[2rem] min-[414px]:text-[2.3rem] sm:text-6xl lg:text-7xl"
@@ -231,14 +231,15 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                         >
                             Antrenament funcțional
                             <br />
-                            <span className="text-[var(--accent-primary)]">și kinetoterapie.</span>
+                            <span className="text-[var(--accent-primary)]">{SHOW_KINETO ? 'și kinetoterapie.' : 'în sală, cu antrenor.'}</span>
                         </h1>
                         <p
                             className="hero-rise mt-7 max-w-2xl text-lg leading-relaxed text-[var(--text-secondary)] md:text-xl"
                             style={{ animationDelay: '140ms' }}
                         >
-                            Antrenament funcțional: 60 de minute în sală, cu antrenor, pe un plan făcut de kinetoterapeut. Kinetoterapie:
-                            pentru când te doare ceva și vrei să revii la mișcare. În amândouă începem de unde ești.
+                            {SHOW_KINETO
+                                ? 'Antrenament funcțional: 60 de minute în sală, cu antrenor, pe un plan făcut de Rareș Pantiș, licențiat în balneofiziokinetoterapie. Kinetoterapie: pentru când te doare ceva și vrei să revii la mișcare. În amândouă începem de unde ești.'
+                                : '60 de minute în sală, cu antrenor, pe un plan făcut de Rareș Pantiș, licențiat în balneofiziokinetoterapie. Începem de unde ești.'}
                         </p>
 
                         <div className="hero-rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: '220ms' }}>
@@ -306,30 +307,27 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                     </div>
                 </Block>
 
-                {/* KINETOTERAPIE */}
-                <Block id="kinetoterapie">
-                    <div className="grid gap-10 md:grid-cols-2 md:gap-14">
-                        <div>
-                            <Head
-                                eyebrow="Te doare ceva"
-                                title="Kinetoterapie"
-                                sub="Kinetoterapie și revenire la mișcare, cu kinetoterapeut cu drept de liberă practică."
-                            />
-                            <div className="-mt-6">
-                                <Todo label="De confirmat de Rareș">
-                                    forma legală, cu Colegiul din Bihor. Până atunci secțiunea asta nu se publică (decizia 2 din strategie)
-                                </Todo>
+                {/* KINETOTERAPIE: ascunsă până la forma legală (SHOW_KINETO din lib/flags.ts). */}
+                {SHOW_KINETO && (
+                    <Block id="kinetoterapie">
+                        <div className="grid gap-10 md:grid-cols-2 md:gap-14">
+                            <div>
+                                <Head
+                                    eyebrow="Te doare ceva"
+                                    title="Kinetoterapie"
+                                    sub="Kinetoterapie și revenire la mișcare, cu kinetoterapeut cu drept de liberă practică."
+                                />
+                                <div>
+                                    <a href={waKineto} target="_blank" rel="noopener noreferrer" className={BTN_OUTLINE}>
+                                        <MessageCircle size={17} className="shrink-0 text-[var(--accent-primary)]" />
+                                        Întreabă de kinetoterapie
+                                    </a>
+                                </div>
                             </div>
-                            <div className="mt-8">
-                                <a href={waKineto} target="_blank" rel="noopener noreferrer" className={BTN_OUTLINE}>
-                                    <MessageCircle size={17} className="shrink-0 text-[var(--accent-primary)]" />
-                                    Întreabă de kinetoterapie
-                                </a>
-                            </div>
+                            <DetailList title="Detalii" rows={KINETO_DETAILS} tint />
                         </div>
-                        <DetailList title="Detalii" rows={KINETO_DETAILS} tint />
-                    </div>
-                </Block>
+                    </Block>
+                )}
 
                 {/* PENTRU CINE E */}
                 <Block id="pentru-cine" tint>
@@ -349,29 +347,23 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                                 Nu trebuie să fii deja în formă. Începem de unde ești.
                             </p>
                         </div>
-                        <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7">
-                            <h3 className="font-display text-lg font-bold uppercase text-[var(--text-primary)]">Kinetoterapie, dacă</h3>
-                            <ul className="mt-5 space-y-3">
-                                {FOR_KINETO.map((item) => (
-                                    <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
-                                        <span className="mt-[0.6em] h-px w-4 shrink-0 bg-[var(--accent-primary)]" />
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                        {SHOW_KINETO ? (
+                            <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7">
+                                <h3 className="font-display text-lg font-bold uppercase text-[var(--text-primary)]">Kinetoterapie, dacă</h3>
+                                <ul className="mt-5 space-y-3">
+                                    {FOR_KINETO.map((item) => (
+                                        <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
+                                            <span className="mt-[0.6em] h-px w-4 shrink-0 bg-[var(--accent-primary)]" />
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ) : (
+                            notPromised
+                        )}
                     </div>
-                    <div className="mt-5 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7">
-                        <h3 className="font-display text-lg font-bold uppercase text-[var(--text-primary)]">Ce nu promitem</h3>
-                        <ul className="mt-5 space-y-3">
-                            {NOT_PROMISED.map((item) => (
-                                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
-                                    <span className="mt-[0.6em] h-px w-4 shrink-0 bg-[var(--text-muted)]" />
-                                    {item}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+                    {SHOW_KINETO && <div className="mt-5">{notPromised}</div>}
                 </Block>
 
                 {/* PRIMA ȘEDINȚĂ */}
@@ -404,9 +396,11 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                             </li>
                         ))}
                     </ol>
-                    <p className="mt-8 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
-                        La kinetoterapie pașii sunt aceiași, fără planul de nutriție, iar ședințele le ții cu kinetoterapeutul.
-                    </p>
+                    {SHOW_KINETO && (
+                        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
+                            La kinetoterapie pașii sunt aceiași, fără planul de nutriție, iar ședințele le ții cu kinetoterapeutul.
+                        </p>
+                    )}
                 </Block>
 
                 {/* PREȚ */}
@@ -448,11 +442,11 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                         <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7">
                             <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--text-muted)]">Program</p>
                             <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
+                                Luni, miercuri și vineri: de la 07:00 la 10:30 și de la 15:00 la 20:00.
+                            </p>
+                            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
                                 Doar cu programare. Stabilim ora pe WhatsApp.
                             </p>
-                            <div className="mt-3">
-                                <Todo>zilele și orele, după ce le confirmi</Todo>
-                            </div>
                         </div>
                     </div>
                 </Block>
@@ -467,7 +461,9 @@ export const AntrenamentFunctionalKinetoterapiePage: React.FC = () => {
                                 prima ședință
                             </h2>
                             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] md:text-lg">
-                                Spune-ne ce vrei să obții sau ce te doare și când poți veni.
+                                {SHOW_KINETO
+                                    ? 'Spune-ne ce vrei să obții sau ce te doare și când poți veni.'
+                                    : 'Spune-ne ce vrei să obții și când poți veni.'}
                             </p>
                             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                                 <a href={waBoth} target="_blank" rel="noopener noreferrer" className={BTN_ACCENT}>
