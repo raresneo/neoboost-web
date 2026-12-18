@@ -155,7 +155,7 @@ export const ImmersiveHero = ({ onOpenBooking }: { onOpenBooking?: () => void })
                         </span>
                         <MapPin size={13} className="text-[var(--text-muted)]" />
                         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
-                            Oradea · Ramada &amp; GetFit
+                            Oradea · Ramada
                         </span>
                     </div>
 
@@ -190,7 +190,7 @@ export const ImmersiveHero = ({ onOpenBooking }: { onOpenBooking?: () => void })
                     >
                         <MagneticButton
                             onClick={openBooking}
-                            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-7 py-4 text-sm font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-[var(--accent-secondary)]"
+                            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-7 py-4 text-sm font-bold uppercase tracking-wide text-[var(--on-accent)] transition-colors duration-150 hover:bg-[var(--accent-secondary)]"
                         >
                             <Zap size={17} className="fill-current" />
                             Rezervă ședința GRATUITĂ
