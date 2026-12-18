@@ -6,7 +6,7 @@ import { CinematicHero } from '../components/cinematic/CinematicHero';
 import { PhotoScene } from '../components/cinematic/PhotoScene';
 import { TurnScene } from '../components/cinematic/TurnScene';
 import { Benefits, Comparison, Locations, Faq, FinalCta, StatsMarquee } from '../components/home';
-import { SessionJourney, Results, FunctionalKineto } from '../components/home/Journey';
+import { SessionJourney, Results } from '../components/home/Journey';
 import { EmsHistory } from '../components/home/EmsHistory';
 import { PricingSection } from '../components/home/PricingSection';
 import { Footer } from '../components/Footer';
@@ -61,8 +61,9 @@ function useSectionReveal() {
 /**
  * Home: hero, apoi secțiunile, cu Rareș în costum rotindu-se în fundal la scroll (TurnScene).
  * Între secțiuni, două scene foto cu poze reale (PhotoScene).
- * Traseul ședinței, rezultatele, istoria EMS și blocul de funcțional + kinetoterapie sunt readuse din
- * varianta din mai 2026 a paginii (components/home/Journey.tsx și EmsHistory.tsx).
+ * Traseul ședinței, rezultatele și istoria EMS sunt readuse din varianta din mai 2026 a paginii
+ * (components/home/Journey.tsx și EmsHistory.tsx).
+ * Blocul de funcțional + kinetoterapie (FunctionalKineto din Journey.tsx) e ascuns până aprobă Rareș textele.
  */
 export const HomePage = () => {
     const { onOpenBooking, onOpenLocation } = useOutletContext<{
@@ -97,7 +98,6 @@ export const HomePage = () => {
                 <SessionJourney onOpenBooking={onOpenBooking} />
                 <Results />
                 <EmsHistory />
-                <FunctionalKineto />
                 <PricingSection onOpenBooking={onOpenBooking} />
                 {/* Scena 2: antrenament EMS în sala Ramada (1400x1750). */}
                 <PhotoScene src="/DSC08856.webp" srcSet={SCENE_TWO_SET} sizes={SCENE_SIZES} top="În Oradea." focus="50% 46%" />
