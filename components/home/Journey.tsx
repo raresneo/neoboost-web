@@ -2,12 +2,13 @@
  * Secțiuni readuse pe home din varianta din mai 2026, refăcute ușor (fără framer-motion, fără video încorporat):
  *  - SessionJourney: cum decurge o ședință, în 5 pași. Textele sunt cele din components/sections/TrialRoadmap.tsx.
  *  - Results: rezultatele clienților, din RICH_TRANSFORMATIONS (constants.tsx).
- *  - FunctionalKineto: antrenament funcțional și kinetoterapie, cu trimitere la pagina lor.
+ *  - FunctionalKineto: antrenament funcțional (și kinetoterapie, doar cu SHOW_KINETO pe true), cu trimitere la pagina lor.
  */
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { RICH_TRANSFORMATIONS } from '../../constants';
+import { SHOW_KINETO } from '../../lib/flags';
 import { Section, Heading, PrimaryCta, WhatsappCta } from './index';
 
 /* ------------------------------------------------------------------ */
@@ -222,15 +223,18 @@ const FK_CARDS = [
     },
 ];
 
+/* Cardul de kinetoterapie apare doar cu SHOW_KINETO pe true (lib/flags.ts). */
+const FK_VISIBLE = SHOW_KINETO ? FK_CARDS : FK_CARDS.slice(0, 1);
+
 export const FunctionalKineto: React.FC = () => (
     <Section id="functional-kinetoterapie">
         <Heading
             eyebrow="În sală, la Ramada"
-            title={<>Antrenament funcțional<br />și kinetoterapie</>}
-            sub="În amândouă începem de unde ești."
+            title={SHOW_KINETO ? <>Antrenament funcțional<br />și kinetoterapie</> : <>Antrenament funcțional</>}
+            sub={SHOW_KINETO ? 'În amândouă începem de unde ești.' : 'Începem de unde ești.'}
         />
-        <div className="grid gap-5 md:grid-cols-2">
-            {FK_CARDS.map((card) => (
+        <div className={SHOW_KINETO ? 'grid gap-5 md:grid-cols-2' : 'mx-auto grid max-w-2xl gap-5'}>
+            {FK_VISIBLE.map((card) => (
                 <div
                     key={card.title}
                     className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7"
@@ -255,13 +259,21 @@ export const FunctionalKineto: React.FC = () => (
         </div>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
-                to="/antrenament-functional-kinetoterapie"
+                to="/antrenament-functional"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-7 py-4 text-sm font-bold uppercase tracking-wide text-[var(--on-accent)] transition-colors duration-150 hover:bg-[var(--accent-secondary)]"
             >
                 Vezi pașii
                 <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
-            <WhatsappCta text="Salut! Vreau detalii despre antrenamentul funcțional și kinetoterapie.">Scrie-ne pe WhatsApp</WhatsappCta>
+            <WhatsappCta
+                text={
+                    SHOW_KINETO
+                        ? 'Salut! Vreau detalii despre antrenamentul funcțional și kinetoterapie.'
+                        : 'Salut! Vreau detalii despre antrenamentul funcțional.'
+                }
+            >
+                Scrie-ne pe WhatsApp
+            </WhatsappCta>
         </div>
     </Section>
 );
